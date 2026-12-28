@@ -1,6 +1,6 @@
 @extends('layout')
 
-@section('title', "{$user->name} (@{$user->username})")
+@section('title', '@'.$user->username)
 
 @section('content')
 
@@ -8,8 +8,7 @@
         <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-center gap-x-8 gap-y-6">
             <x-avatar :user="$user" class="w-28 h-28 text-5xl ring-4 ring-gold"/>
             <div class="flex-1 min-w-[15rem]">
-                <h1 class="text-3xl md:text-4xl font-extrabold text-white break-words">{{ $user->name }}</h1>
-                <p class="text-gold break-words">{{ '@'.$user->username }}</p>
+                <h1 class="text-3xl md:text-4xl font-extrabold text-white break-words">{{ '@'.$user->username }}</h1>
                 {{-- A disabled account keeps its reviews and lists, but not its picture or bio. --}}
                 @if ($user->bio && ! $user->disabled_at)
                     <p class="text-slate-200 mt-3 max-w-2xl whitespace-pre-line break-words">{{ $user->bio }}</p>

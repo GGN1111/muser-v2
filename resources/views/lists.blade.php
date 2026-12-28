@@ -42,7 +42,7 @@
                         <span class="text-xs font-bold text-gold shrink-0">
                             {{ $list->songs->count() }} {{ Str::plural('song', $list->songs->count()) }}
                         </span>
-                        <span class="text-xs text-slate-500 truncate">by {{ $list->user->name }}</span>
+                        <span class="text-xs text-slate-500 truncate">by {{ '@'.$list->user->username }}</span>
                     </div>
                     <h2 class="text-lg font-extrabold text-white mb-2 break-words">{{ $list->title }}</h2>
                     <p class="text-sm text-slate-400 flex-grow break-words">{{ Str::limit($list->description, 140) }}</p>

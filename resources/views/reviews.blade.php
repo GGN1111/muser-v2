@@ -59,8 +59,8 @@
                 <h2 class="text-2xl font-extrabold text-white mb-4">Reviews</h2>
                 <div class="space-y-3" data-rise>
                     @forelse ($reviews as $review)
-                        <x-review-item :score="$review->rating" :href="'/users/'.$review->user->username" :title="$review->user->name"
-                            :by="'@'.$review->user->username" :content="$review->content" :whole="false" :user="$review->user">
+                        <x-review-item :score="$review->rating" :href="'/users/'.$review->user->username" :title="'@'.$review->user->username"
+                            :content="$review->content" :whole="false" :user="$review->user">
                             @if (auth()->user()?->is_admin || $review->user_id === auth()->id())
                                 <form method="POST" action="{{ $deletePath }}/{{ $review->id }}" onsubmit="return confirm('Delete this review?');">
                                     @csrf

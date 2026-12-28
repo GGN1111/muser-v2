@@ -6,7 +6,7 @@
 
     <header class="page-head py-10">
         <div class="max-w-6xl mx-auto px-4">
-            <h1 class="text-3xl md:text-4xl font-extrabold text-white">Hi, {{ auth()->user()->name }}</h1>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-white break-words">Hi, {{ '@'.auth()->user()->username }}</h1>
             <div class="flex flex-wrap gap-x-6 gap-y-2 mt-4 text-sm">
                 <a href="/users/{{ auth()->user()->username }}" class="text-gold hover:underline">Public profile</a>
                 <a href="/stats" class="text-gold hover:underline">Your stats</a>

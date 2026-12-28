@@ -45,7 +45,7 @@ class SongListTest extends TestCase
         $this->get('/dashboard')->assertSee('Favourites');
 
         auth()->logout();
-        $this->get('/lists')->assertSee('Favourites')->assertSee($this->owner->name)->assertSee('2 songs')->assertDontSee('Rainy Day Rotation');
+        $this->get('/lists')->assertSee('Favourites')->assertSee('@'.$this->owner->username)->assertSee('2 songs')->assertDontSee('Rainy Day Rotation');
         $this->get("/lists/{$list->id}")->assertOk()->assertSeeInOrder(['Gamma', 'Alpha'])->assertDontSee('Edit list')->assertDontSee('Delete list');
     }
 

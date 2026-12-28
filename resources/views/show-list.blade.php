@@ -9,7 +9,7 @@
 
     <header class="page-head py-10">
         <div class="max-w-4xl mx-auto px-4">
-            <p class="text-sm text-slate-500 mb-3">List by <a href="/users/{{ $list->user->username }}" class="text-slate-300 hover:text-gold">{{ $list->user->name }}</a></p>
+            <p class="text-sm text-slate-500 mb-3">List by <a href="/users/{{ $list->user->username }}" class="text-slate-300 hover:text-gold">{{ '@'.$list->user->username }}</a></p>
             <h1 class="text-3xl md:text-4xl font-extrabold text-white break-words">{{ $list->title }}</h1>
             @if ($list->description)
                 <p class="text-slate-400 mt-3 whitespace-pre-line break-words">{{ $list->description }}</p>

@@ -48,7 +48,7 @@ class ReviewTest extends TestCase
         $this->actingAs($user)->post("/albums/{$this->album->id}/reviews", ['rating' => 5, 'content' => 'A classic'])
             ->assertRedirect("/albums/{$this->album->id}#reviews");
 
-        $this->get("/albums/{$this->album->id}")->assertSee('A classic')->assertSee($user->name)->assertSee('3.5 / 5');
+        $this->get("/albums/{$this->album->id}")->assertSee('A classic')->assertSee('@'.$user->username)->assertSee('3.5 / 5');
         $this->get('/dashboard')->assertSee('Blonde')->assertSee('A classic');
     }
 

@@ -25,7 +25,8 @@
 
         <div>
             <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" :value="old('name', $user->name)" required autofocus autocomplete="name" />
+            <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" :value="old('name', $user->name)" required autofocus autocomplete="name" aria-describedby="name-help" />
+            <p id="name-help" class="mt-1 text-xs text-slate-400">{{ __('Only you and the admins see it. Everyone else sees your username.') }}</p>
             <x-input-error class="mt-2" :messages="$errors->get('name')" />
         </div>
 

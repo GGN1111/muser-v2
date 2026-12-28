@@ -1,5 +1,5 @@
 {{-- A rating with its text, and the picture of its $user if given. $title links to $href, and with $whole so does the rest. The slot holds buttons. --}}
-@props(['score', 'href', 'title', 'by', 'content' => null, 'whole' => true, 'user' => null])
+@props(['score', 'href', 'title', 'by' => '', 'content' => null, 'whole' => true, 'user' => null])
 <article class="relative flex {{ $content ? '' : 'items-center' }} gap-4 bg-panel border border-white/5 rounded-lg p-4 hover:border-gold/40 transition">
     <x-score :value="$score"/>
     <div class="flex-grow min-w-0">

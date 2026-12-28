@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Album;
 use App\Models\Artist;
+use App\Models\Song;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -13,6 +14,25 @@ class PublicProfileTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_public_pages_show_the_username_and_never_the_name(): void
+    {
+        $user = User::factory()->create(['name' => 'Private Person', 'username' => 'night_owl']);
+        $artist = Artist::named('Joji');
+        $album = Album::create(['title' => 'Nectar', 'artist_id' => $artist->id, 'release_year' => 2020]);
+        $song = Song::create(['title' => 'Run', 'artist_id' => $artist->id, 'album_id' => $album->id, 'duration' => '3:15']);
+        $album->reviews()->create(['user_id' => $user->id, 'rating' => 4, 'content' => 'Good']);
+        $song->ratings()->create(['user_id' => $user->id, 'rating' => 5, 'content' => 'Great']);
+        $list = $user->songLists()->create(['title' => 'Mix']);
+
+        $pages = ['/', "/songs/{$song->id}", "/albums/{$album->id}", '/lists', "/lists/{$list->id}", '/users/night_owl'];
+        foreach ($pages as $page) {
+            $this->get($page)->assertSee('@night_owl')->assertDontSee('Private Person');
+        }
+        foreach ([...$pages, '/dashboard', '/stats'] as $page) {
+            $this->actingAs($user)->get($page)->assertSee('@night_owl')->assertDontSee('Private Person');
+        }
+    }
+
     public function test_anyone_can_see_a_profile_but_not_the_email(): void
     {
         $user = User::factory()->create(['name' => 'Ana', 'username' => 'ana_b', 'bio' => 'I like <b>vinyl</b>.']);
@@ -21,7 +41,7 @@ class PublicProfileTest extends TestCase
         $user->songLists()->create(['title' => 'Favourites']);
 
         $this->get('/users/ana_b')->assertOk()
-            ->assertSee('Ana')->assertSee('@ana_b')->assertSee('I like <b>vinyl</b>.')->assertDontSee('<b>vinyl</b>', false)
+            ->assertDontSee('Ana')->assertSee('@ana_b')->assertSee('I like <b>vinyl</b>.')->assertDontSee('<b>vinyl</b>', false)
             ->assertSee('A classic')->assertSee('Favourites')
             ->assertDontSee($user->email)->assertDontSee('Edit profile');
         $this->get('/users/ANA_B')->assertOk();
