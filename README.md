@@ -40,6 +40,7 @@ php artisan muser:make-admin you@example.com
 | Genres | `/genres` |
 | Album lists | `/lists` |
 | Your reviews and lists | `/dashboard` |
+| Your stats: top genres, artists, ratings over time | `/stats` |
 | Profile | `/profile` |
 | Contact | `/contact` |
 | Admin dashboard, albums, songs, artists, genres, users, messages (admins only) | `/admin` |
@@ -60,4 +61,5 @@ php artisan test
 - [x] **6. Lists:** create, order and share album lists
 - [x] **7. Back from v1:** artists, genres, song ratings, top rated songs
 - [x] **7b. Also from v1:** cover and artist image uploads, user management
-- [ ] **8. Services page promises:** recommendations, listening stats, playlists, discussions
+- [x] **8. Listening stats:** top genres, most rated artists, ratings by month and year
+- [ ] **8b. Also promised on the Services page:** recommendations, playlists, discussions
