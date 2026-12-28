@@ -72,7 +72,7 @@
                         <span class="text-[11px] uppercase tracking-wider font-semibold" style="color: {{ $list['accent'] }}">
                             {{ $list['count'] }} entries
                         </span>
-                        <span class="text-xs text-slate-500">by @{{ $list['curator'] }}</span>
+                        <span class="text-xs text-slate-500">by {{ '@'.$list['curator'] }}</span>
                     </div>
                     <h2 class="text-lg font-semibold text-white mb-2">{{ $list['title'] }}</h2>
                     <p class="text-sm text-slate-400 flex-grow">{{ $list['description'] }}</p>

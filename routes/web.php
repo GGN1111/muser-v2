@@ -11,9 +11,7 @@ use App\Http\Controllers\ReviewController;
 // ==========================================
 // PUBLIC ROUTES (No login required)
 // ==========================================
-Route::get('/', function () {
-    return view('home');
-});
+Route::get('/', [AlbumController::class, 'home']);
 
 Route::get('/albums', [AlbumController::class, 'index']);
 Route::get('/albums/{album}', [AlbumController::class, 'show']); // Fixed!

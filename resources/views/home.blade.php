@@ -43,32 +43,29 @@
     <!-- Popular Albums Grid -->
     <section class="max-w-6xl mx-auto px-4 py-20 w-full flex-grow">
         <div class="flex items-center justify-between mb-8">
-            <h2 class="text-2xl md:text-3xl font-bold text-white">Popular Albums This Week</h2>
+            <h2 class="text-2xl md:text-3xl font-bold text-white">Popular Albums</h2>
             <a href="/albums" class="text-sm text-[#00e054] hover:underline">View all</a>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
-            @php
-                $albums = [
-                    ['title' => 'Midnight Static', 'artist' => 'Nova Haze', 'rating' => '4.5'],
-                    ['title' => 'Concrete Bloom', 'artist' => 'Paper Skies', 'rating' => '4.0'],
-                    ['title' => 'Slow Static', 'artist' => 'The Longwave', 'rating' => '4.8'],
-                    ['title' => 'Neon Hours', 'artist' => 'Marigold Drift', 'rating' => '3.9'],
-                    ['title' => 'Glass Horizon', 'artist' => 'Winter Static', 'rating' => '4.2'],
-                    ['title' => 'Low Tide', 'artist' => 'Salt & Echo', 'rating' => '4.6'],
-                ];
-            @endphp
-
-            @foreach ($albums as $album)
-                <div class="group cursor-pointer">
-                    <div class="aspect-[2/3] bg-[#171b1f] border border-white/10 rounded-lg flex items-center justify-center mb-2 group-hover:border-[#00e054] transition">
-                        <span class="text-slate-500 text-xs px-2 text-center">{{ $album['title'] }}</span>
+            @forelse ($albums as $album)
+                <a href="/albums/{{ $album->id }}" class="group block">
+                    <div class="aspect-square bg-[#171b1f] border border-white/10 rounded-lg overflow-hidden mb-2 group-hover:border-[#00e054] transition">
+                        <img
+                            src="{{ $album->cover_image_url ?? 'https://placehold.co/400x400/1e293b/a9a9a9?text=No+Cover' }}"
+                            alt="{{ $album->title }}"
+                            class="w-full h-full object-cover"
+                        >
                     </div>
-                    <p class="text-sm text-slate-200 font-medium truncate">{{ $album['title'] }}</p>
-                    <p class="text-xs text-slate-500 truncate">{{ $album['artist'] }}</p>
-                    <p class="text-xs text-[#ff8000] mt-1">{{ $album['rating'] }} / 5</p>
-                </div>
-            @endforeach
+                    <p class="text-sm text-slate-200 font-medium truncate">{{ $album->title }}</p>
+                    <p class="text-xs text-slate-500 truncate">{{ $album->artist }}</p>
+                    @if ($album->reviews_count)
+                        <p class="text-xs text-[#ff8000] mt-1">{{ number_format($album->reviews_avg_rating, 1) }} / 5</p>
+                    @endif
+                </a>
+            @empty
+                <p class="col-span-full text-sm text-slate-500">No albums yet.</p>
+            @endforelse
         </div>
     </section>
 

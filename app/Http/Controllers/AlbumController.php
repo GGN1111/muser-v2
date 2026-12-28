@@ -7,6 +7,22 @@ use App\Models\Album;
 
 class AlbumController extends Controller
 {
+    /**
+     * Home page, with the most reviewed albums first.
+     */
+    public function home()
+    {
+        $albums = Album::withCount('reviews')
+            ->withAvg('reviews', 'rating')
+            ->orderByDesc('reviews_count')
+            ->orderByDesc('reviews_avg_rating')
+            ->latest()
+            ->take(6)
+            ->get();
+
+        return view('home', ['albums' => $albums]);
+    }
+
     public function index()
     {
         // Fetch all albums from the database, with their average rating
