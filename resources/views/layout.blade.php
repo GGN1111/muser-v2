@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Muser - @yield('title', 'Home')</title>
-    <link rel="icon" href="/images/muser-mark.svg?v=2" type="image/svg+xml">
+    <link rel="icon" href="/images/muser-mark.svg?v=3" type="image/svg+xml">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="font-['Segoe_UI',_sans-serif] bg-[#14181c] text-slate-300 min-h-screen flex flex-col">
@@ -13,7 +13,7 @@
     <nav class="bg-[#1c2228] border-b border-white/5 sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-y-2 min-h-16">
             <a href="/" class="flex items-center gap-2.5 text-2xl font-bold text-white" aria-label="Muser home">
-                <img src="/images/muser-mark.svg?v=2" alt="" width="36" height="36"><span><span class="text-[#e8b647]">mus</span>er</span>
+                <img src="/images/muser-mark.svg?v=3" alt="" width="36" height="36"><span><span class="text-[#e8b647]">mus</span>er</span>
             </a>
             <form action="/search" role="search" class="hidden lg:block">
                 <input type="search" name="q" maxlength="100" required aria-label="Search albums, songs and artists" placeholder="Search"

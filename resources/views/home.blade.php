@@ -33,7 +33,7 @@
 
         <div class="w-full md:w-1/2 bg-gradient-to-br from-[#1c2228] to-[#0d1114] flex items-center justify-center min-h-[360px] md:min-h-0 relative overflow-hidden">
             <div class="absolute inset-0 opacity-40 bg-[radial-gradient(circle_at_30%_30%,#e8b64733,transparent_60%)]"></div>
-            <img src="/images/muser-logo.png?v=2" alt="Muser" width="1006" height="1006" class="w-64 md:w-80 h-auto my-12 border border-white/10 rounded-2xl relative z-10">
+            <img src="/images/muser-logo.png?v=3" alt="Muser" width="2000" height="2000" class="w-64 md:w-80 h-auto my-12 border border-white/10 rounded-2xl relative z-10">
         </div>
 
     </section>
