@@ -16,7 +16,7 @@
                     Log. Rate. Review.
                 </h1>
                 <p class="text-lg text-slate-400 mb-8">
-                    Log, rate, and review the albums you listen to. Muser is the social platform
+                    Log, rate, and review the songs you listen to. Muser is the social platform
                     for music lovers to track their listening, discover new artists, and see what
                     the community is spinning right now.
                 </p>
