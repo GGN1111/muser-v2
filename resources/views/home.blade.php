@@ -33,12 +33,35 @@
 
         <div class="w-full md:w-1/2 bg-gradient-to-br from-[#1c2228] to-[#0d1114] flex items-center justify-center min-h-[360px] md:min-h-0 relative overflow-hidden">
             <div class="absolute inset-0 opacity-40 bg-[radial-gradient(circle_at_30%_30%,#00e05433,transparent_60%)]"></div>
-            <div class="w-2/3 h-2/3 bg-[#1c2228] border border-white/10 rounded-2xl flex items-center justify-center relative z-10">
-                <span class="text-slate-400 font-semibold text-lg tracking-wide">Now Spinning</span>
-            </div>
+            <img src="/images/muser-logo.png" alt="Muser" width="1006" height="1006" class="w-64 md:w-80 h-auto my-12 border border-white/10 rounded-2xl relative z-10">
         </div>
 
     </section>
+
+    @if ($recommended)
+        <!-- Recommended Albums -->
+        <section class="max-w-6xl mx-auto px-4 pt-20 w-full">
+            <h2 class="text-2xl md:text-3xl font-bold text-white mb-8">Recommended for you</h2>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+                @forelse ($recommended as $album)
+                    <a href="/albums/{{ $album->id }}" class="group block min-w-0">
+                        <div class="aspect-square bg-[#171b1f] border border-white/10 rounded-lg overflow-hidden mb-2 group-hover:border-[#00e054] transition">
+                            <img src="{{ $album->coverUrl() }}" alt="{{ $album->title }}" class="w-full h-full object-cover">
+                        </div>
+                        <p class="text-sm text-slate-200 font-medium truncate">{{ $album->title }}</p>
+                        <p class="text-xs text-slate-500 truncate">{{ $album->artist->name }}</p>
+                        <p class="text-xs text-slate-400 mt-1">{{ $album->reason }}</p>
+                    </a>
+                @empty
+                    <p class="col-span-full text-sm text-slate-400">
+                        Nothing to suggest yet. Rate more <a href="/albums" class="text-[#00e054] hover:underline">albums</a>
+                        and <a href="/songs" class="text-[#00e054] hover:underline">songs</a> you like, and matches will show up here.
+                    </p>
+                @endforelse
+            </div>
+        </section>
+    @endif
 
     <!-- Popular Albums Grid -->
     <section class="max-w-6xl mx-auto px-4 py-20 w-full flex-grow">

@@ -76,8 +76,8 @@
             <div class="max-w-lg">
                 <h2 class="text-2xl md:text-3xl font-bold mb-4 text-white">Artist Discovery</h2>
                 <p class="text-slate-400">
-                    Get personalized recommendations based on your ratings and explore trending
-                    and emerging artists across every genre.
+                    Get personalized recommendations based on your ratings and see which
+                    artists are trending with other listeners.
                 </p>
             </div>
         </div>

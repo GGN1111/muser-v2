@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Muser - @yield('title', 'Home')</title>
+    <link rel="icon" href="/images/muser-mark.svg" type="image/svg+xml">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="font-['Segoe_UI',_sans-serif] bg-[#14181c] text-slate-300 min-h-screen flex flex-col">
@@ -11,7 +12,9 @@
     <!-- Navigation -->
     <nav class="bg-[#1c2228] border-b border-white/5 sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-y-2 min-h-16">
-            <a href="/" class="text-xl font-bold tracking-wide text-white">Muser</a>
+            <a href="/" class="flex items-center gap-2.5 text-2xl font-bold text-white" aria-label="Muser home">
+                <img src="/images/muser-mark.svg" alt="" width="36" height="36">muser
+            </a>
             <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium">
                 <a href="/albums" class="{{ request()->is('albums') ? 'text-white' : 'text-slate-300' }} hover:text-[#00e054] transition">Albums</a>
                 <a href="/songs" class="{{ request()->is('songs') ? 'text-white' : 'text-slate-300' }} hover:text-[#00e054] transition">Songs</a>

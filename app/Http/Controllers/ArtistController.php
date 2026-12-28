@@ -16,7 +16,10 @@ class ArtistController extends NamedItemController
 
     public function index()
     {
-        return view('artists', ['artists' => Artist::withCount(['albums', 'songs'])->orderBy('name')->get()]);
+        return view('artists', [
+            'trending' => Artist::trending(),
+            'artists' => Artist::withCount(['albums', 'songs'])->orderBy('name')->get(),
+        ]);
     }
 
     public function show(Artist $artist)

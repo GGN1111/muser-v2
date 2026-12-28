@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Muser Admin - @yield('title', 'Dashboard')</title>
+    <link rel="icon" href="/images/muser-mark.svg" type="image/svg+xml">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="font-['Segoe_UI',_sans-serif] bg-[#14181c] text-slate-300 min-h-screen flex">
@@ -11,8 +12,8 @@
     <!-- Sidebar -->
     <aside class="w-64 bg-[#171b1f] border-r border-white/5 flex flex-col shrink-0">
         <div class="h-16 flex items-center px-6 border-b border-white/5">
-            <a href="/admin" class="text-xl font-bold tracking-wide text-white">
-                Muser <span class="text-[#00e054]">Admin</span>
+            <a href="/admin" class="flex items-center gap-2.5 text-xl font-bold text-white">
+                <img src="/images/muser-mark.svg" alt="" width="32" height="32">muser <span class="text-[#00e054]">Admin</span>
             </a>
         </div>
 

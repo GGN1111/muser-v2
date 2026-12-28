@@ -5,13 +5,14 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Album;
 use App\Models\Artist;
+use App\Support\Recommendations;
 
 class AlbumController extends Controller
 {
     /**
      * Home page, with the most reviewed albums first.
      */
-    public function home()
+    public function home(Request $request)
     {
         $albums = Album::withCount('reviews')
             ->withAvg('reviews', 'rating')
@@ -21,7 +22,10 @@ class AlbumController extends Controller
             ->take(6)
             ->get();
 
-        return view('home', ['albums' => $albums]);
+        return view('home', [
+            'albums' => $albums,
+            'recommended' => $request->user() ? (new Recommendations($request->user()))->albums() : null,
+        ]);
     }
 
     public function index()

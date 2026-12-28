@@ -62,4 +62,4 @@ php artisan test
 - [x] **7. Back from v1:** artists, genres, song ratings, top rated songs
 - [x] **7b. Also from v1:** cover and artist image uploads, user management
 - [x] **8. Listening stats:** top genres, most rated artists, ratings by month and year
-- [ ] **8b. Also promised on the Services page:** recommendations, trending artists
+- [x] **8b. Discovery:** album recommendations on the home page, trending artists
