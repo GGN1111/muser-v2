@@ -28,7 +28,7 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended('/admin/albums');
+        return redirect()->intended($request->user()->is_admin ? '/admin' : route('dashboard', absolute: false));
     }
 
     /**

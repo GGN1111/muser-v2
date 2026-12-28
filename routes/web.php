@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AlbumController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\SongController;
 use App\Http\Controllers\ProfileController;
 
@@ -25,10 +26,12 @@ Route::get('/contact', function () { return view('contact'); });
 
 
 // ==========================================
-// ADMIN ROUTES (Locked behind login!)
+// ADMIN ROUTES (Admins only)
 // ==========================================
-Route::prefix('admin')->middleware('auth')->group(function () {
-    
+Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
+
+    Route::get('/', [DashboardController::class, 'admin']);
+
     // Albums CRUD
     Route::get('/albums', [AlbumController::class, 'adminIndex']);
     Route::get('/albums/create', [AlbumController::class, 'create']);
@@ -50,6 +53,8 @@ Route::prefix('admin')->middleware('auth')->group(function () {
 // BREEZE AUTH ROUTES
 // ==========================================
 Route::middleware('auth')->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
