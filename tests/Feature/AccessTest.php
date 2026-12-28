@@ -39,7 +39,8 @@ class AccessTest extends TestCase
 
     public function test_navigation_links_to_login_and_account(): void
     {
-        $this->get('/')->assertSee('href="/login"', false)->assertSee('href="/register"', false);
+        $this->get('/')->assertSee('href="/login"', false)->assertDontSee('Sign up');
+        $this->get('/login')->assertSee('New to Muser?')->assertSee('href="'.route('register').'"', false);
 
         $this->actingAs(User::factory()->create())->get('/')
             ->assertSee('href="/dashboard"', false)

@@ -44,4 +44,9 @@
             </x-primary-button>
         </div>
     </form>
+
+    <p class="mt-6 pt-6 border-t border-white/5 text-sm text-slate-400 text-center">
+        New to Muser?
+        <a href="{{ route('register') }}" class="text-[#00e054] font-semibold hover:underline">Sign up</a>
+    </p>
 </x-guest-layout>

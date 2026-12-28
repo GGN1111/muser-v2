@@ -29,8 +29,7 @@
                         <button type="submit" class="text-slate-500 hover:text-red-500 transition">Log out</button>
                     </form>
                 @else
-                    <a href="/login" class="text-slate-300 hover:text-[#00e054] transition">Log in</a>
-                    <a href="/register" class="text-[#00e054] hover:underline">Sign up</a>
+                    <a href="/login" class="bg-[#00e054] text-[#14181c] font-semibold px-4 py-2 rounded-md hover:bg-[#00c94a] transition">Log in</a>
                 @endauth
             </div>
         </div>
