@@ -41,6 +41,21 @@
                     class="text-sm font-medium text-[#00e054] border border-[#00e054]/30 rounded-md inline-block px-5 py-2.5 hover:bg-[#00e054] hover:text-[#14181c] transition">
                     Rate & Review
                 </a>
+
+                @if ($myLists->isNotEmpty())
+                    <form method="POST" action="/albums/{{ $album->id }}/lists" class="flex flex-wrap gap-3 mt-6">
+                        @csrf
+                        <select name="list_id" aria-label="List" required
+                            class="min-w-0 max-w-full bg-[#14181c] border border-white/10 text-slate-200 text-sm rounded-md px-3 py-2">
+                            @foreach ($myLists as $list)
+                                <option value="{{ $list->id }}">{{ $list->title }}</option>
+                            @endforeach
+                        </select>
+                        <button type="submit" class="text-sm text-slate-300 border border-slate-700 rounded-md px-4 py-2 hover:border-[#00e054] hover:text-[#00e054] transition">
+                            Add to list
+                        </button>
+                    </form>
+                @endif
             </div>
         </div>
 

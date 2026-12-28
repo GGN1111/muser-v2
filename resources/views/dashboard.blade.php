@@ -33,6 +33,23 @@
                 <p class="text-sm text-slate-500">You have not reviewed anything yet. Pick an album to start.</p>
             @endforelse
         </div>
+
+        <div class="flex items-center justify-between mt-12 mb-6">
+            <h2 class="text-xl font-bold text-white">Your lists ({{ $lists->count() }})</h2>
+            <a href="/lists/create" class="text-sm text-[#00e054] hover:underline">New list</a>
+        </div>
+
+        <div class="space-y-4">
+            @forelse ($lists as $list)
+                <a href="/lists/{{ $list->id }}"
+                    class="flex justify-between gap-4 bg-[#171b1f] border border-white/5 rounded-lg p-6 text-sm hover:border-[#00e054]/40 transition">
+                    <span class="text-slate-200 font-medium break-words min-w-0">{{ $list->title }}</span>
+                    <span class="text-slate-500 shrink-0">{{ $list->albums_count }} {{ Str::plural('album', $list->albums_count) }}</span>
+                </a>
+            @empty
+                <p class="text-sm text-slate-500">You have not made any lists yet.</p>
+            @endforelse
+        </div>
     </section>
 
 @endsection

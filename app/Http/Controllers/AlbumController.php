@@ -83,7 +83,10 @@ class AlbumController extends Controller
     public function show(Album $album)
     {
         $album->load(['songs', 'reviews' => fn ($query) => $query->latest('updated_at'), 'reviews.user']);
-        return view('show-album', ['album' => $album]);
+        return view('show-album', [
+            'album' => $album,
+            'myLists' => auth()->user()?->albumLists()->orderBy('title')->get() ?? collect(),
+        ]);
     }
 
     private function validated(Request $request): array

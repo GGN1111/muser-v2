@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AlbumController;
+use App\Http\Controllers\AlbumListController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\SongController;
@@ -18,7 +19,8 @@ Route::get('/albums/{album}', [AlbumController::class, 'show']); // Fixed!
 
 Route::get('/songs', [SongController::class, 'index']); // Removed the duplicate
 
-Route::get('/lists', function () { return view('lists'); });
+Route::get('/lists', [AlbumListController::class, 'index']);
+Route::get('/lists/{list}', [AlbumListController::class, 'show'])->whereNumber('list');
 Route::get('/about', function () { return view('about'); });
 Route::get('/services', function () { return view('services'); });
 Route::get('/team', function () { return view('team'); });
@@ -62,6 +64,15 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/albums/{album}/reviews', [ReviewController::class, 'store']);
     Route::delete('/reviews/{review}', [ReviewController::class, 'destroy']);
+
+    // Album lists
+    Route::get('/lists/create', [AlbumListController::class, 'create']);
+    Route::post('/lists', [AlbumListController::class, 'store']);
+    Route::get('/lists/{list}/edit', [AlbumListController::class, 'edit']);
+    Route::put('/lists/{list}', [AlbumListController::class, 'update']);
+    Route::delete('/lists/{list}', [AlbumListController::class, 'destroy']);
+    Route::post('/lists/{list}/albums/{album}/up', [AlbumListController::class, 'moveUp']);
+    Route::post('/albums/{album}/lists', [AlbumListController::class, 'addAlbum']);
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

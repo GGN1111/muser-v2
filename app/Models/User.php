@@ -30,6 +30,11 @@ class User extends Authenticatable
             'is_admin' => 'boolean',
         ];
     }
+    public function albumLists()
+    {
+        return $this->hasMany(AlbumList::class);
+    }
+
     public function reviews()
 {
     return $this->hasMany(Review::class);

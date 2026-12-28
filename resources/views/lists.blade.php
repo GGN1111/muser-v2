@@ -6,87 +6,63 @@
 
     <!-- Page Header -->
     <header class="bg-[#171b1f] border-b border-white/5 py-14">
-        <div class="max-w-6xl mx-auto px-4">
-            <p class="uppercase tracking-widest text-xs text-[#ff8000] font-semibold mb-3">
-                Browse
-            </p>
-            <h1 class="text-3xl md:text-4xl font-bold text-white">Lists</h1>
-            <p class="text-slate-400 mt-2">Community-curated rankings, rotations, and playlists worth digging into.</p>
+        <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-end justify-between gap-6">
+            <div>
+                <p class="uppercase tracking-widest text-xs text-[#ff8000] font-semibold mb-3">
+                    Browse
+                </p>
+                <h1 class="text-3xl md:text-4xl font-bold text-white">Lists</h1>
+                <p class="text-slate-400 mt-2">Album rankings and rotations made by the community.</p>
+            </div>
+            <a href="/lists/create"
+                class="bg-[#00e054] text-[#14181c] font-semibold px-5 py-2.5 rounded-md hover:bg-[#00c94a] transition text-sm">
+                New list
+            </a>
         </div>
     </header>
 
     <!-- Lists Grid -->
     <section class="max-w-6xl mx-auto px-4 py-16 w-full flex-grow">
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            @php
-                $lists = [
-                    [
-                        'title' => 'Top 100 Albums of the 2020s',
-                        'curator' => 'mara_r',
-                        'count' => 100,
-                        'description' => 'The definitive ranking of the decade so far, updated every quarter.',
-                        'accent' => '#00e054',
-                    ],
-                    [
-                        'title' => 'Rainy Day Rotation',
-                        'curator' => 'deelistens',
-                        'count' => 24,
-                        'description' => 'Slow, atmospheric records for grey mornings and empty rooms.',
-                        'accent' => '#40bcf4',
-                    ],
-                    [
-                        'title' => 'Debut Albums That Changed Everything',
-                        'curator' => 'kjwrites',
-                        'count' => 42,
-                        'description' => 'First records so strong they redefined an entire genre.',
-                        'accent' => '#ff8000',
-                    ],
-                    [
-                        'title' => 'Late Night Drive Songs',
-                        'curator' => 'northbound',
-                        'count' => 30,
-                        'description' => 'Tracks built for empty highways and half-open windows.',
-                        'accent' => '#40bcf4',
-                    ],
-                    [
-                        'title' => 'Underrated Gems of 2024',
-                        'curator' => 'salt_and_echo',
-                        'count' => 18,
-                        'description' => 'Records that deserved a lot more attention than they got.',
-                        'accent' => '#00e054',
-                    ],
-                    [
-                        'title' => 'Best Album Closers Ever',
-                        'curator' => 'winterlight',
-                        'count' => 50,
-                        'description' => 'Final tracks that stick with you long after the record ends.',
-                        'accent' => '#ff8000',
-                    ],
-                ];
-            @endphp
+        @if (session('status'))
+            <p role="status" class="text-sm text-[#00e054] mb-6">{{ session('status') }}</p>
+        @endif
 
-            @foreach ($lists as $list)
-                <div class="bg-[#171b1f] border border-white/5 rounded-lg p-6 hover:border-[#00e054]/40 transition flex flex-col">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-[11px] uppercase tracking-wider font-semibold" style="color: {{ $list['accent'] }}">
-                            {{ $list['count'] }} entries
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            @forelse ($lists as $list)
+                <a href="/lists/{{ $list->id }}" class="bg-[#171b1f] border border-white/5 rounded-lg p-6 hover:border-[#00e054]/40 transition flex flex-col min-w-0">
+                    <div class="flex items-center justify-between gap-4 mb-4">
+                        <span class="text-xs font-semibold text-[#ff8000] shrink-0">
+                            {{ $list->albums->count() }} {{ Str::plural('album', $list->albums->count()) }}
                         </span>
-                        <span class="text-xs text-slate-500">by {{ '@'.$list['curator'] }}</span>
+                        <span class="text-xs text-slate-500 truncate">by {{ $list->user->name }}</span>
                     </div>
-                    <h2 class="text-lg font-semibold text-white mb-2">{{ $list['title'] }}</h2>
-                    <p class="text-sm text-slate-400 flex-grow">{{ $list['description'] }}</p>
-                    <div class="flex gap-1 mt-5">
-                        <div class="w-8 h-11 bg-[#1c2228] border border-white/10 rounded-sm"></div>
-                        <div class="w-8 h-11 bg-[#1c2228] border border-white/10 rounded-sm"></div>
-                        <div class="w-8 h-11 bg-[#1c2228] border border-white/10 rounded-sm"></div>
-                        <div class="w-8 h-11 bg-[#1c2228] border border-white/10 rounded-sm flex items-center justify-center text-[10px] text-slate-500">
-                            +{{ $list['count'] - 3 }}
-                        </div>
+                    <h2 class="text-lg font-semibold text-white mb-2 break-words">{{ $list->title }}</h2>
+                    <p class="text-sm text-slate-400 flex-grow break-words">{{ Str::limit($list->description, 140) }}</p>
+                    <div class="flex gap-1 mt-5 h-12">
+                        @foreach ($list->albums->take(4) as $album)
+                            <img
+                                src="{{ $album->cover_image_url ?? 'https://placehold.co/100x100/1e293b/a9a9a9?text=No+Cover' }}"
+                                alt="{{ $album->title }}"
+                                class="w-12 h-12 object-cover border border-white/10 rounded-sm"
+                            >
+                        @endforeach
+                        @if ($list->albums->count() > 4)
+                            <span class="w-12 h-12 bg-[#1c2228] border border-white/10 rounded-sm flex items-center justify-center text-xs text-slate-400">+{{ $list->albums->count() - 4 }}</span>
+                        @endif
                     </div>
-                </div>
-            @endforeach
+                </a>
+            @empty
+                <p class="col-span-full text-sm text-slate-500">No lists yet. Make the first one.</p>
+            @endforelse
         </div>
+
+        @if ($lists->hasPages())
+            <nav class="flex justify-between mt-10 text-sm text-[#00e054]" aria-label="Pages">
+                <span>@if ($lists->previousPageUrl())<a href="{{ $lists->previousPageUrl() }}" class="hover:underline">Newer lists</a>@endif</span>
+                <span>@if ($lists->nextPageUrl())<a href="{{ $lists->nextPageUrl() }}" class="hover:underline">Older lists</a>@endif</span>
+            </nav>
+        @endif
 
     </section>
 

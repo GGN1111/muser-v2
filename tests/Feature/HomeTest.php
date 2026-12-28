@@ -28,9 +28,4 @@ class HomeTest extends TestCase
     {
         $this->get('/')->assertOk()->assertSee('No albums yet');
     }
-
-    public function test_lists_show_the_curator_name(): void
-    {
-        $this->get('/lists')->assertSee('by @mara_r')->assertDontSee('$list[', false);
-    }
 }

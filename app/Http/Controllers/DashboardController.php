@@ -17,6 +17,7 @@ class DashboardController extends Controller
     {
         return view('dashboard', [
             'reviews' => $request->user()->reviews()->with('album')->latest('updated_at')->get(),
+            'lists' => $request->user()->albumLists()->withCount('albums')->latest('id')->get(),
         ]);
     }
 
