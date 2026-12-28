@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AlbumController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\SongController;
 use App\Http\Controllers\ProfileController;
@@ -24,6 +25,7 @@ Route::get('/about', function () { return view('about'); });
 Route::get('/services', function () { return view('services'); });
 Route::get('/team', function () { return view('team'); });
 Route::get('/contact', function () { return view('contact'); });
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,1');
 
 
 // ==========================================
@@ -48,6 +50,10 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/songs/{song}/edit', [SongController::class, 'edit']);
     Route::put('/songs/{song}', [SongController::class, 'update']);
     Route::delete('/songs/{song}', [SongController::class, 'destroy']);
+
+    // Contact messages
+    Route::get('/messages', [ContactController::class, 'adminIndex']);
+    Route::delete('/messages/{message}', [ContactController::class, 'destroy']);
 });
 
 // ==========================================

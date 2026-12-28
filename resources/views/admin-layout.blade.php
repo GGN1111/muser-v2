@@ -29,6 +29,10 @@
                 class="flex items-center px-3 py-2.5 rounded-md text-sm font-medium {{ request()->is('admin/songs*') ? 'bg-[#1c2228] text-white' : 'text-slate-400 hover:bg-[#1c2228] hover:text-white' }} transition">
                 Manage Songs
             </a>
+            <a href="/admin/messages"
+                class="flex items-center px-3 py-2.5 rounded-md text-sm font-medium {{ request()->is('admin/messages') ? 'bg-[#1c2228] text-white' : 'text-slate-400 hover:bg-[#1c2228] hover:text-white' }} transition">
+                Messages
+            </a>
         </nav>
 
         <div class="px-3 py-6 border-t border-white/5 space-y-1">
