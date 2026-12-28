@@ -37,7 +37,7 @@ Route::get('/lists/{list}', [AlbumListController::class, 'show'])->whereNumber('
 Route::get('/users/{username}', PublicProfileController::class);
 Route::get('/search', SearchController::class);
 Route::get('/about', function () { return view('about'); });
-Route::get('/services', function () { return view('services'); });
+Route::redirect('/services', '/#services'); // Now a part of the home page
 Route::get('/team', function () { return view('team'); });
 Route::get('/contact', function () { return view('contact'); });
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,1');
@@ -112,6 +112,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profile/favorites', [ProfileController::class, 'updateFavorites']);
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 

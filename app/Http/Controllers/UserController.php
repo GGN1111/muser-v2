@@ -55,6 +55,7 @@ class UserController extends Controller
             'password' => [$user->exists ? 'nullable' : 'required', 'string', Password::defaults()],
             'is_admin' => 'nullable|boolean',
             'disabled' => 'nullable|boolean',
+            ...User::IMAGE_RULES,
         ], ['username.regex' => 'Use only letters, numbers and underscores in the username.']);
 
         $user->fill(Arr::only($validated, ['name', 'username', 'bio', 'email']));
@@ -72,6 +73,6 @@ class UserController extends Controller
             ]);
         }
 
-        $user->save();
+        $user->saveImageFrom($request);
     }
 }

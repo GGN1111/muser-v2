@@ -12,7 +12,7 @@ class AccessTest extends TestCase
 
     public function test_public_pages_load(): void
     {
-        foreach (['/', '/albums', '/songs', '/songs?sort=top', '/artists', '/genres', '/lists', '/about', '/services', '/team', '/contact', '/login', '/register', '/forgot-password'] as $page) {
+        foreach (['/', '/albums', '/songs', '/songs?sort=top', '/artists', '/genres', '/lists', '/about', '/team', '/contact', '/login', '/register', '/forgot-password'] as $page) {
             $this->get($page)->assertOk();
         }
     }
@@ -30,9 +30,13 @@ class AccessTest extends TestCase
         }
     }
 
-    public function test_services_page_offers_lists_but_not_playlists_or_discussions(): void
+    public function test_services_are_part_of_the_home_page(): void
     {
-        $this->get('/services')->assertSee('Custom Lists')->assertDontSee('laylist')->assertDontSee('iscussion');
+        $this->get('/services')->assertRedirect('/#services');
+        $this->get('/')->assertSee('id="services"', false)->assertDontSee('href="/services"', false)
+            ->assertSeeInOrder(['Muser lets you', 'Popular Songs'])
+            ->assertSee('Collect albums into lists')->assertDontSee('laylist')->assertDontSee('iscussion');
+        $this->actingAs(User::factory()->create())->get('/')->assertSeeInOrder(['Popular Songs', 'Muser lets you']);
     }
 
     public function test_guests_are_sent_to_login(): void

@@ -5,7 +5,7 @@
         </h2>
 
         <p class="mt-1 text-sm text-slate-400">
-            {{ __('Your name, username and bio are public. Your email is not.') }}
+            {{ __('Your name, username, picture and bio are public. Your email is not.') }}
             <a href="/users/{{ $user->username }}" class="text-gold hover:underline">{{ __('View public profile') }}</a>
         </p>
     </header>
@@ -14,9 +14,14 @@
         @csrf
     </form>
 
-    <form method="post" action="{{ route('profile.update') }}" class="mt-6 space-y-6">
+    <form method="post" action="{{ route('profile.update') }}" enctype="multipart/form-data" class="mt-6 space-y-6">
         @csrf
         @method('patch')
+
+        <div>
+            @include('image-field', ['label' => 'Profile picture', 'item' => $user])
+            <x-input-error class="mt-2" :messages="$errors->get('image')" />
+        </div>
 
         <div>
             <x-input-label for="name" :value="__('Name')" />

@@ -24,14 +24,14 @@
                     <input type="search" name="q" maxlength="100" required aria-label="Search albums, songs and artists" placeholder="Search"
                         class="w-full lg:w-44 bg-panel border border-white/10 text-sm font-normal text-slate-200 rounded-full px-4 py-2 lg:py-1.5 [color-scheme:dark] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold">
                 </form>
-                @foreach (['songs' => 'Songs', 'albums' => 'Albums', 'artists' => 'Artists', 'genres' => 'Genres', 'lists' => 'Lists', 'services' => 'Services'] as $path => $label)
+                @foreach (['songs' => 'Songs', 'albums' => 'Albums', 'artists' => 'Artists', 'genres' => 'Genres', 'lists' => 'Lists'] as $path => $label)
                     <a href="/{{ $path }}" class="py-2.5 lg:py-1 {{ request()->is($path, "{$path}/*") ? 'text-gold' : 'text-slate-300' }} hover:text-gold">{{ $label }}</a>
                 @endforeach
                 @auth
                     @if (auth()->user()->is_admin)
                         <a href="/admin" class="py-2.5 lg:py-1 text-slate-300 hover:text-gold">Admin</a>
                     @endif
-                    <a href="/dashboard" class="py-2.5 lg:py-1 {{ request()->is('dashboard') ? 'text-gold' : 'text-white' }} hover:text-gold">{{ '@'.auth()->user()->username }}</a>
+                    <a href="/dashboard" class="flex items-center gap-2 py-2.5 lg:py-1 {{ request()->is('dashboard') ? 'text-gold' : 'text-white' }} hover:text-gold"><x-avatar :user="auth()->user()" class="w-7 h-7 text-xs"/>{{ '@'.auth()->user()->username }}</a>
                     <form method="POST" action="/logout">
                         @csrf
                         <button type="submit" class="py-2.5 lg:py-1 text-slate-400 hover:text-red-400">Log out</button>

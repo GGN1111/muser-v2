@@ -4,27 +4,49 @@ namespace App\Http\Controllers;
 
 use App\Models\Album;
 use App\Models\Artist;
+use App\Models\Genre;
 use App\Models\Song;
 use Illuminate\Http\Request;
 
 class SongController extends Controller
 {
     /**
-     * Public listing of all songs.
+     * Public listing of all songs. Genre and decade come from a song's album.
      */
     public function index(Request $request)
     {
         $top = $request->query('sort') === 'top';
+        $filters = array_filter(array_map(
+            fn ($value) => is_string($value) && preg_match('/\A\d{1,9}\z/', $value) ? (int) $value : null,
+            $request->only(['genre', 'artist', 'decade']),
+        ));
 
         $songs = Song::with('album')->withAvg('ratings', 'rating')
             ->withCount('ratings')
+            ->when($filters['artist'] ?? null, fn ($query, $artist) => $query->where('artist_id', $artist))
+            ->when($filters['genre'] ?? null, fn ($query, $genre) => $query
+                ->whereHas('album.genres', fn ($genres) => $genres->whereKey($genre)))
+            ->when($filters['decade'] ?? null, fn ($query, $decade) => $query
+                ->whereHas('album', fn ($albums) => $albums->whereBetween('release_year', [$decade, $decade + 9])))
             ->when($top, fn ($query) => $query->has('ratings')
                 ->orderByDesc('ratings_avg_rating')
                 ->orderByDesc('ratings_count'))
             ->latest()
             ->get();
 
-        return view('songs', ['songs' => $songs, 'top' => $top]);
+        return view('songs', [
+            'songs' => $songs,
+            'top' => $top,
+            'filters' => $filters,
+            // Only choices that have songs
+            'choices' => [
+                'genre' => ['Genre', Genre::whereHas('albums.songs')->orderBy('name')->pluck('name', 'id')],
+                'artist' => ['Artist', Artist::has('songs')->orderBy('name')->pluck('name', 'id')],
+                'decade' => ['Decade', Album::has('songs')->pluck('release_year')
+                    ->map(fn ($year) => intdiv($year, 10) * 10)->unique()->sortDesc()
+                    ->mapWithKeys(fn ($decade) => [$decade => "{$decade}s"])],
+            ],
+        ]);
     }
 
     /**

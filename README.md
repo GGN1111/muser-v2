@@ -35,7 +35,7 @@ php artisan muser:make-admin you@example.com
 | --- | --- |
 | Home, most reviewed albums | `/` |
 | Albums, album details and reviews | `/albums` |
-| Songs, top rated songs, song ratings | `/songs` |
+| Songs with filters, top rated songs, song ratings | `/songs` |
 | Artists | `/artists` |
 | Genres | `/genres` |
 | Album lists | `/lists` |
@@ -43,7 +43,7 @@ php artisan muser:make-admin you@example.com
 | Search albums, songs and artists | `/search` |
 | A user's public profile | `/users/{username}` |
 | Your stats: top genres, artists, ratings over time | `/stats` |
-| Profile | `/profile` |
+| Profile, picture and favorite songs | `/profile` |
 | Contact | `/contact` |
 | Admin dashboard, albums, songs, artists, genres, users, messages (admins only) | `/admin` |
 
@@ -68,3 +68,4 @@ php artisan test
 - [x] **9. Search and profiles:** search, usernames, bios, public profiles
 - [x] **10. Needle rating:** drop the needle on a record to rate, in half points from 0.5 to 5
 - [x] **11. Listening room look:** cover-colored pages, spinning records, drawn covers, animations, phone menu
+- [x] **12. Profile extras:** profile pictures, four favorite songs, song filters, services on the home page

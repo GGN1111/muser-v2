@@ -6,11 +6,11 @@
 
     <header class="page-head py-10">
         <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-center gap-x-8 gap-y-6">
-            <span class="w-24 h-24 flex items-center justify-center rounded-full bg-deep border-4 border-gold text-4xl font-extrabold text-white" aria-hidden="true">{{ Str::upper(Str::substr($user->name, 0, 1)) }}</span>
+            <x-avatar :user="$user" class="w-28 h-28 text-5xl ring-4 ring-gold"/>
             <div class="flex-1 min-w-[15rem]">
                 <h1 class="text-3xl md:text-4xl font-extrabold text-white break-words">{{ $user->name }}</h1>
                 <p class="text-gold break-words">{{ '@'.$user->username }}</p>
-                {{-- A disabled account keeps its reviews and lists, but not its bio. --}}
+                {{-- A disabled account keeps its reviews and lists, but not its picture or bio. --}}
                 @if ($user->bio && ! $user->disabled_at)
                     <p class="text-slate-200 mt-3 max-w-2xl whitespace-pre-line break-words">{{ $user->bio }}</p>
                 @endif
@@ -30,6 +30,21 @@
     </header>
 
     <div class="max-w-6xl mx-auto px-4 py-10 w-full flex-grow space-y-10">
+        @if ($favorites->isNotEmpty() || $user->is(auth()->user()))
+            <section>
+                <h2 class="text-xl font-extrabold text-white mb-4">Favorite songs</h2>
+                @if ($favorites->isEmpty())
+                    <p class="text-sm text-slate-400"><a href="/profile#favorites" class="text-gold hover:underline">Pick up to four songs</a> to show here.</p>
+                @else
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-6" data-rise>
+                        @foreach ($favorites as $song)
+                            <x-cover-card :item="$song" :href="'/songs/'.$song->id"/>
+                        @endforeach
+                    </div>
+                @endif
+            </section>
+        @endif
+
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
             <section class="min-w-0">
                 <h2 class="text-xl font-extrabold text-white mb-4">Latest song ratings</h2>

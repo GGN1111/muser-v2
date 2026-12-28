@@ -15,6 +15,7 @@ class PublicProfileController extends Controller
 
         return view('show-user', [
             'user' => $user,
+            'favorites' => $user->favoriteSongs()->with('album')->get(),
             'reviews' => $user->reviews()->with('album')->latest('updated_at')->take(10)->get(),
             'songRatings' => $user->songRatings()->with('song')->latest('updated_at')->take(10)->get(),
             'lists' => $user->albumLists()->withCount('albums')->latest('id')->take(10)->get(),

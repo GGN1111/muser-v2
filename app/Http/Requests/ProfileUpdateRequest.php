@@ -30,6 +30,7 @@ class ProfileUpdateRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'username' => User::usernameRules($this->user()),
             'bio' => ['nullable', 'string', 'max:500'],
+            ...User::IMAGE_RULES,
             'email' => [
                 'required',
                 'string',

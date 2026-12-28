@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Models\Concerns\HasImage;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -17,7 +18,10 @@ use Illuminate\Validation\Rule;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, HasImage, Notifiable;
+
+    /** How many favorite songs a profile shows. */
+    public const FAVORITES = 4;
 
     /**
      * Get the attributes that should be cast.
@@ -71,6 +75,14 @@ class User extends Authenticatable
     public function albumLists()
     {
         return $this->hasMany(AlbumList::class);
+    }
+
+    /**
+     * The songs on top of the profile, in the user's own order.
+     */
+    public function favoriteSongs()
+    {
+        return $this->belongsToMany(Song::class, 'favorite_songs')->withPivot('position')->orderByPivot('position');
     }
 
     public function songRatings()

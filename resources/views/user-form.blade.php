@@ -9,7 +9,7 @@
     </header>
 
     <section class="flex-grow flex items-start justify-center px-8 py-12">
-        <form method="POST" action="/admin/users{{ $user->exists ? '/'.$user->id : '' }}"
+        <form method="POST" action="/admin/users{{ $user->exists ? '/'.$user->id : '' }}" enctype="multipart/form-data"
             class="w-full max-w-xl bg-panel border border-white/5 rounded-lg p-8 space-y-5">
             @csrf
             @if ($user->exists)
@@ -35,6 +35,8 @@
                 <textarea id="bio" name="bio" rows="3" maxlength="500"
                     class="w-full bg-night border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold">{{ old('bio', $user->bio) }}</textarea>
             </div>
+
+            @include('image-field', ['label' => 'Profile picture', 'item' => $user])
 
             <div>
                 <label for="email" class="block text-sm font-medium mb-1 text-slate-300">Email</label>

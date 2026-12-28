@@ -53,7 +53,12 @@
         </section>
     @endif
 
-    <div class="max-w-6xl mx-auto px-4 py-10 w-full flex-grow space-y-12">
+    {{-- New people read this first. Members see it below their own music. --}}
+    @guest
+        @include('services')
+    @endguest
+
+    <div class="max-w-6xl mx-auto px-4 {{ auth()->check() ? 'py-10' : 'pt-2 pb-10' }} w-full flex-grow space-y-12">
 
         @if ($recommended)
             <section>
@@ -115,5 +120,9 @@
             @endif
         </section>
     </div>
+
+    @auth
+        @include('services')
+    @endauth
 
 @endsection
