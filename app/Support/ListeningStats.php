@@ -72,11 +72,11 @@ class ListeningStats
     }
 
     /**
-     * How often the user gave each score, 5 down to 1.
+     * How often the user gave each score, 5 down to 0.5.
      */
     public function scores(): Collection
     {
-        return collect(range(5, 1))
+        return collect(range(5, 0.5, -0.5))
             ->map(fn ($score) => $this->row("{$score} / 5", $this->ratings->where('rating', $score)));
     }
 

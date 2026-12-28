@@ -9,7 +9,7 @@ class SongRating extends Model
 {
     protected $fillable = ['user_id', 'song_id', 'rating', 'content'];
 
-    protected $casts = ['rating' => 'integer'];
+    protected $casts = ['rating' => 'float'];
 
     public function user(): BelongsTo
     {

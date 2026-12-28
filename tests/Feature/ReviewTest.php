@@ -59,7 +59,7 @@ class ReviewTest extends TestCase
 
         $this->post("/albums/{$this->album->id}/reviews", ['rating' => 5, 'content' => 'It grew on me']);
 
-        $this->assertSame([5, 'It grew on me'], [Review::sole()->rating, Review::sole()->content]);
+        $this->assertSame([5.0, 'It grew on me'], [Review::sole()->rating, Review::sole()->content]);
     }
 
     public function test_bad_ratings_are_rejected(): void

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Album;
 use App\Models\Review;
+use App\Support\Rating;
 use Illuminate\Http\Request;
 
 class ReviewController extends Controller
@@ -15,9 +16,9 @@ class ReviewController extends Controller
     public function store(Request $request, Album $album)
     {
         $validated = $request->validate([
-            'rating' => 'required|integer|between:1,5',
+            'rating' => Rating::RULES,
             'content' => 'required|string|max:2000',
-        ]);
+        ], Rating::MESSAGES);
 
         $album->reviews()->updateOrCreate(['user_id' => $request->user()->id], $validated);
 

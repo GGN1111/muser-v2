@@ -68,7 +68,8 @@ class StatsTest extends TestCase
 
         $this->assertSame([2026, 2025], $stats->years);
         $this->assertSame([2026, 2, 2, 4.0], [$stats->year, $stats->albumCount(), $stats->songCount(), $stats->average()]);
-        $this->assertSame([2, 1, 0, 1, 0], $stats->scores()->pluck('count')->all());
+        $this->assertSame(['5 / 5' => 2, '4 / 5' => 1, '2 / 5' => 1], $stats->scores()->pluck('count', 'label')->filter()->all());
+        $this->assertSame(['5 / 5', '4.5 / 5', '0.5 / 5'], [$stats->scores()[0]['label'], $stats->scores()[1]['label'], $stats->scores()[9]['label']]);
 
         $all = new ListeningStats($this->user, 'all');
         $this->assertSame([null, 3, 2, 3.4], [$all->year, $all->albumCount(), $all->songCount(), $all->average()]);

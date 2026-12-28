@@ -1,4 +1,4 @@
-{{-- Rating form and reviews for an album or a song. --}}
+{{-- Rating form and reviews for an album or a song. $cover is the picture on the record. --}}
 <section id="reviews" class="max-w-4xl mx-auto px-4 pb-16 w-full space-y-6">
     <h2 class="text-xl md:text-2xl font-bold text-white">Reviews</h2>
 
@@ -13,16 +13,7 @@
             @csrf
             @include('form-errors')
 
-            <div>
-                <label for="rating" class="block text-sm font-medium mb-1 text-slate-300">Your rating</label>
-                <select id="rating" name="rating" required
-                    class="bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e8b647]">
-                    <option value="">Choose</option>
-                    @foreach (range(5, 1) as $stars)
-                        <option value="{{ $stars }}" @selected(old('rating', $mine?->rating) == $stars)>{{ $stars }} / 5</option>
-                    @endforeach
-                </select>
-            </div>
+            @include('rating-input', ['value' => old('rating', $mine?->rating ?? 0)])
 
             <div>
                 <label for="content" class="block text-sm font-medium mb-1 text-slate-300">Your review @unless ($textRequired)<span class="text-slate-500">(optional)</span>@endunless</label>

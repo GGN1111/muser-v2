@@ -39,7 +39,7 @@ class SongRatingTest extends TestCase
         $this->post("/songs/{$this->song->id}/ratings", ['rating' => 3])->assertRedirect("/songs/{$this->song->id}#reviews");
         $this->post("/songs/{$this->song->id}/ratings", ['rating' => 5, 'content' => 'On repeat']);
 
-        $this->assertSame(5, SongRating::sole()->rating);
+        $this->assertSame(5.0, SongRating::sole()->rating);
         $this->get("/songs/{$this->song->id}")->assertSee('5.0 / 5')->assertSee('On repeat');
         $this->get('/dashboard')->assertSee('Get You')->assertSee('On repeat');
 

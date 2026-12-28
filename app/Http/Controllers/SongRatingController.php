@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Song;
 use App\Models\SongRating;
+use App\Support\Rating;
 use Illuminate\Http\Request;
 
 class SongRatingController extends Controller
@@ -14,9 +15,9 @@ class SongRatingController extends Controller
     public function store(Request $request, Song $song)
     {
         $validated = $request->validate([
-            'rating' => 'required|integer|between:1,5',
+            'rating' => Rating::RULES,
             'content' => 'nullable|string|max:2000',
-        ]);
+        ], Rating::MESSAGES);
 
         $song->ratings()->updateOrCreate(
             ['user_id' => $request->user()->id],

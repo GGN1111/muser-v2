@@ -8,7 +8,7 @@ class Review extends Model
 {
     protected $fillable = ['user_id', 'album_id', 'rating', 'content'];
 
-    protected $casts = ['rating' => 'integer'];
+    protected $casts = ['rating' => 'float'];
 
     public function user()
 {

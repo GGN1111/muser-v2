@@ -15,10 +15,10 @@ class Recommendations
     /** The same artist is a stronger hint than the same genre. */
     private const ARTIST_WEIGHT = 2;
 
-    /** @var array<int, int> Artist id => how much the user likes them */
+    /** @var array<int, float> Artist id => how much the user likes them */
     private array $artists = [];
 
-    /** @var array<int, int> Genre id => how much the user likes it */
+    /** @var array<int, float> Genre id => how much the user likes it */
     private array $genres = [];
 
     public function __construct(private User $user)
@@ -34,9 +34,9 @@ class Recommendations
     }
 
     /**
-     * 4 and 5 count for, 1 and 2 count against, 3 changes nothing.
+     * Above 3 counts for, below 3 counts against, 3 changes nothing.
      */
-    private function learn(int $rating, int $artistId, Collection $genres): void
+    private function learn(float $rating, int $artistId, Collection $genres): void
     {
         $points = $rating - 3;
         $this->artists[$artistId] = ($this->artists[$artistId] ?? 0) + $points;
@@ -76,7 +76,7 @@ class Recommendations
             ->values();
     }
 
-    private function artistPoints(Album $album): int
+    private function artistPoints(Album $album): float
     {
         return self::ARTIST_WEIGHT * ($this->artists[$album->artist_id] ?? 0);
     }
