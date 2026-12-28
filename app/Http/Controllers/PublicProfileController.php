@@ -18,11 +18,11 @@ class PublicProfileController extends Controller
             'favorites' => $user->favoriteSongs()->with('album')->get(),
             'reviews' => $user->reviews()->with('album')->latest('updated_at')->take(10)->get(),
             'songRatings' => $user->songRatings()->with('song')->latest('updated_at')->take(10)->get(),
-            'lists' => $user->albumLists()->withCount('albums')->latest('id')->take(10)->get(),
+            'lists' => $user->songLists()->withCount('songs')->latest('id')->take(10)->get(),
             'totals' => [
                 'Album reviews' => $user->reviews()->count(),
                 'Song ratings' => $user->songRatings()->count(),
-                'Lists' => $user->albumLists()->count(),
+                'Lists' => $user->songLists()->count(),
             ],
         ]);
     }

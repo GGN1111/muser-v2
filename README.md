@@ -12,7 +12,7 @@ their stats. Admins manage the catalogue.
 - **Reviews:** add a few words to a rating, or leave only the score
 - **Discovery:** song recommendations based on what you rate highly, popular songs and trending artists
 - **Search and filters:** find songs, albums and artists, and filter songs by genre, artist or decade
-- **Lists:** collect albums in your own order and share them with a link
+- **Lists:** collect songs in your own order and share them with a link
 - **Profiles:** a username, picture, bio and four favorite songs
 - **Stats:** your top genres, most rated artists, and ratings by month and year
 - **Real music:** admins find songs online and add them, or whole albums, with genres, covers and artist photos

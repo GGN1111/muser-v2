@@ -56,7 +56,10 @@ class SongController extends Controller
     {
         $song->load(['album', 'ratings' => fn ($query) => $query->latest('updated_at'), 'ratings.user']);
 
-        return view('show-song', ['song' => $song]);
+        return view('show-song', [
+            'song' => $song,
+            'myLists' => auth()->user()?->songLists()->orderBy('title')->get() ?? collect(),
+        ]);
     }
 
     /**

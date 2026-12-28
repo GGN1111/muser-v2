@@ -11,7 +11,7 @@
                 '<circle cx="16" cy="16" r="12"/><path d="M21 11l-3 7-7 3 3-7 7-3z"/>'],
             ['/stats', 'See your top genres, your most rated artists and how your year in music went',
                 '<path d="M4 28h24M8 28V18M16 28V6M24 28V13" />'],
-            ['/lists', 'Collect albums into lists, put them in your own order and share them with a link',
+            ['/lists', 'Collect songs into lists, put them in your own order and share them with a link',
                 '<path d="M13 8h15M13 16h15M13 24h15"/><circle cx="5.5" cy="8" r="1.5"/><circle cx="5.5" cy="16" r="1.5"/><circle cx="5.5" cy="24" r="1.5"/>'],
             ['/profile', 'Show your four favorite songs on a profile with your own picture and bio',
                 '<path d="M16 27S4 20 4 12a6.5 6.5 0 0 1 12-3.5A6.5 6.5 0 0 1 28 12c0 8-12 15-12 15z"/>'],

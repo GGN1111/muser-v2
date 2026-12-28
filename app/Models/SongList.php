@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Facades\DB;
 
-class AlbumList extends Model
+class SongList extends Model
 {
     protected $fillable = ['title', 'description'];
 
@@ -17,33 +17,33 @@ class AlbumList extends Model
     }
 
     /**
-     * The albums in this list, in the order the owner chose.
+     * The songs in this list, in the order the owner chose.
      */
-    public function albums(): BelongsToMany
+    public function songs(): BelongsToMany
     {
-        return $this->belongsToMany(Album::class, 'album_list_items')
+        return $this->belongsToMany(Song::class, 'song_list_items')
             ->withPivot('position')
             ->orderByPivot('position');
     }
 
     /**
-     * Save the albums in exactly this order.
+     * Save the songs in exactly this order.
      */
-    public function setAlbums(array $albumIds): void
+    public function setSongs(array $songIds): void
     {
         $items = [];
-        foreach (array_values(array_unique(array_map('intval', $albumIds))) as $index => $id) {
+        foreach (array_values(array_unique(array_map('intval', $songIds))) as $index => $id) {
             $items[$id] = ['position' => $index + 1];
         }
 
-        DB::transaction(fn () => $this->albums()->sync($items));
+        DB::transaction(fn () => $this->songs()->sync($items));
     }
 
     /**
-     * Album ids in list order.
+     * Song ids in list order.
      */
-    public function albumIds(): array
+    public function songIds(): array
     {
-        return $this->albums()->pluck('albums.id')->all();
+        return $this->songs()->pluck('songs.id')->all();
     }
 }

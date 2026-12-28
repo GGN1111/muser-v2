@@ -72,9 +72,9 @@ class User extends Authenticatable
         return $username;
     }
 
-    public function albumLists()
+    public function songLists()
     {
-        return $this->hasMany(AlbumList::class);
+        return $this->hasMany(SongList::class);
     }
 
     /**

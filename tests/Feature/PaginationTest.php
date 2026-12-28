@@ -3,7 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Album;
-use App\Models\AlbumList;
+use App\Models\SongList;
 use App\Models\Artist;
 use App\Models\Genre;
 use App\Models\Song;
@@ -59,7 +59,7 @@ class PaginationTest extends TestCase
         foreach (range(10, 34) as $i) {
             $artist = Artist::named("Name {$i}");
             Album::create(['title' => "Name {$i}", 'artist_id' => $artist->id, 'release_year' => 2020]);
-            AlbumList::forceCreate(['title' => "Name {$i}", 'user_id' => $user->id]);
+            SongList::forceCreate(['title' => "Name {$i}", 'user_id' => $user->id]);
         }
 
         foreach (['albums' => ['Name 10', 'Name 34'], 'artists' => ['Name 10', 'Name 34'], 'lists' => ['Name 34', 'Name 10']] as $page => [$first, $last]) {

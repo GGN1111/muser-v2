@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AlbumController;
-use App\Http\Controllers\AlbumListController;
+use App\Http\Controllers\SongListController;
 use App\Http\Controllers\ArtistController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
@@ -33,8 +33,8 @@ Route::get('/artists/{artist}', [ArtistController::class, 'show']);
 Route::get('/genres', [GenreController::class, 'index']);
 Route::get('/genres/{genre}', [GenreController::class, 'show']);
 
-Route::get('/lists', [AlbumListController::class, 'index']);
-Route::get('/lists/{list}', [AlbumListController::class, 'show'])->whereNumber('list');
+Route::get('/lists', [SongListController::class, 'index']);
+Route::get('/lists/{list}', [SongListController::class, 'show'])->whereNumber('list');
 Route::get('/users/{username}', PublicProfileController::class);
 Route::get('/search', SearchController::class);
 Route::get('/about', function () { return view('about'); });
@@ -108,14 +108,14 @@ Route::middleware('auth')->group(function () {
     Route::post('/songs/{song}/ratings', [SongRatingController::class, 'store']);
     Route::delete('/song-ratings/{rating}', [SongRatingController::class, 'destroy']);
 
-    // Album lists
-    Route::get('/lists/create', [AlbumListController::class, 'create']);
-    Route::post('/lists', [AlbumListController::class, 'store']);
-    Route::get('/lists/{list}/edit', [AlbumListController::class, 'edit']);
-    Route::put('/lists/{list}', [AlbumListController::class, 'update']);
-    Route::delete('/lists/{list}', [AlbumListController::class, 'destroy']);
-    Route::post('/lists/{list}/albums/{album}/up', [AlbumListController::class, 'moveUp']);
-    Route::post('/albums/{album}/lists', [AlbumListController::class, 'addAlbum']);
+    // Song lists
+    Route::get('/lists/create', [SongListController::class, 'create']);
+    Route::post('/lists', [SongListController::class, 'store']);
+    Route::get('/lists/{list}/edit', [SongListController::class, 'edit']);
+    Route::put('/lists/{list}', [SongListController::class, 'update']);
+    Route::delete('/lists/{list}', [SongListController::class, 'destroy']);
+    Route::post('/lists/{list}/songs/{song}/up', [SongListController::class, 'moveUp']);
+    Route::post('/songs/{song}/lists', [SongListController::class, 'addSong']);
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

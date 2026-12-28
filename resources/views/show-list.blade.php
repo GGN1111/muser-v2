@@ -36,27 +36,28 @@
         @endif
 
         <ol class="bg-panel border border-white/5 rounded-lg overflow-hidden" data-rise>
-            @forelse ($list->albums as $album)
-                <li class="flex items-center gap-4 px-6 py-4 border-b border-white/5 last:border-b-0">
+            @forelse ($list->songs as $song)
+                <li class="flex items-center gap-3 sm:gap-4 px-3 sm:px-6 py-3 border-b border-white/5 last:border-b-0">
                     <span class="text-slate-500 text-sm w-6 text-right shrink-0">{{ $loop->iteration }}</span>
                     <img
-                        src="{{ $album->coverUrl() }}"
+                        src="{{ $song->coverUrl() }}"
                         alt=""
                         class="w-12 h-12 object-cover border border-white/10 rounded-sm shrink-0"
                     >
                     <div class="flex-grow min-w-0">
-                        <a href="/albums/{{ $album->id }}" class="block text-sm text-slate-100 font-medium truncate hover:text-gold transition">{{ $album->title }}</a>
-                        <p class="text-xs text-slate-500 truncate">{{ $album->artist->name }}, {{ $album->release_year }}</p>
+                        <a href="/songs/{{ $song->id }}" class="block text-sm text-slate-100 font-medium truncate hover:text-gold transition">{{ $song->title }}</a>
+                        <p class="text-xs text-slate-500 truncate">{{ $song->artist->name }}</p>
                     </div>
+                    <span class="text-sm text-slate-400 tabular-nums shrink-0">{{ $song->duration }}</span>
                     @if ($isOwner && ! $loop->first)
-                        <form method="POST" action="/lists/{{ $list->id }}/albums/{{ $album->id }}/up">
+                        <form method="POST" action="/lists/{{ $list->id }}/songs/{{ $song->id }}/up" class="shrink-0">
                             @csrf
-                            <button type="submit" aria-label="Move {{ $album->title }} up" class="text-xs text-slate-400 hover:text-gold transition">Move up</button>
+                            <button type="submit" aria-label="Move {{ $song->title }} up" class="text-xs text-slate-400 hover:text-gold transition">Move up</button>
                         </form>
                     @endif
                 </li>
             @empty
-                <li class="px-6 py-10 text-center text-sm text-slate-500">This list has no albums yet.</li>
+                <li class="px-6 py-10 text-center text-sm text-slate-500">This list has no songs yet.</li>
             @endforelse
         </ol>
     </section>

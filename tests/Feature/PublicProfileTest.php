@@ -18,7 +18,7 @@ class PublicProfileTest extends TestCase
         $user = User::factory()->create(['name' => 'Ana', 'username' => 'ana_b', 'bio' => 'I like <b>vinyl</b>.']);
         $album = Album::create(['title' => 'Blonde', 'artist_id' => Artist::named('Frank Ocean')->id, 'release_year' => 2016]);
         $user->reviews()->create(['album_id' => $album->id, 'rating' => 5, 'content' => 'A classic']);
-        $user->albumLists()->create(['title' => 'Favourites']);
+        $user->songLists()->create(['title' => 'Favourites']);
 
         $this->get('/users/ana_b')->assertOk()
             ->assertSee('Ana')->assertSee('@ana_b')->assertSee('I like <b>vinyl</b>.')->assertDontSee('<b>vinyl</b>', false)

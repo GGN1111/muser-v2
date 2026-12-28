@@ -38,7 +38,7 @@
                             Joined {{ $user->created_at?->format('j M Y') ?? 'unknown' }}.
                             {{ $user->reviews_count }} {{ Str::plural('review', $user->reviews_count) }},
                             {{ $user->song_ratings_count }} {{ Str::plural('song rating', $user->song_ratings_count) }},
-                            {{ $user->album_lists_count }} {{ Str::plural('list', $user->album_lists_count) }}
+                            {{ $user->song_lists_count }} {{ Str::plural('list', $user->song_lists_count) }}
                         </p>
                     </div>
                     <a href="/admin/users/{{ $user->id }}/edit" class="text-xs max-lg:text-sm max-lg:py-2 text-slate-400 hover:text-gold transition">Edit</a>

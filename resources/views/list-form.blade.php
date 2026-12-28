@@ -13,7 +13,7 @@
 
     <section class="max-w-2xl mx-auto px-4 py-10 w-full flex-grow">
         <form method="POST" action="{{ $list->exists ? "/lists/{$list->id}" : '/lists' }}"
-            class="bg-panel border border-white/5 rounded-lg p-8 space-y-5">
+            class="bg-panel border border-white/5 rounded-lg p-5 sm:p-8 space-y-5">
             @csrf
             @if ($list->exists)
                 @method('PUT')
@@ -36,20 +36,22 @@
             </div>
 
             <fieldset>
-                <legend class="text-sm font-medium mb-1 text-slate-300">Albums</legend>
+                <legend class="text-sm font-medium mb-1 text-slate-300">Songs</legend>
                 <p class="text-xs text-slate-500 mb-2">You can change the order after saving.</p>
                 {{-- After a mistake, use what was submitted, even if every box was unticked. --}}
-                @php($ticked = $errors->any() ? old('albums', []) : $chosen)
-                <div class="max-h-80 overflow-y-auto border border-white/10 rounded-md divide-y divide-white/5">
-                    @forelse ($albums as $album)
+                @php($ticked = $errors->any() ? old('songs', []) : $chosen)
+                <input type="search" id="find-song" aria-label="Find a song or artist" placeholder="Find a song or artist"
+                    class="w-full mb-2 bg-night border border-white/10 text-slate-200 text-sm rounded-md px-3 py-2 [color-scheme:dark] placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-gold">
+                <div id="song-choices" class="max-h-80 overflow-y-auto border border-white/10 rounded-md divide-y divide-white/5">
+                    @forelse ($songs as $song)
                         <label class="flex items-center gap-3 px-3 py-2 text-sm cursor-pointer hover:bg-raised">
-                            <input type="checkbox" name="albums[]" value="{{ $album->id }}" class="accent-gold"
-                                @checked(in_array($album->id, $ticked))>
-                            <span class="text-slate-200">{{ $album->title }}</span>
-                            <span class="text-slate-500">{{ $album->artist->name }}</span>
+                            <input type="checkbox" name="songs[]" value="{{ $song->id }}" class="accent-gold"
+                                @checked(in_array($song->id, $ticked))>
+                            <span class="text-slate-200">{{ $song->title }}</span>
+                            <span class="text-slate-500">{{ $song->artist->name }}</span>
                         </label>
                     @empty
-                        <p class="px-3 py-4 text-sm text-slate-500">There are no albums to choose from yet.</p>
+                        <p class="px-3 py-4 text-sm text-slate-500">There are no songs to choose from yet.</p>
                     @endforelse
                 </div>
             </fieldset>
@@ -66,5 +68,18 @@
             </div>
         </form>
     </section>
+
+    <script>
+        // Show only the songs that match. Ticked songs stay ticked while hidden.
+        const find = document.getElementById('find-song');
+        const plain = (text) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+        find.addEventListener('input', () => {
+            const words = plain(find.value).split(/\s+/);
+            document.querySelectorAll('#song-choices label').forEach((row) => {
+                row.classList.toggle('hidden', !words.every((word) => plain(row.textContent).includes(word)));
+            });
+        });
+        find.addEventListener('keydown', (event) => event.key === 'Enter' && event.preventDefault());
+    </script>
 
 @endsection

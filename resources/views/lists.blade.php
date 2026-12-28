@@ -9,7 +9,7 @@
         <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-end justify-between gap-6">
             <div>
                 <h1 class="text-3xl md:text-4xl font-extrabold text-white">Lists</h1>
-                <p class="text-slate-400 mt-2">Album rankings and rotations made by the community.</p>
+                <p class="text-slate-400 mt-2">Song rankings and rotations made by the community.</p>
             </div>
             <a href="/lists/create"
                 class="bg-gold text-night font-bold px-5 py-2.5 rounded-md hover:bg-gold-dark transition text-sm">
@@ -29,16 +29,18 @@
             @forelse ($lists as $list)
                 <a href="/lists/{{ $list->id }}" class="bg-panel border border-white/5 rounded-lg p-5 hover:border-gold/40 transition flex flex-col min-w-0">
                     <div class="grid grid-cols-4 gap-1 mb-4">
-                        @foreach ($list->albums->take(4) as $album)
-                            <img src="{{ $album->coverUrl() }}" alt="" class="w-full aspect-square object-cover rounded">
+                        {{-- Songs of one album share a cover, so show each cover once. --}}
+                        @php($covers = $list->songs->map->coverUrl()->unique()->take(4))
+                        @foreach ($covers as $cover)
+                            <img src="{{ $cover }}" alt="" class="w-full aspect-square object-cover rounded">
                         @endforeach
-                        @for ($i = $list->albums->count(); $i < 4; $i++)
+                        @for ($i = $covers->count(); $i < 4; $i++)
                             <span class="aspect-square rounded bg-raised"></span>
                         @endfor
                     </div>
                     <div class="flex items-center justify-between gap-4 mb-2">
                         <span class="text-xs font-bold text-gold shrink-0">
-                            {{ $list->albums->count() }} {{ Str::plural('album', $list->albums->count()) }}
+                            {{ $list->songs->count() }} {{ Str::plural('song', $list->songs->count()) }}
                         </span>
                         <span class="text-xs text-slate-500 truncate">by {{ $list->user->name }}</span>
                     </div>

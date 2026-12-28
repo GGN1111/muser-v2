@@ -35,7 +35,7 @@ class AccessTest extends TestCase
         $this->get('/services')->assertRedirect('/#services');
         $this->get('/')->assertSee('id="services"', false)->assertDontSee('href="/services"', false)
             ->assertSeeInOrder(['Muser lets you', 'Popular Songs'])
-            ->assertSee('Collect albums into lists')->assertDontSee('laylist')->assertDontSee('iscussion');
+            ->assertSee('Collect songs into lists')->assertDontSee('laylist')->assertDontSee('iscussion');
         $this->actingAs(User::factory()->create())->get('/')->assertSeeInOrder(['Popular Songs', 'Muser lets you']);
     }
 
