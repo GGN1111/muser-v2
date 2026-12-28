@@ -38,7 +38,7 @@ class CatalogueTest extends TestCase
     public function test_the_album_delete_button_deletes_the_album(): void
     {
         $album = Album::create(['artist_id' => Artist::named('Joji')->id] + $this->album);
-        preg_match('/<form action="([^"]+)" method="POST"\s+onsubmit/', $this->get('/admin/albums')->getContent(), $form);
+        preg_match('/<form [^>]*action="([^"]+)" method="POST"\s+onsubmit/', $this->get('/admin/albums')->getContent(), $form);
 
         $this->delete($form[1])->assertRedirect('/admin/albums');
         $this->assertModelMissing($album);

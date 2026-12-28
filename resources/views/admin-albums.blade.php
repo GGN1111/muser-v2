@@ -54,12 +54,12 @@
                     <div class="hidden md:block col-span-3 text-sm text-slate-400">{{ $album->artist->name }}</div>
                     <div class="hidden md:block col-span-2 text-sm text-slate-500">{{ $album->release_year }}</div>
 
-                    <div class="col-span-12 md:col-span-2 flex justify-end gap-4 mt-2 md:mt-0">
+                    <div class="col-span-12 md:col-span-2 flex items-center justify-end gap-4 mt-2 md:mt-0">
                         <a href="/admin/albums/{{ $album->id }}/edit"
                             class="text-xs text-slate-400 hover:text-gold transition">
                             Edit
                         </a>
-                        <form action="/admin/albums/{{ $album->id }}" method="POST"
+                        <form class="flex" action="/admin/albums/{{ $album->id }}" method="POST"
                             onsubmit="return confirm('Delete this album?');">
                             @csrf
                             @method('DELETE')

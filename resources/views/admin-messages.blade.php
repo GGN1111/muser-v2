@@ -18,7 +18,7 @@
                         <a href="mailto:{{ $message->email }}" class="text-gold ml-2 hover:underline">{{ $message->email }}</a>
                         <span class="text-slate-500 ml-2">{{ $message->created_at->diffForHumans() }}</span>
                     </p>
-                    <form method="POST" action="/admin/messages/{{ $message->id }}" onsubmit="return confirm('Delete this message?');">
+                    <form method="POST" class="flex" action="/admin/messages/{{ $message->id }}" onsubmit="return confirm('Delete this message?');">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="text-xs text-slate-400 hover:text-red-500 transition">Delete</button>

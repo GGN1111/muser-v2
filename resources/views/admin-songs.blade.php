@@ -49,12 +49,12 @@
                     <div class="hidden md:block col-span-3 text-sm text-slate-400">{{ $song->artist->name }}</div>
                     <div class="hidden md:block col-span-2 text-sm text-slate-500">{{ $song->duration }}</div>
 
-                    <div class="col-span-4 md:col-span-2 flex justify-end gap-4">
+                    <div class="col-span-4 md:col-span-2 flex items-center justify-end gap-4">
                         <a href="/admin/songs/{{ $song->id }}/edit"
                             class="text-xs text-slate-400 hover:text-gold transition">
                             Edit
                         </a>
-                        <form action="/admin/songs/{{ $song->id }}" method="POST"
+                        <form class="flex" action="/admin/songs/{{ $song->id }}" method="POST"
                             onsubmit="return confirm('Delete this song?');">
                             @csrf
                             @method('DELETE')

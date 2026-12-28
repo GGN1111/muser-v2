@@ -32,7 +32,7 @@
                         </p>
                     </div>
                     <a href="/admin/{{ $noun }}s/{{ $item->id }}/edit" class="text-xs text-slate-400 hover:text-gold transition">Edit</a>
-                    <form action="/admin/{{ $noun }}s/{{ $item->id }}" method="POST" onsubmit="return confirm('Delete this {{ $noun }}?');">
+                    <form class="flex" action="/admin/{{ $noun }}s/{{ $item->id }}" method="POST" onsubmit="return confirm('Delete this {{ $noun }}?');">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="text-xs text-slate-400 hover:text-red-500 transition">Delete</button>
