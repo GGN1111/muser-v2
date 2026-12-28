@@ -1,5 +1,5 @@
 {{-- Rating form and reviews for an album or a song. $cover is the picture on the record. --}}
-<section id="reviews" class="max-w-4xl mx-auto px-4 pb-16 w-full space-y-6">
+<section id="reviews" class="scroll-mt-28 max-w-4xl mx-auto px-4 pb-16 w-full space-y-6">
     <h2 class="text-xl md:text-2xl font-bold text-white">Reviews</h2>
 
     @if (session('status'))
@@ -9,7 +9,7 @@
     @auth
         @php($mine = $reviews->firstWhere('user_id', auth()->id()))
         <form id="review" method="POST" action="{{ $action }}"
-            class="bg-[#171b1f] border border-white/5 rounded-lg p-6 space-y-4">
+            class="scroll-mt-28 bg-[#171b1f] border border-white/5 rounded-lg p-6 space-y-4">
             @csrf
             @include('form-errors')
 
