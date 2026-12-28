@@ -14,6 +14,18 @@ class Artist extends Model
 
     protected $fillable = ['name', 'description'];
 
+    protected $casts = ['image_credit' => 'array'];
+
+    protected static function booted(): void
+    {
+        // The credit belongs to one photo, so it goes when the picture changes.
+        static::updating(function (Artist $artist) {
+            if ($artist->isDirty('image_path') && ! $artist->isDirty('image_credit')) {
+                $artist->image_credit = null;
+            }
+        });
+    }
+
     public function albums(): HasMany
     {
         return $this->hasMany(Album::class);

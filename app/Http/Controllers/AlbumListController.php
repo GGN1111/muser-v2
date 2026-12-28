@@ -11,7 +11,7 @@ class AlbumListController extends Controller
     public function index()
     {
         return view('lists', [
-            'lists' => AlbumList::with(['user', 'albums'])->latest('id')->paginate(24),
+            'lists' => $this->pages(AlbumList::with(['user', 'albums'])->latest('id'), 24),
         ]);
     }
 

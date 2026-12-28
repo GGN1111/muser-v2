@@ -5,12 +5,19 @@
 @section('content')
 
     <header class="bg-panel border-b border-white/5 px-8 py-8">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-4">
             <h1 class="text-2xl md:text-3xl font-bold text-white">Manage {{ ucfirst($noun) }}s</h1>
-            <a href="/admin/{{ $noun }}s/create"
-                class="bg-gold text-night font-semibold px-5 py-2.5 rounded-md hover:bg-gold-dark transition text-sm">
-                Add New {{ ucfirst($noun) }}
-            </a>
+            <div class="flex flex-wrap justify-end gap-3 text-sm font-semibold">
+                @if ($missingPictures ?? 0)
+                    <form action="/admin/artists/pictures" method="POST" onsubmit="this.querySelector('button').disabled = true; this.querySelector('button').textContent = 'Looking for pictures…';">
+                        @csrf
+                        <button type="submit" class="border border-gold text-gold px-5 py-2.5 rounded-md hover:bg-gold hover:text-night transition">Find missing pictures ({{ $missingPictures }})</button>
+                    </form>
+                @endif
+                <a href="/admin/{{ $noun }}s/create" class="bg-gold text-night px-5 py-2.5 rounded-md hover:bg-gold-dark transition">
+                    Add New {{ ucfirst($noun) }}
+                </a>
+            </div>
         </div>
     </header>
 

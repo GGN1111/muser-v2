@@ -13,7 +13,7 @@ use Throwable;
 /**
  * Looks up real songs in MusicBrainz, the open music encyclopedia. It asks
  * ListenBrainz, its sister site, which answers more reliably. Covers come
- * from the Cover Art Archive. None of them needs an account or a key.
+ * from the Cover Art Archive, artist photos from Wikimedia. None of them needs an account or a key.
  */
 class MusicCatalogue
 {
@@ -23,11 +23,15 @@ class MusicCatalogue
 
     private const ALBUMS = 'https://api.listenbrainz.org/1/metadata/release_group/';
 
+    private const WIKIDATA = 'https://www.wikidata.org/w/api.php';
+
+    private const COMMONS = 'https://commons.wikimedia.org/w/api.php';
+
     private const COVERS = 'https://coverartarchive.org/release/';
 
     /**
      * Songs matching a title, an artist or both, best match first. Each has:
-     * id, title, artist, album, album_id, album_artist, year, duration, genres, cover, thumbnail.
+     * id, title, artist, artist_wikidata, album, album_id, album_artist, year, duration, genres, cover, thumbnail.
      *
      * @throws ConnectionException|RequestException
      */
@@ -39,7 +43,7 @@ class MusicCatalogue
         }
 
         // Now and then the answer is empty by mistake, so ask twice and never remember nothing.
-        $key = 'music.search.'.md5(mb_strtolower($text));
+        $key = 'music.2.search.'.md5(mb_strtolower($text));
         $songs = Cache::get($key) ?? ($this->lookUp($text) ?: $this->lookUp($text));
         if ($songs) {
             Cache::put($key, $songs, now()->addDay());
@@ -63,7 +67,7 @@ class MusicCatalogue
      */
     public function find(string $id): ?array
     {
-        $song = Cache::get("music.song.{$id}") ?? $this->details([$id])[0] ?? null;
+        $song = Cache::get("music.2.song.{$id}") ?? $this->details([$id])[0] ?? null;
 
         return $song ? $this->withAlbumYear($song) : null;
     }
@@ -73,14 +77,14 @@ class MusicCatalogue
      */
     public function withAlbumYear(array $song): array
     {
-        $album = $song['album_id'] ? Cache::get("music.album.{$song['album_id']}") : null;
+        $album = $song['album_id'] ? Cache::get("music.2.album.{$song['album_id']}") : null;
 
         return $album ? ['year' => $album['year']] + $song : $song;
     }
 
     /**
      * Whole albums by their ids, as id => album. Each has: id, album,
-     * album_artist, year, genres, cover, and songs in order with
+     * album_artist, artist_wikidata, year, genres, cover, and songs in order with
      * title, artist, duration and track_number.
      *
      * @throws ConnectionException|RequestException
@@ -88,7 +92,7 @@ class MusicCatalogue
     public function albums(array $ids): array
     {
         $ids = array_values(array_unique(array_filter($ids, fn ($id) => Str::isUuid($id))));
-        $albums = array_filter(array_combine($ids, array_map(fn ($id) => Cache::get("music.album.{$id}"), $ids)));
+        $albums = array_filter(array_combine($ids, array_map(fn ($id) => Cache::get("music.2.album.{$id}"), $ids)));
 
         if ($missing = array_values(array_diff($ids, array_keys($albums)))) {
             $found = $this->http()->retry(2, 500)
@@ -97,7 +101,7 @@ class MusicCatalogue
 
             foreach ($missing as $id) {
                 if ($album = $this->readAlbum($id, $found[$id] ?? [])) {
-                    Cache::put("music.album.{$id}", $album, now()->addDay());
+                    Cache::put("music.2.album.{$id}", $album, now()->addDay());
                     $albums[$id] = $album;
                 }
             }
@@ -116,13 +120,60 @@ class MusicCatalogue
         }
 
         try {
-            $bytes = $this->http()->timeout(12)->get($song['cover'])->throw()->body();
+            return $this->picture($song['cover']);
         } catch (Throwable $problem) {
             report($problem);
 
             return null;
         }
+    }
 
+    /**
+     * An artist's photo from Wikimedia Commons, which only has free ones, as
+     * [bytes, extension, credit], or null if there is none.
+     *
+     * @throws ConnectionException|RequestException
+     */
+    public function photo(string $wikidata): ?array
+    {
+        $claims = $this->http()->get(self::WIKIDATA, [
+            'action' => 'wbgetclaims', 'entity' => $wikidata, 'property' => 'P18', 'format' => 'json',
+        ])->throw()->json('claims.P18') ?? [];
+        $file = collect($claims)->sortByDesc(fn ($claim) => ($claim['rank'] ?? '') === 'preferred')
+            ->value('mainsnak.datavalue.value');
+        if (! is_string($file)) {
+            return null;
+        }
+
+        $about = $this->http()->get(self::COMMONS, [
+            'action' => 'query', 'titles' => "File:{$file}", 'prop' => 'imageinfo', 'iiprop' => 'url|extmetadata', 'iiurlwidth' => 500,
+            'iiextmetadatafilter' => 'Artist|LicenseShortName|LicenseUrl', 'format' => 'json', 'formatversion' => 2,
+        ])->throw()->json('query.pages.0.imageinfo.0') ?? [];
+        $detail = fn (string $name) => Str::limit(Str::squish(html_entity_decode(strip_tags($about['extmetadata'][$name]['value'] ?? ''), ENT_QUOTES | ENT_HTML5)), 200);
+        $web = fn (?string $url) => $url && preg_match('~\Ahttps?://~', $url) ? $url : null;
+
+        // Without a license or a page to point at, the photo cannot be credited.
+        $source = $web($about['descriptionurl'] ?? null);
+        if (empty($about['thumburl']) || ! $source || ! $detail('LicenseShortName')) {
+            return null;
+        }
+
+        $picture = $this->picture($about['thumburl']);
+
+        return $picture ? [...$picture, [
+            'author' => $detail('Artist') ?: 'Unknown photographer',
+            'license' => $detail('LicenseShortName'),
+            'license_url' => $web($detail('LicenseUrl')),
+            'source' => $source,
+        ]] : null;
+    }
+
+    /**
+     * @return ?array{string, string} The bytes and the extension, or null if it is not a picture
+     */
+    private function picture(string $url): ?array
+    {
+        $bytes = $this->http()->timeout(12)->get($url)->throw()->body();
         $type = strlen($bytes) <= 5 * 1024 * 1024 ? (@getimagesizefromstring($bytes)[2] ?? null) : null;
         $extension = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_WEBP => 'webp'][$type] ?? null;
 
@@ -140,7 +191,7 @@ class MusicCatalogue
             ->map(fn ($id) => $this->read($id, $found[$id]))->values()->all();
 
         foreach ($songs as $song) {
-            Cache::put("music.song.{$song['id']}", $song, now()->addDay());
+            Cache::put("music.2.song.{$song['id']}", $song, now()->addDay());
         }
 
         return $songs;
@@ -161,6 +212,7 @@ class MusicCatalogue
             'id' => $id,
             'title' => $this->title($found['recording']['name'], $guests),
             'artist' => $artist,
+            'artist_wikidata' => $this->wikidata($found['artist'], $artist),
             'album' => isset($release['name']) ? Str::limit($this->tidy($release['name']), 250) : null,
             'album_id' => $release['release_group_mbid'] ?? null,
             'album_artist' => $this->splitGuests($release['album_artist_name'] ?? $artist)[0],
@@ -199,12 +251,23 @@ class MusicCatalogue
         return $songs ? [
             'id' => $id,
             'album' => Str::limit($this->tidy($about['name']), 250),
-            'album_artist' => $this->splitGuests($found['artist']['name'])[0],
+            'album_artist' => $artist = $this->splitGuests($found['artist']['name'])[0],
+            'artist_wikidata' => $this->wikidata($found['artist'], $artist),
             'year' => $year,
             'genres' => $this->genres($found['tag'] ?? []),
             'cover' => $cover ? "{$cover}-500.jpg" : null,
             'songs' => $songs,
         ] : null;
+    }
+
+    /**
+     * The Wikidata id of a credited artist. In "A & B" nobody is called that, so it has none.
+     */
+    private function wikidata(array $credit, string $name): ?string
+    {
+        $artist = collect($credit['artists'] ?? [])->first(fn ($artist) => $this->tidy($artist['name'] ?? '') === $name);
+
+        return preg_match('~/(Q\d+)\z~', $artist['rels']['wikidata'] ?? '', $match) ? $match[1] : null;
     }
 
     private function title(string $name, ?string $guests): string

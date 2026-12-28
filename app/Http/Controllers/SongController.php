@@ -32,10 +32,10 @@ class SongController extends Controller
                 ->orderByDesc('ratings_avg_rating')
                 ->orderByDesc('ratings_count'))
             ->latest()
-            ->get();
+            ->orderBy('id'); // Songs of one album are added together, in track order
 
         return view('songs', [
-            'songs' => $songs,
+            'songs' => $this->pages($songs, 25),
             'top' => $top,
             'filters' => $filters,
             // Only choices that have songs

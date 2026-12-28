@@ -5,7 +5,7 @@
     @if ($rank)
         <span class="w-5 text-center text-xl font-extrabold text-gold">{{ $rank }}</span>
     @endif
-    <img src="{{ $artist->imageUrl() ?? CoverArt::url($artist->name) }}" alt="" class="w-14 h-14 object-cover rounded-full shrink-0">
+    <img src="{{ $artist->imageUrl() ?? CoverArt::url($artist->name) }}" alt="" class="w-14 h-14 object-cover [object-position:50%_20%] rounded-full shrink-0">
     <span class="min-w-0">
         <span class="block font-bold text-white break-words">{{ $artist->name }}</span>
         <span class="block text-xs text-slate-400 mt-0.5">{{ $slot }}</span>

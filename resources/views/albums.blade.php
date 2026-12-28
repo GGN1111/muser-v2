@@ -19,6 +19,7 @@
             <p class="text-sm text-slate-400">No albums yet.</p>
         @else
             @include('album-grid', ['rate' => true])
+            <x-pages :items="$albums"/>
         @endif
     </section>
 

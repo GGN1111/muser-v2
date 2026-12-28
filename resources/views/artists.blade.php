@@ -32,6 +32,7 @@
                 <p class="col-span-full text-sm text-slate-500">No artists yet.</p>
             @endforelse
         </div>
+        <x-pages :items="$artists"/>
     </section>
 
 @endsection

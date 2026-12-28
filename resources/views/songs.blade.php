@@ -38,7 +38,7 @@
             <button type="submit" class="border border-gold text-gold font-bold px-4 py-2 rounded-md hover:bg-gold hover:text-night">Filter</button>
             @if ($filters)
                 <a href="/songs{{ $top ? '?sort=top' : '' }}" class="px-2 py-2 text-slate-300 hover:text-gold">Clear</a>
-                <span class="text-slate-400" role="status">{{ $songs->count() }} {{ Str::plural('song', $songs->count()) }}</span>
+                <span class="text-slate-400" role="status">{{ $songs->total() }} {{ Str::plural('song', $songs->total()) }}</span>
             @endif
         </form>
 
@@ -47,9 +47,10 @@
         @else
             <ol data-rise>
                 @foreach ($songs as $song)
-                    <x-song-row :song="$song" :rank="$top ? $loop->iteration : null"/>
+                    <x-song-row :song="$song" :rank="$top ? $songs->firstItem() + $loop->index : null"/>
                 @endforeach
             </ol>
+            <x-pages :items="$songs"/>
         @endif
 
     </section>

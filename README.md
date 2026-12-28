@@ -15,7 +15,7 @@ their stats. Admins manage the catalogue.
 - **Lists:** collect albums in your own order and share them with a link
 - **Profiles:** a username, picture, bio and four favorite songs
 - **Stats:** your top genres, most rated artists, and ratings by month and year
-- **Real music:** admins find songs online and add them, or whole albums, with genres and covers
+- **Real music:** admins find songs online and add them, or whole albums, with genres, covers and artist photos
 - **Admin area:** manage songs, albums, artists, genres, users and messages
 
 ## Screenshots
@@ -73,13 +73,19 @@ php artisan muser:make-admin you@example.com
 php artisan test
 ```
 
-## Real songs and covers
+## Real songs, covers and photos
 
 Admins can open **Find Music** (`/admin/music`), search for a song and add it with
 its artist, album, genres and cover, or add its whole album with every track. The details come from
 [MusicBrainz](https://musicbrainz.org) through ListenBrainz, and covers from the
 [Cover Art Archive](https://coverartarchive.org). No key is needed. Covers still belong
-to their artists and labels. On a live site, set `MUSIC_USER_AGENT` in `.env` to
+to their artists and labels.
+
+New artists get a free photo from [Wikimedia Commons](https://commons.wikimedia.org) if
+there is one, with its photographer and license named on the artist's page. For artists
+that are already there, use **Find missing pictures** in Manage Artists.
+
+On a live site, set `MUSIC_USER_AGENT` in `.env` to
 your site's name and address.
 
 ## About this version

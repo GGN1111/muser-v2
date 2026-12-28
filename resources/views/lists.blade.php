@@ -50,12 +50,7 @@
             @endforelse
         </div>
 
-        @if ($lists->hasPages())
-            <nav class="flex justify-between mt-10 text-sm text-gold" aria-label="Pages">
-                <span>@if ($lists->previousPageUrl())<a href="{{ $lists->previousPageUrl() }}" class="hover:underline">Newer lists</a>@endif</span>
-                <span>@if ($lists->nextPageUrl())<a href="{{ $lists->nextPageUrl() }}" class="hover:underline">Older lists</a>@endif</span>
-            </nav>
-        @endif
+        <x-pages :items="$lists"/>
 
     </section>
 

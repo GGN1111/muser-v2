@@ -6,6 +6,7 @@ use App\Models\Album;
 use App\Models\Artist;
 use App\Models\Genre;
 use App\Models\Song;
+use Illuminate\Http\Client\HttpClientException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -22,7 +23,7 @@ class MusicImport
     /** @var array<int, Collection> Each artist's songs by the key of their title */
     private array $songs = [];
 
-    public function __construct(private MusicCatalogue $catalogue) {}
+    public function __construct(private MusicCatalogue $catalogue, private ArtistPhotos $photos) {}
 
     /**
      * What Muser has of a found song: the song or null, and whether an import
@@ -54,6 +55,7 @@ class MusicImport
 
             return [$song, $song->album];
         });
+        $this->addPhoto($song->artist, $found['artist_wikidata'] ?? null);
 
         return [$song, $album && $this->sameAlbum($album, $found) && ! $this->addCover($album, $found)];
     }
@@ -91,6 +93,7 @@ class MusicImport
 
             return [$album, $gained];
         });
+        $this->addPhoto($album->artist, $found['artist_wikidata'] ?? null);
 
         return [$album, $gained, ! $this->addCover($album, $found)];
     }
@@ -112,18 +115,32 @@ class MusicImport
         return (bool) $cover;
     }
 
+    /**
+     * Give an artist a photo. An import does not fail without one: admins can look for it later.
+     */
+    private function addPhoto(Artist $artist, ?string $wikidata): void
+    {
+        try {
+            if ($wikidata) {
+                $this->photos->add($artist, $wikidata);
+            }
+        } catch (HttpClientException $problem) {
+            report($problem);
+        }
+    }
+
     private function song(array $found): ?Song
     {
         $artist = $this->artist($found['artist']);
 
-        return $artist ? $this->songsOf($artist)->get($this->key($found['title'])) : null;
+        return $artist ? $this->songsOf($artist)->get(self::key($found['title'])) : null;
     }
 
     private function newSong(array $found): Song
     {
         $artist = $this->artist($found['artist'], create: true);
         $song = new Song(['title' => $found['title'], 'duration' => $found['duration'], 'artist_id' => $artist->id]);
-        $this->songsOf($artist)->put($this->key($found['title']), $song);
+        $this->songsOf($artist)->put(self::key($found['title']), $song);
 
         return $song;
     }
@@ -132,7 +149,7 @@ class MusicImport
     {
         // Backwards, so that the oldest of two songs with one name wins.
         return $this->songs[$artist->id] ??= $artist->songs()->with('album')->orderByDesc('id')->get()->toBase()
-            ->keyBy(fn (Song $song) => $this->key($song->title));
+            ->keyBy(fn (Song $song) => self::key($song->title));
     }
 
     private function album(array $found): Album
@@ -155,7 +172,7 @@ class MusicImport
      */
     private function sameAlbum(Album $album, array $found): bool
     {
-        [$mine, $theirs] = [$this->key($album->title), $this->key($found['album'] ?? '')];
+        [$mine, $theirs] = [self::key($album->title), self::key($found['album'] ?? '')];
 
         return $mine === $theirs || ($album->release_year == $found['year'] && ! preg_match('/\d/', $mine.$theirs)
             && strlen($mine) > 4 && levenshtein($mine, $theirs) === 1);
@@ -163,11 +180,11 @@ class MusicImport
 
     private function artist(string $name, bool $create = false): ?Artist
     {
-        $this->artists ??= Artist::orderByDesc('id')->get()->toBase()->keyBy(fn (Artist $artist) => $this->key($artist->name));
-        $artist = $this->artists->get($this->key($name));
+        $this->artists ??= Artist::orderByDesc('id')->get()->toBase()->keyBy(fn (Artist $artist) => self::key($artist->name));
+        $artist = $this->artists->get(self::key($name));
 
         if (! $artist && $create) {
-            $this->artists->put($this->key($name), $artist = Artist::create(['name' => $name]));
+            $this->artists->put(self::key($name), $artist = Artist::create(['name' => $name]));
         }
 
         return $artist;
@@ -182,7 +199,7 @@ class MusicImport
      * Only the letters and digits, so "Tyler the Creator" is "Tyler, The
      * Creator". Guests in the title do not count.
      */
-    private function key(string $name): string
+    public static function key(string $name): string
     {
         $name = mb_strtolower(preg_replace('/\s*[(\[](?:feat|ft)\b.*?[)\]]/iu', '', $name));
         $plain = preg_replace('/\p{Mn}/u', '', \Normalizer::normalize($name, \Normalizer::FORM_D) ?: $name);

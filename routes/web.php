@@ -73,6 +73,7 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
     Route::delete('/songs/{song}', [SongController::class, 'destroy']);
 
     // Artists and genres CRUD
+    Route::post('/artists/pictures', [ArtistController::class, 'findPictures']);
     foreach (['artists' => ArtistController::class, 'genres' => GenreController::class] as $path => $controller) {
         Route::get("/{$path}", [$controller, 'adminIndex']);
         Route::get("/{$path}/create", [$controller, 'create']);

@@ -87,9 +87,9 @@ class AlbumController extends Controller
 
     public function index()
     {
-        // Fetch all albums from the database, with their average rating
-        $albums = Album::withAvg('reviews', 'rating')->get();
-        
+        // One page of albums, with their average rating
+        $albums = $this->pages(Album::withAvg('reviews', 'rating')->orderBy('id'), 24);
+
         // Pass the albums to the view
         return view('albums', ['albums' => $albums]);
     }
