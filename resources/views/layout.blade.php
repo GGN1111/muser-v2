@@ -9,7 +9,7 @@
 </head>
 <body class="font-sans bg-night text-slate-300 min-h-screen flex flex-col">
 
-    {{-- On the home page the header and footer have no color of their own, so the page looks like one piece. --}}
+    {{-- On the home page the header has no color of its own, so the cover behind it shows through. --}}
     @php($home = request()->is('/'))
 
     <!-- Navigation. On a phone the links are behind the menu button. -->
@@ -52,7 +52,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="{{ $home ? '' : 'bg-deep border-t border-white/5' }} py-8">
+    <footer class="bg-deep border-t border-white/5 py-8">
         <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-center gap-x-6 gap-y-3 text-sm text-slate-400">
             @foreach (['about' => 'About', 'team' => 'Team', 'contact' => 'Contact'] as $path => $label)
                 <a href="/{{ $path }}" class="{{ request()->is($path) ? 'text-gold' : '' }} hover:text-gold">{{ $label }}</a>

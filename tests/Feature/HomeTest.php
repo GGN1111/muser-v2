@@ -82,6 +82,13 @@ class HomeTest extends TestCase
         $this->get('/songs')->assertSee('bg-night border-b', false);
     }
 
+    public function test_the_home_footer_is_the_same_as_on_other_pages(): void
+    {
+        $footer = fn (string $page) => preg_match('/<footer.*?<\/footer>/s', $this->get($page)->getContent(), $found) ? $found[0] : null;
+        $this->assertNotNull($footer('/'));
+        $this->assertSame($footer('/songs'), $footer('/'));
+    }
+
     public function test_a_song_page_shows_how_people_voted(): void
     {
         $song = Song::create(['title' => 'Run', 'artist_id' => Artist::named('Joji')->id, 'duration' => '3:00']);

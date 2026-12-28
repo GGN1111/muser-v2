@@ -1,12 +1,28 @@
 # Muser v2
 
-A music rating and review web app, inspired by Letterboxd. Visitors browse albums
-and songs, registered users rate and review albums, and admins manage the catalogue.
+A music rating and review web app, inspired by Letterboxd. Visitors browse songs,
+albums and artists. Members rate and review what they listen to, make lists and see
+their stats. Admins manage the catalogue.
+
+![The Muser home page, with the top rated song of the week and recommendations](docs/screenshots/home.png)
 
 This is a Laravel rebuild of the original [Muser](https://github.com/GGN1111/muser),
 which was written in ASP.NET MVC.
 
 **Stack:** Laravel 13, PHP 8.3+, SQLite, Blade, Tailwind CSS, Alpine.js
+
+## Screenshots
+
+| Drop the needle to rate a song | Songs, top rated first |
+| --- | --- |
+| ![A song page with the record used for rating, and reviews](docs/screenshots/song.png) | ![The songs page with filters and scores](docs/screenshots/songs.png) |
+| **A public profile with favorite songs** | **Your listening stats** |
+| ![A profile with a bio and four favorite songs](docs/screenshots/profile.png) | ![The stats page with ratings by month](docs/screenshots/stats.png) |
+
+<img src="docs/screenshots/phone.png" alt="The home page on a phone" width="280">
+
+The artists, songs and listeners in these pictures are made up. Muser draws a cover
+for any album that doesn't have one.
 
 ## Running it
 
@@ -33,9 +49,9 @@ php artisan muser:make-admin you@example.com
 
 | Page | URL |
 | --- | --- |
-| Home, most reviewed albums | `/` |
+| Home: top rated song, recommendations, popular songs and albums, fresh reviews | `/` |
 | Albums, album details and reviews | `/albums` |
-| Songs with filters, top rated songs, song ratings | `/songs` |
+| Songs with filters, top rated songs, song ratings and reviews | `/songs` |
 | Artists | `/artists` |
 | Genres | `/genres` |
 | Album lists | `/lists` |
