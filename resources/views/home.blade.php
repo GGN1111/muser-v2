@@ -21,8 +21,8 @@
                     the community is spinning right now.
                 </p>
                 <div class="flex flex-wrap gap-4">
-                    <a href="/albums" class="bg-[#e8b647] text-[#14181c] font-semibold px-6 py-3 rounded-md hover:bg-[#d4a235] transition">
-                        Browse Albums
+                    <a href="/songs" class="bg-[#e8b647] text-[#14181c] font-semibold px-6 py-3 rounded-md hover:bg-[#d4a235] transition">
+                        Browse Songs
                     </a>
                     <a href="/lists" class="border border-slate-600 text-slate-200 font-semibold px-6 py-3 rounded-md hover:border-[#e8b647] hover:text-[#e8b647] transition">
                         Explore Lists

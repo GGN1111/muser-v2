@@ -23,9 +23,8 @@
             <p class="text-slate-400 leading-relaxed">
                 Muser was inspired by Letterboxd, the popular social platform where movie fans log,
                 rate, and review the films they watch. The idea was simple: why not build the same
-                experience for music? Instead of logging films, Muser lets you log the songs and
-                albums you listen to, rate them, and share your thoughts with a community of
-                fellow listeners.
+                experience for music? Instead of logging films, Muser lets you log the songs you
+                listen to, rate them, and share your thoughts with a community of fellow listeners.
             </p>
         </div>
 

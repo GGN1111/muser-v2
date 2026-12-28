@@ -27,6 +27,6 @@ class HomeTest extends TestCase
 
     public function test_home_loads_without_albums(): void
     {
-        $this->get('/')->assertOk()->assertSee('No albums yet');
+        $this->get('/')->assertOk()->assertSee('No albums yet')->assertSee('Browse Songs')->assertDontSee('Browse Albums');
     }
 }
