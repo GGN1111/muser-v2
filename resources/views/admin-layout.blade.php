@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muser Admin - @yield('title', 'Dashboard')</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-['Segoe_UI',_sans-serif] bg-[#14181c] text-slate-300 min-h-screen flex">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-[#171b1f] border-r border-white/5 flex flex-col shrink-0">
+        <div class="h-16 flex items-center px-6 border-b border-white/5">
+            <a href="/admin" class="text-xl font-bold tracking-wide text-white">
+                Muser <span class="text-[#00e054]">Admin</span>
+            </a>
+        </div>
+
+        <nav class="flex-grow px-3 py-6 space-y-1">
+            <a href="/admin"
+                class="flex items-center px-3 py-2.5 rounded-md text-sm font-medium {{ request()->is('admin') ? 'bg-[#1c2228] text-white' : 'text-slate-400 hover:bg-[#1c2228] hover:text-white' }} transition">
+                Dashboard
+            </a>
+            <a href="/admin/albums"
+                class="flex items-center px-3 py-2.5 rounded-md text-sm font-medium {{ request()->is('admin/albums*') ? 'bg-[#1c2228] text-white' : 'text-slate-400 hover:bg-[#1c2228] hover:text-white' }} transition">
+                Manage Albums
+            </a>
+            <a href="/admin/songs"
+                class="flex items-center px-3 py-2.5 rounded-md text-sm font-medium {{ request()->is('admin/songs*') ? 'bg-[#1c2228] text-white' : 'text-slate-400 hover:bg-[#1c2228] hover:text-white' }} transition">
+                Manage Songs
+            </a>
+        </nav>
+
+        <div class="px-3 py-6 border-t border-white/5 space-y-1">
+            <a href="/"
+                class="flex items-center px-3 py-2.5 rounded-md text-sm font-medium text-slate-500 hover:bg-[#1c2228] hover:text-[#00e054] transition">
+                Back to Public Site
+            </a>
+
+            <form method="POST" action="/logout">
+                @csrf
+                <button type="submit"
+                    class="w-full flex items-center px-3 py-2.5 rounded-md text-sm font-medium text-slate-500 hover:bg-[#1c2228] hover:text-red-500 transition">
+                    Logout
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex flex-col min-w-0">
+        @yield('content')
+    </main>
+
+</body>
+</html>

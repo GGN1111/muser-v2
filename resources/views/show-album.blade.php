@@ -1,0 +1,63 @@
+@extends('layout')
+
+@section('title', $album->title)
+
+@section('content')
+
+    <!-- Album Header Split -->
+    <section class="flex flex-col md:flex-row border-b border-white/5">
+
+        <!-- Cover Art -->
+        <div class="w-full md:w-2/5 bg-[#171b1f] flex items-center justify-center p-8 md:p-16">
+            <div class="w-full max-w-sm aspect-square rounded-lg overflow-hidden border border-white/10 shadow-2xl">
+                <img
+                    src="{{ $album->cover_image_url ?? 'https://placehold.co/600x600/1e293b/a9a9a9?text=No+Cover' }}"
+                    alt="{{ $album->title }}"
+                    class="w-full h-full object-cover"
+                >
+            </div>
+        </div>
+
+        <!-- Album Info -->
+        <div class="w-full md:w-3/5 flex items-center px-8 py-12 md:px-16">
+            <div class="max-w-lg">
+                <p class="uppercase tracking-widest text-xs text-[#00e054] font-semibold mb-4">
+                    Album
+                </p>
+                <h1 class="text-3xl md:text-5xl font-bold text-white leading-tight mb-3">
+                    {{ $album->title }}
+                </h1>
+                <p class="text-lg text-slate-400 mb-1">{{ $album->artist }}</p>
+                <p class="text-sm text-slate-600 mb-8">{{ $album->release_year }}</p>
+
+                <button type="button"
+                    class="text-sm font-medium text-[#00e054] border border-[#00e054]/30 rounded-md px-5 py-2.5 hover:bg-[#00e054] hover:text-[#14181c] transition">
+                    Rate & Review
+                </button>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Tracklist -->
+    <section class="max-w-4xl mx-auto px-4 py-16 w-full flex-grow">
+        <h2 class="text-xl md:text-2xl font-bold text-white mb-6">Tracklist</h2>
+
+        <div class="bg-[#171b1f] border border-white/5 rounded-lg overflow-hidden">
+
+            @forelse ($album->songs as $index => $song)
+                <div class="flex items-center gap-4 px-6 py-4 border-b border-white/5 last:border-b-0 hover:bg-[#1c2228] transition">
+                    <span class="text-slate-600 text-sm w-6 text-right">{{ $index + 1 }}</span>
+                    <span class="flex-grow text-slate-100 text-sm font-medium">{{ $song->title }}</span>
+                    <span class="text-slate-500 text-sm">{{ $song->duration }}</span>
+                </div>
+            @empty
+                <div class="px-6 py-10 text-center text-sm text-slate-500">
+                    No tracks have been added to this album yet.
+                </div>
+            @endforelse
+
+        </div>
+    </section>
+
+@endsection

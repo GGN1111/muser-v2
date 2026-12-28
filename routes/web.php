@@ -1,0 +1,58 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AlbumController;
+use App\Http\Controllers\SongController;
+use App\Http\Controllers\ProfileController;
+
+// ==========================================
+// PUBLIC ROUTES (No login required)
+// ==========================================
+Route::get('/', function () {
+    return view('home');
+});
+
+Route::get('/albums', [AlbumController::class, 'index']);
+Route::get('/albums/{album}', [AlbumController::class, 'show']); // Fixed!
+
+Route::get('/songs', [SongController::class, 'index']); // Removed the duplicate
+
+Route::get('/lists', function () { return view('lists'); });
+Route::get('/about', function () { return view('about'); });
+Route::get('/services', function () { return view('services'); });
+Route::get('/team', function () { return view('team'); });
+Route::get('/contact', function () { return view('contact'); });
+
+
+// ==========================================
+// ADMIN ROUTES (Locked behind login!)
+// ==========================================
+Route::prefix('admin')->middleware('auth')->group(function () {
+    
+    // Albums CRUD
+    Route::get('/albums', [AlbumController::class, 'adminIndex']);
+    Route::get('/albums/create', [AlbumController::class, 'create']);
+    Route::post('/albums', [AlbumController::class, 'store']);
+    Route::get('/albums/{album}/edit', [AlbumController::class, 'edit']);
+    Route::put('/albums/{album}', [AlbumController::class, 'update']);
+    Route::delete('/albums/{album}', [AlbumController::class, 'destroy']);
+
+    // Songs CRUD
+    Route::get('/songs', [SongController::class, 'adminIndex']);
+    Route::get('/songs/create', [SongController::class, 'create']);
+    Route::post('/songs', [SongController::class, 'store']);
+    Route::get('/songs/{song}/edit', [SongController::class, 'edit']);
+    Route::put('/songs/{song}', [SongController::class, 'update']);
+    Route::delete('/songs/{song}', [SongController::class, 'destroy']);
+});
+
+// ==========================================
+// BREEZE AUTH ROUTES
+// ==========================================
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+require __DIR__.'/auth.php';

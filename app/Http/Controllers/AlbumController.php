@@ -1,0 +1,82 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Album;
+
+class AlbumController extends Controller
+{
+    public function index()
+    {
+        // Fetch all albums from the database
+        $albums = Album::all();
+        
+        // Pass the albums to the view
+        return view('albums', ['albums' => $albums]);
+    }
+    public function adminIndex()
+    {
+    // Fetch the albums for the admin table
+    $albums = Album::all();
+    
+    // Return the new admin view
+    return view('admin-albums', ['albums' => $albums]);
+    }
+    public function create()
+    {
+        // This just shows the blank HTML form
+        return view('create-album');
+    }
+
+    public function store(Request $request)
+    {
+        // This validates the data and saves it to the database
+        $request->validate([
+            'title' => 'required',
+            'artist' => 'required',
+            'release_year' => 'required|integer',
+            'cover_image_url' => 'nullable|url'
+        ]);
+
+        Album::create($request->all());
+
+        // Send the user back to the albums grid after saving
+        return redirect('/admin/albums');
+    }
+    public function destroy(Album $album)
+    {
+    // Delete the album from the database
+    $album->delete();
+
+    // Send the user back to the updated grid
+    return redirect('/admin/albums');
+    }
+    public function edit(Album $album)
+    {
+        // Show the edit form with the album data
+        return view('edit-album', ['album' => $album]);
+    }
+
+    public function update(Request $request, Album $album)
+    {
+        // Validate the incoming data
+        $request->validate([
+            'title' => 'required',
+            'artist' => 'required',
+            'release_year' => 'required|integer',
+            'cover_image_url' => 'nullable|url'
+        ]);
+
+        // Update the album in the database
+        $album->update($request->all());
+
+        // Send the user back to the admin grid
+        return redirect('/admin/albums');
+    }
+    public function show(Album $album)
+    {
+        $album->load('songs');
+        return view('show-album', ['album' => $album]);
+    }
+}
