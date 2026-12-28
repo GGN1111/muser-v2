@@ -1,4 +1,4 @@
-@extends('layout')
+@extends('admin-layout')
 
 @section('title', 'Add Album')
 
@@ -19,10 +19,12 @@
     <section class="max-w-xl mx-auto px-4 py-16 w-full flex-grow">
         <form method="POST" action="/admin/albums" class="bg-[#171b1f] border border-white/5 rounded-lg p-8 space-y-5">
             @csrf
+            @include('form-errors')
 
             <div>
                 <label for="title" class="block text-sm font-medium mb-1 text-slate-300">Title</label>
                 <input type="text" id="title" name="title" required
+                    value="{{ old('title') }}"
                     class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054] focus:border-[#00e054] placeholder-slate-600"
                     placeholder="Album title">
             </div>
@@ -30,6 +32,7 @@
             <div>
                 <label for="artist" class="block text-sm font-medium mb-1 text-slate-300">Artist</label>
                 <input type="text" id="artist" name="artist" required
+                    value="{{ old('artist') }}"
                     class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054] focus:border-[#00e054] placeholder-slate-600"
                     placeholder="Artist name">
             </div>
@@ -37,6 +40,7 @@
             <div>
                 <label for="release_year" class="block text-sm font-medium mb-1 text-slate-300">Release Year</label>
                 <input type="number" id="release_year" name="release_year" min="1900" max="{{ date('Y') + 1 }}" required
+                    value="{{ old('release_year') }}"
                     class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054] focus:border-[#00e054] placeholder-slate-600"
                     placeholder="e.g. 2024">
             </div>
@@ -46,6 +50,7 @@
                     Cover Image URL <span class="text-slate-600">(optional)</span>
                 </label>
                 <input type="text" id="cover_image_url" name="cover_image_url"
+                    value="{{ old('cover_image_url') }}"
                     class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054] focus:border-[#00e054] placeholder-slate-600"
                     placeholder="https://example.com/cover.jpg">
             </div>

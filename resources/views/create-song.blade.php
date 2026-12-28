@@ -20,10 +20,12 @@
         <form method="POST" action="/admin/songs"
             class="w-full max-w-xl bg-[#171b1f] border border-white/5 rounded-lg p-8 space-y-5">
             @csrf
+            @include('form-errors')
 
             <div>
                 <label for="title" class="block text-sm font-medium mb-1 text-slate-300">Title</label>
                 <input type="text" id="title" name="title" required
+                    value="{{ old('title') }}"
                     class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054] focus:border-[#00e054] placeholder-slate-600"
                     placeholder="Track title">
             </div>
@@ -31,6 +33,7 @@
             <div>
                 <label for="artist" class="block text-sm font-medium mb-1 text-slate-300">Artist</label>
                 <input type="text" id="artist" name="artist" required
+                    value="{{ old('artist') }}"
                     class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054] focus:border-[#00e054] placeholder-slate-600"
                     placeholder="Artist name">
             </div>
@@ -38,6 +41,7 @@
             <div>
                 <label for="duration" class="block text-sm font-medium mb-1 text-slate-300">Duration</label>
                 <input type="text" id="duration" name="duration" required
+                    value="{{ old('duration') }}"
                     class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054] focus:border-[#00e054] placeholder-slate-600"
                     placeholder="e.g. 3:45">
             </div>
@@ -50,7 +54,7 @@
                     class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054] focus:border-[#00e054]">
                     <option value="">No album</option>
                     @foreach ($albums as $album)
-                        <option value="{{ $album->id }}">{{ $album->title }} - {{ $album->artist }}</option>
+                        <option value="{{ $album->id }}" @selected(old('album_id') == $album->id)>{{ $album->title }} - {{ $album->artist }}</option>
                     @endforeach
                 </select>
             </div>

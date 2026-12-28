@@ -59,7 +59,7 @@
                             class="text-xs text-slate-400 hover:text-[#40bcf4] transition">
                             Edit
                         </a>
-                        <form action="/albums/{{ $album->id }}" method="POST"
+                        <form action="/admin/albums/{{ $album->id }}" method="POST"
                             onsubmit="return confirm('Delete this album?');">
                             @csrf
                             @method('DELETE')

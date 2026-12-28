@@ -46,7 +46,7 @@ class SongController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'artist' => 'required|string|max:255',
-            'duration' => 'required|string|max:10',
+            'duration' => ['required', 'regex:/^\d{1,3}(:[0-5]\d){1,2}$/'], // 3:45 or 1:02:30
             'album_id' => 'nullable|exists:albums,id',
         ]);
 
@@ -73,7 +73,7 @@ class SongController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'artist' => 'required|string|max:255',
-            'duration' => 'required|string|max:10',
+            'duration' => ['required', 'regex:/^\d{1,3}(:[0-5]\d){1,2}$/'], // 3:45 or 1:02:30
             'album_id' => 'nullable|exists:albums,id',
         ]);
 

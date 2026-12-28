@@ -32,14 +32,9 @@ class AlbumController extends Controller
     public function store(Request $request)
     {
         // This validates the data and saves it to the database
-        $request->validate([
-            'title' => 'required',
-            'artist' => 'required',
-            'release_year' => 'required|integer',
-            'cover_image_url' => 'nullable|url'
-        ]);
+        $validated = $this->validated($request);
 
-        Album::create($request->all());
+        Album::create($validated);
 
         // Send the user back to the albums grid after saving
         return redirect('/admin/albums');
@@ -61,15 +56,10 @@ class AlbumController extends Controller
     public function update(Request $request, Album $album)
     {
         // Validate the incoming data
-        $request->validate([
-            'title' => 'required',
-            'artist' => 'required',
-            'release_year' => 'required|integer',
-            'cover_image_url' => 'nullable|url'
-        ]);
+        $validated = $this->validated($request);
 
         // Update the album in the database
-        $album->update($request->all());
+        $album->update($validated);
 
         // Send the user back to the admin grid
         return redirect('/admin/albums');
@@ -78,5 +68,15 @@ class AlbumController extends Controller
     {
         $album->load('songs');
         return view('show-album', ['album' => $album]);
+    }
+
+    private function validated(Request $request): array
+    {
+        return $request->validate([
+            'title' => 'required|string|max:255',
+            'artist' => 'required|string|max:255',
+            'release_year' => 'required|integer|between:1900,'.(date('Y') + 1),
+            'cover_image_url' => 'nullable|url:http,https|max:255',
+        ]);
     }
 }
