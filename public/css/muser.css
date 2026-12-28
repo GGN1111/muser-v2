@@ -24,16 +24,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .page-head > * { position: relative; z-index: 1; }
 
 /* The home page is one piece: the featured cover glows behind the top of it, header
-   included, and fades into the page. The header gets the page's color once you scroll. */
+   included, and fades into the page. */
 .backdrop {
     position: absolute; top: 0; left: 0; right: 0; height: 46rem; overflow: hidden; z-index: -1; pointer-events: none;
     -webkit-mask-image: linear-gradient(#000 35%, transparent); mask-image: linear-gradient(#000 35%, transparent);
 }
 .backdrop img { position: absolute; max-width: none; inset: -100px; width: calc(100% + 200px); height: calc(100% + 200px); object-fit: cover; filter: blur(60px) saturate(1.3); }
 .backdrop::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0f0d1ac4, #0f0d1aa8 40%); }
-.home-nav { transition: background-color .25s; }
-.home-nav.scrolled { background-color: #0f0d1af2; }
-@media (scripting: none) { .home-nav { position: relative; } }
 
 /* Song, album and artist headers take their color from a blurred cover */
 .tinted { position: relative; overflow: hidden; background: #1a1730; isolation: isolate; }

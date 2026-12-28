@@ -1,18 +1,10 @@
-// The phone menu, the home header, and the animations that CSS cannot do alone.
+// The phone menu, and the animations that CSS cannot do alone.
 (() => {
     const toggle = document.getElementById('menu-toggle');
     toggle?.addEventListener('click', () => {
         const open = document.getElementById('menu').classList.toggle('max-lg:hidden') === false;
         toggle.setAttribute('aria-expanded', open);
     });
-
-    // The home header is see-through until the page moves under it.
-    const homeNav = document.querySelector('.home-nav');
-    if (homeNav) {
-        const check = () => homeNav.classList.toggle('scrolled', scrollY > 8);
-        addEventListener('scroll', check, { passive: true });
-        check();
-    }
 
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 

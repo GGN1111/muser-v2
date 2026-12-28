@@ -13,7 +13,7 @@
     @php($home = request()->is('/'))
 
     <!-- Navigation. On a phone the links are behind the menu button. -->
-    <nav class="{{ $home ? 'home-nav' : 'bg-night/95 border-b border-white/10' }} sticky top-0 z-50">
+    <nav class="{{ $home ? '' : 'bg-night border-b border-white/10' }} relative z-50">
         <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center gap-x-6 min-h-16">
             <a href="/" class="flex items-center gap-2.5 text-2xl font-extrabold text-white" aria-label="Muser home">
                 <img src="/images/muser-mark.svg?v=3" alt="" width="36" height="36"><span><span class="text-gold">mus</span>er</span>

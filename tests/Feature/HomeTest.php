@@ -78,8 +78,8 @@ class HomeTest extends TestCase
 
     public function test_only_the_home_header_is_see_through(): void
     {
-        $this->get('/')->assertSee('home-nav', false)->assertDontSee('bg-night/95', false);
-        $this->get('/songs')->assertSee('bg-night/95', false)->assertDontSee('home-nav', false);
+        $this->get('/')->assertDontSee('bg-night border-b', false);
+        $this->get('/songs')->assertSee('bg-night border-b', false);
     }
 
     public function test_a_song_page_shows_how_people_voted(): void
