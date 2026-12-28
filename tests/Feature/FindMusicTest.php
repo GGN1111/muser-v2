@@ -32,6 +32,10 @@ class FindMusicTest extends TestCase
         ],
     ];
 
+    private const ALBUM = 'ee1588f0-ff93-429f-8e6a-7c350e02c52b';
+
+    private ?array $album = null;
+
     private int $coverStatus = 200;
 
     private ?string $coverBody = null;
@@ -43,6 +47,7 @@ class FindMusicTest extends TestCase
         Http::preventStrayRequests();
         Http::fake([
             'labs.api.listenbrainz.org/*' => fn () => Http::response([['recording_mbid' => self::ID], ['recording_mbid' => 'not-an-id']]),
+            'api.listenbrainz.org/1/metadata/release_group/*' => fn () => $this->album === [] ? Http::response('busy', 503) : Http::response([self::ALBUM => $this->album]),
             'api.listenbrainz.org/*' => fn () => Http::response([self::ID => $this->song]),
             'coverartarchive.org/*' => fn () => Http::response($this->coverBody ?? base64_decode(self::PNG), $this->coverStatus),
         ]);
@@ -52,6 +57,89 @@ class FindMusicTest extends TestCase
     private function add()
     {
         return $this->post('/admin/music', ['id' => self::ID, 'q' => 'joji run']);
+    }
+
+    /**
+     * An album of two discs. Its second song has a guest.
+     */
+    private function useAlbum(): void
+    {
+        $track = fn (string $name, ...$credits) => ['name' => $name, 'length' => 60000, 'artists' => array_map(
+            fn ($credit) => ['artist_credit_name' => $credit[0], 'join_phrase' => $credit[1] ?? ''], $credits)];
+        $this->song['release']['release_group_mbid'] = self::ALBUM;
+        $this->album = [
+            'artist' => ['name' => 'Joji'],
+            'release_group' => ['name' => 'Nectar', 'date' => '2020-09-25', 'caa_id' => 5, 'caa_release_mbid' => self::RELEASE],
+            'tag' => $this->song['tag'],
+            'recording' => ['mediums' => [
+                ['tracks' => [$track('Ew', ['Joji']), $track('Pretty Boy', ['Joji', ' feat. '], ['Lil Yachty'])]],
+                ['tracks' => [$track('Run', ['Joji'])]],
+            ]],
+        ];
+    }
+
+    private function addAlbum()
+    {
+        return $this->post('/admin/music/albums', ['id' => self::ALBUM, 'q' => 'joji run']);
+    }
+
+    public function test_a_whole_album_is_added_in_order(): void
+    {
+        $this->useAlbum();
+        $this->get('/admin/music?q=joji+run')->assertSee('Add song')->assertSee('Add whole album (3 songs)');
+        $this->addAlbum()->assertRedirect('/admin/music?q=joji+run')->assertSessionHas('status', 'Nectar is on Muser with 3 new songs.');
+
+        $album = Album::sole();
+        $this->assertSame(['Ew', 'Pretty Boy (feat. Lil Yachty)', 'Run'], $album->songs()->orderBy('track_number')->pluck('title')->all());
+        $this->assertSame([1, 'Joji', 2020, 2], [Artist::count(), $album->artist->name, (int) $album->release_year, $album->genres()->count()]);
+        Storage::disk('public')->assertExists($album->image_path);
+
+        $this->get('/admin/music?q=joji+run')->assertSee('On Muser')->assertDontSee('Add whole album')->assertDontSee('more from album');
+        $this->addAlbum()->assertSessionHas('status', 'Nectar is on Muser with 0 new songs.');
+        $this->assertDatabaseCount('songs', 3);
+        $this->assertCount(1, Storage::disk('public')->allFiles());
+    }
+
+    public function test_a_song_that_came_out_before_its_album_gets_the_album_year(): void
+    {
+        $this->useAlbum();
+        $this->song['recording']['first_release_date'] = '2019-11-01';
+        $this->get('/admin/music?q=joji+run')->assertSee('Nectar, 2020');
+        $this->add();
+        $this->assertSame(2020, (int) Album::sole()->release_year);
+    }
+
+    public function test_an_album_takes_in_songs_that_are_here_already(): void
+    {
+        $this->useAlbum();
+        $this->add();
+        $mix = Album::create(['title' => 'My Mix', 'artist_id' => Artist::sole()->id, 'release_year' => 2020]);
+        $ew = Song::create(['title' => 'EW', 'artist_id' => Artist::sole()->id, 'duration' => '3:27', 'album_id' => $mix->id]);
+
+        $this->get('/admin/music?q=joji+run')->assertSee('Add 1 more from album');
+        $this->addAlbum()->assertSessionHas('status', 'Nectar is on Muser with 1 new song.');
+
+        $nectar = Album::firstWhere('title', 'Nectar');
+        $this->assertSame([$mix->id, 3, 2], [$ew->fresh()->album_id, Song::count(), Album::count()]);
+        // Run was added first but is the last track.
+        $this->get("/albums/{$nectar->id}")->assertSeeInOrder(['Tracklist', 'Pretty Boy', 'Run'])->assertDontSee('EW');
+
+        $run = Song::firstWhere('title', 'Run');
+        $run->update(['album_id' => $mix->id]);
+        $this->assertNull($run->fresh()->track_number);
+    }
+
+    public function test_songs_can_be_added_without_track_lists(): void
+    {
+        $this->useAlbum();
+        $this->album = [];
+        $this->get('/admin/music?q=joji+run')->assertOk()->assertSee('Add song')->assertDontSee('Add whole album');
+        $this->addAlbum()->assertSessionHasErrors();
+        $this->album = ['artist' => ['name' => 'Joji']];
+        $this->addAlbum()->assertSessionHasErrors();
+        $this->assertDatabaseCount('albums', 0);
+        $this->actingAs(User::factory()->create());
+        $this->addAlbum()->assertForbidden();
     }
 
     public function test_only_admins_can_find_music(): void

@@ -21,11 +21,13 @@ class MusicCatalogue
 
     private const DETAILS = 'https://api.listenbrainz.org/1/metadata/recording/';
 
+    private const ALBUMS = 'https://api.listenbrainz.org/1/metadata/release_group/';
+
     private const COVERS = 'https://coverartarchive.org/release/';
 
     /**
      * Songs matching a title, an artist or both, best match first. Each has:
-     * id, title, artist, album, album_artist, year, duration, genres, cover, thumbnail.
+     * id, title, artist, album, album_id, album_artist, year, duration, genres, cover, thumbnail.
      *
      * @throws ConnectionException|RequestException
      */
@@ -61,7 +63,47 @@ class MusicCatalogue
      */
     public function find(string $id): ?array
     {
-        return Cache::get("music.song.{$id}") ?? $this->details([$id])[0] ?? null;
+        $song = Cache::get("music.song.{$id}") ?? $this->details([$id])[0] ?? null;
+
+        return $song ? $this->withAlbumYear($song) : null;
+    }
+
+    /**
+     * A song can come out a year before its album, so use the album's own year if it was looked up.
+     */
+    public function withAlbumYear(array $song): array
+    {
+        $album = $song['album_id'] ? Cache::get("music.album.{$song['album_id']}") : null;
+
+        return $album ? ['year' => $album['year']] + $song : $song;
+    }
+
+    /**
+     * Whole albums by their ids, as id => album. Each has: id, album,
+     * album_artist, year, genres, cover, and songs in order with
+     * title, artist, duration and track_number.
+     *
+     * @throws ConnectionException|RequestException
+     */
+    public function albums(array $ids): array
+    {
+        $ids = array_values(array_unique(array_filter($ids, fn ($id) => Str::isUuid($id))));
+        $albums = array_filter(array_combine($ids, array_map(fn ($id) => Cache::get("music.album.{$id}"), $ids)));
+
+        if ($missing = array_values(array_diff($ids, array_keys($albums)))) {
+            $found = $this->http()->retry(2, 500)
+                ->get(self::ALBUMS, ['release_group_mbids' => implode(',', $missing), 'inc' => 'artist tag release recording'])
+                ->throw()->json();
+
+            foreach ($missing as $id) {
+                if ($album = $this->readAlbum($id, $found[$id] ?? [])) {
+                    Cache::put("music.album.{$id}", $album, now()->addDay());
+                    $albums[$id] = $album;
+                }
+            }
+        }
+
+        return $albums;
     }
 
     /**
@@ -109,29 +151,82 @@ class MusicCatalogue
         $release = $found['release'] ?? [];
         // Guests go into the title, so "SZA feat. Doja Cat" is not a new artist.
         [$artist, $guests] = $this->splitGuests($found['artist']['name']);
-        $title = $this->tidy($found['recording']['name']).($guests ? " (feat. {$guests})" : '');
-        $seconds = (int) round(($found['recording']['length'] ?? 0) / 1000);
 
         // The listed release may be a reissue, so the song's own year can be earlier.
         $years = array_filter([$release['year'] ?? null, (int) substr($found['recording']['first_release_date'] ?? '', 0, 4)]);
 
-        $cover = null;
-        if (Str::isUuid($release['caa_release_mbid'] ?? null) && is_int($release['caa_id'] ?? null)) {
-            $cover = self::COVERS."{$release['caa_release_mbid']}/{$release['caa_id']}";
-        }
+        $cover = $this->coverAddress($release);
 
         return [
             'id' => $id,
-            'title' => Str::limit($title, 250),
+            'title' => $this->title($found['recording']['name'], $guests),
             'artist' => $artist,
             'album' => isset($release['name']) ? Str::limit($this->tidy($release['name']), 250) : null,
+            'album_id' => $release['release_group_mbid'] ?? null,
             'album_artist' => $this->splitGuests($release['album_artist_name'] ?? $artist)[0],
             'year' => $years ? min($years) : null,
-            'duration' => $seconds ? ($seconds >= 3600 ? gmdate('G:i:s', $seconds) : intdiv($seconds, 60).gmdate(':s', $seconds)) : null,
+            'duration' => $this->duration($found['recording']['length'] ?? null),
             'genres' => $this->genres($found['tag'] ?? []),
             'cover' => $cover ? "{$cover}-500.jpg" : null,
             'thumbnail' => $cover ? "{$cover}-250.jpg" : null,
         ];
+    }
+
+    private function readAlbum(string $id, array $found): ?array
+    {
+        $about = $found['release_group'] ?? [];
+        $year = (int) substr($about['date'] ?? '', 0, 4);
+        if (empty($about['name']) || empty($found['artist']['name']) || ! $year) {
+            return null;
+        }
+
+        $songs = [];
+        foreach ($found['recording']['mediums'] ?? [] as $disc) {
+            foreach ($disc['tracks'] ?? [] as $track) {
+                $credit = implode('', array_map(fn ($artist) => $artist['artist_credit_name'].$artist['join_phrase'], $track['artists'] ?? []));
+                [$artist, $guests] = $this->splitGuests($credit ?: $found['artist']['name']);
+                $songs[] = [
+                    'title' => $this->title($track['name'], $guests),
+                    'artist' => $artist,
+                    'duration' => $this->duration($track['length'] ?? null),
+                    'track_number' => count($songs) + 1, // Goes on counting on a second disc
+                ];
+            }
+        }
+
+        $cover = $this->coverAddress($about);
+
+        return $songs ? [
+            'id' => $id,
+            'album' => Str::limit($this->tidy($about['name']), 250),
+            'album_artist' => $this->splitGuests($found['artist']['name'])[0],
+            'year' => $year,
+            'genres' => $this->genres($found['tag'] ?? []),
+            'cover' => $cover ? "{$cover}-500.jpg" : null,
+            'songs' => $songs,
+        ] : null;
+    }
+
+    private function title(string $name, ?string $guests): string
+    {
+        return Str::limit($this->tidy($name).($guests ? " (feat. {$guests})" : ''), 250);
+    }
+
+    private function duration(?int $milliseconds): ?string
+    {
+        $seconds = (int) round($milliseconds / 1000);
+        if (! $seconds) {
+            return null;
+        }
+
+        return $seconds >= 3600 ? gmdate('G:i:s', $seconds) : intdiv($seconds, 60).gmdate(':s', $seconds);
+    }
+
+    private function coverAddress(array $release): ?string
+    {
+        return Str::isUuid($release['caa_release_mbid'] ?? null) && is_int($release['caa_id'] ?? null)
+            ? self::COVERS."{$release['caa_release_mbid']}/{$release['caa_id']}"
+            : null;
     }
 
     /**

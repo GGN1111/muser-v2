@@ -11,12 +11,16 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 /**
- * Adds a song from the music catalogue to Muser, with its artist, album and
- * cover. What is already here is reused and never overwritten.
+ * Adds songs and albums from the music catalogue to Muser, with their artists
+ * and covers. What is already here is reused and never overwritten.
  */
 class MusicImport
 {
+    /** Artists by the key of their name. */
     private ?Collection $artists = null;
+
+    /** @var array<int, Collection> Each artist's songs by the key of their title */
+    private array $songs = [];
 
     public function __construct(private MusicCatalogue $catalogue) {}
 
@@ -41,11 +45,7 @@ class MusicImport
     public function add(array $found): array
     {
         [$song, $album] = DB::transaction(function () use ($found) {
-            $song = $this->song($found) ?? new Song([
-                'title' => $found['title'],
-                'duration' => $found['duration'],
-                'artist_id' => $this->artist($found['artist'], create: true)->id,
-            ]);
+            $song = $this->song($found) ?? $this->newSong($found);
 
             if (! $song->album_id && $found['album'] && $found['year']) {
                 $song->album()->associate($this->album($found));
@@ -55,8 +55,53 @@ class MusicImport
             return [$song, $song->album];
         });
 
-        if (! $album || ! $found['cover'] || $this->hasPicture($album) || ! $this->sameAlbum($album, $found)) {
-            return [$song, false];
+        return [$song, $album && $this->sameAlbum($album, $found) && ! $this->addCover($album, $found)];
+    }
+
+    /**
+     * How many songs of a found album are not in an album on Muser yet.
+     */
+    public function missing(array $found): int
+    {
+        return count(array_filter($found['songs'], fn ($track) => ! $this->song($track)?->album_id));
+    }
+
+    /**
+     * Add an album with all its songs. Songs that are in another album stay there.
+     *
+     * @return array{Album, int, bool} The album, how many songs it gained, and whether its cover is missing because it could not be fetched
+     */
+    public function addAlbum(array $found): array
+    {
+        [$album, $gained] = DB::transaction(function () use ($found) {
+            $album = $this->album($found);
+            $gained = 0;
+
+            foreach ($found['songs'] as $track) {
+                $song = $this->song($track) ?? $this->newSong($track);
+                if (! $song->album_id) {
+                    $song->album()->associate($album);
+                    $gained++;
+                }
+                if ($song->album_id === $album->id) {
+                    $song->track_number ??= $track['track_number'];
+                    $song->save();
+                }
+            }
+
+            return [$album, $gained];
+        });
+
+        return [$album, $gained, ! $this->addCover($album, $found)];
+    }
+
+    /**
+     * Give an album its cover. False if there is one but it could not be fetched.
+     */
+    private function addCover(Album $album, array $found): bool
+    {
+        if (! $found['cover'] || $this->hasPicture($album)) {
+            return true;
         }
 
         $cover = $this->catalogue->cover($found);
@@ -64,15 +109,30 @@ class MusicImport
             $album->saveImage(...$cover);
         }
 
-        return [$song, ! $cover];
+        return (bool) $cover;
     }
 
     private function song(array $found): ?Song
     {
         $artist = $this->artist($found['artist']);
 
-        return $artist?->songs()->with('album')->get()
-            ->first(fn (Song $song) => $this->key($song->title) === $this->key($found['title']));
+        return $artist ? $this->songsOf($artist)->get($this->key($found['title'])) : null;
+    }
+
+    private function newSong(array $found): Song
+    {
+        $artist = $this->artist($found['artist'], create: true);
+        $song = new Song(['title' => $found['title'], 'duration' => $found['duration'], 'artist_id' => $artist->id]);
+        $this->songsOf($artist)->put($this->key($found['title']), $song);
+
+        return $song;
+    }
+
+    private function songsOf(Artist $artist): Collection
+    {
+        // Backwards, so that the oldest of two songs with one name wins.
+        return $this->songs[$artist->id] ??= $artist->songs()->with('album')->orderByDesc('id')->get()->toBase()
+            ->keyBy(fn (Song $song) => $this->key($song->title));
     }
 
     private function album(array $found): Album
@@ -82,6 +142,8 @@ class MusicImport
 
         if (! $album) {
             $album = $artist->albums()->create(['title' => $found['album'], 'release_year' => $found['year']]);
+        }
+        if ($album->genres()->doesntExist()) {
             $album->genres()->sync(array_map(fn ($name) => Genre::named($name)->id, $found['genres']));
         }
 
@@ -101,11 +163,11 @@ class MusicImport
 
     private function artist(string $name, bool $create = false): ?Artist
     {
-        $this->artists ??= Artist::all();
-        $artist = $this->artists->first(fn (Artist $artist) => $this->key($artist->name) === $this->key($name));
+        $this->artists ??= Artist::orderByDesc('id')->get()->toBase()->keyBy(fn (Artist $artist) => $this->key($artist->name));
+        $artist = $this->artists->get($this->key($name));
 
         if (! $artist && $create) {
-            $this->artists->push($artist = Artist::create(['name' => $name]));
+            $this->artists->put($this->key($name), $artist = Artist::create(['name' => $name]));
         }
 
         return $artist;

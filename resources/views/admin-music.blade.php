@@ -6,7 +6,7 @@
 
     <header class="bg-panel border-b border-white/5 px-8 py-8">
         <h1 class="text-2xl md:text-3xl font-bold text-white">Find Music</h1>
-        <p class="text-sm text-slate-400 mt-1">Search for a real song and add it with its artist, album, length and cover.</p>
+        <p class="text-sm text-slate-400 mt-1">Search for a real song, then add it with its cover or add its whole album.</p>
         <form action="/admin/music" role="search" class="flex gap-3 mt-5 max-w-2xl">
             <input type="search" name="q" value="{{ $text }}" required maxlength="100" aria-label="Song and artist" placeholder="Song and artist, like: Joji Run" @if ($text === '') autofocus @endif
                 class="flex-grow min-w-0 bg-night border border-white/10 text-slate-200 rounded-md px-3 py-2 [color-scheme:dark] placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-gold">
@@ -19,7 +19,7 @@
             <p role="status" class="text-sm text-gold">
                 {{ session('status') }}
                 @if (session('added'))
-                    <a href="/songs/{{ session('added') }}" class="underline">See the song</a>
+                    <a href="{{ session('added') }}" class="underline">See it</a>
                 @endif
             </p>
         @endif
@@ -31,7 +31,7 @@
             <p class="text-sm text-slate-300">No songs found. Check the spelling, or search for the title and the artist together.</p>
         @elseif ($results)
             <ul class="bg-panel border border-white/5 rounded-lg divide-y divide-white/5">
-                @foreach ($results as [$found, $song, $canImprove])
+                @foreach ($results as [$found, $song, $canImprove, $album])
                     <li class="flex flex-wrap items-center gap-x-5 gap-y-3 px-5 py-4">
                         @if ($found['thumbnail'])
                             <img src="{{ $found['thumbnail'] }}" alt="" width="64" height="64" loading="lazy" class="w-16 h-16 rounded-md object-cover bg-night shrink-0">
@@ -54,6 +54,18 @@
                                 <button type="submit" aria-label="{{ $song ? ($song->album_id ? 'Add cover to' : 'Add album to') : 'Add' }} {{ $found['title'] }} by {{ $found['artist'] }}"
                                     class="border border-gold text-gold text-sm font-bold px-4 py-2 rounded-md hover:bg-gold hover:text-night disabled:opacity-60">
                                     {{ $song ? ($song->album_id ? 'Add cover' : 'Add album and cover') : 'Add song' }}
+                                </button>
+                            </form>
+                        @endif
+                        {{-- A single has nothing more to add. --}}
+                        @if ($album && count($album['songs']) > 1 && $missing[$album['id']])
+                            <form method="POST" action="/admin/music/albums" onsubmit="const b = this.querySelector('button'); b.disabled = true; b.textContent = 'Adding…';">
+                                @csrf
+                                <input type="hidden" name="id" value="{{ $album['id'] }}">
+                                <input type="hidden" name="q" value="{{ $text }}">
+                                <button type="submit" aria-label="Add {{ $missing[$album['id']] }} songs from the album {{ $album['album'] }}"
+                                    class="bg-gold border border-gold text-night text-sm font-bold px-4 py-2 rounded-md hover:bg-gold-dark disabled:opacity-60">
+                                    {{ $missing[$album['id']] < count($album['songs']) ? "Add {$missing[$album['id']]} more from album" : "Add whole album ({$missing[$album['id']]} songs)" }}
                                 </button>
                             </form>
                         @endif

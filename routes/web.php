@@ -54,6 +54,7 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
     // Real songs from an online music database
     Route::get('/music', [MusicController::class, 'index']);
     Route::post('/music', [MusicController::class, 'store']);
+    Route::post('/music/albums', [MusicController::class, 'storeAlbum']);
 
     // Albums CRUD
     Route::get('/albums', [AlbumController::class, 'adminIndex']);

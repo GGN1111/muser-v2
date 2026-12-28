@@ -50,7 +50,7 @@ php artisan muser:make-admin you@example.com
 ## Real songs and covers
 
 Admins can open **Find Music** (`/admin/music`), search for a song and add it with
-its artist, album, genres and cover. The details come from
+its artist, album, genres and cover, or add its whole album with every track. The details come from
 [MusicBrainz](https://musicbrainz.org) through ListenBrainz, and covers from the
 [Cover Art Archive](https://coverartarchive.org). No key is needed. Covers still belong
 to their artists and labels. On a live site, set `MUSIC_USER_AGENT` in `.env` to
@@ -78,4 +78,4 @@ php artisan test
 - [x] **10. Needle rating:** drop the needle on a record to rate, in half points from 0.5 to 5
 - [x] **11. Listening room look:** cover-colored pages, spinning records, drawn covers, animations, phone menu
 - [x] **12. Profile extras:** profile pictures, four favorite songs, song filters, services on the home page
-- [x] **13. Real music:** admins find songs online and add them with album, genres and cover
+- [x] **13. Real music:** admins find songs online and add them, or whole albums, with genres and covers

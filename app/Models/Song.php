@@ -17,10 +17,21 @@ class Song extends Model
         'artist_id',
         'duration',
         'album_id',
+        'track_number',
     ];
 
     // Every page that shows this also shows its artist.
     protected $with = ['artist'];
+
+    protected static function booted(): void
+    {
+        // A place in one album says nothing about the next one.
+        static::updating(function (Song $song) {
+            if ($song->isDirty('album_id') && ! $song->isDirty('track_number')) {
+                $song->track_number = null;
+            }
+        });
+    }
 
     public function artist(): BelongsTo
     {
