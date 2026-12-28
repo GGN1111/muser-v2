@@ -30,10 +30,17 @@
                 <p class="text-lg text-slate-400 mb-1">{{ $album->artist }}</p>
                 <p class="text-sm text-slate-600 mb-8">{{ $album->release_year }}</p>
 
-                <button type="button"
-                    class="text-sm font-medium text-[#00e054] border border-[#00e054]/30 rounded-md px-5 py-2.5 hover:bg-[#00e054] hover:text-[#14181c] transition">
+                @if ($album->reviews->isNotEmpty())
+                    <p class="text-[#ff8000] font-semibold mb-4">
+                        {{ number_format($album->reviews->avg('rating'), 1) }} / 5
+                        <span class="text-slate-500 text-sm font-normal">from {{ $album->reviews->count() }} {{ Str::plural('review', $album->reviews->count()) }}</span>
+                    </p>
+                @endif
+
+                <a href="#review"
+                    class="text-sm font-medium text-[#00e054] border border-[#00e054]/30 rounded-md inline-block px-5 py-2.5 hover:bg-[#00e054] hover:text-[#14181c] transition">
                     Rate & Review
-                </button>
+                </a>
             </div>
         </div>
 
@@ -59,5 +66,7 @@
 
         </div>
     </section>
+
+    @include('album-reviews')
 
 @endsection

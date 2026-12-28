@@ -15,4 +15,24 @@
         </div>
     </header>
 
+    <section class="max-w-4xl mx-auto px-4 py-16 w-full flex-grow">
+        <h2 class="text-xl font-bold text-white mb-6">Your reviews ({{ $reviews->count() }})</h2>
+
+        <div class="space-y-4">
+            @forelse ($reviews as $review)
+                <a href="/albums/{{ $review->album_id }}#review"
+                    class="block bg-[#171b1f] border border-white/5 rounded-lg p-6 hover:border-[#00e054]/40 transition">
+                    <p class="text-sm text-slate-200 font-medium">
+                        {{ $review->album->title }}
+                        <span class="text-slate-500">{{ $review->album->artist }}</span>
+                        <span class="text-[#ff8000] ml-2">{{ $review->rating }} / 5</span>
+                    </p>
+                    <p class="text-sm text-slate-400 mt-2 whitespace-pre-line break-words">{{ $review->content }}</p>
+                </a>
+            @empty
+                <p class="text-sm text-slate-500">You have not reviewed anything yet. Pick an album to start.</p>
+            @endforelse
+        </div>
+    </section>
+
 @endsection

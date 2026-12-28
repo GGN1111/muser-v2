@@ -34,10 +34,14 @@
                     <p class="text-xs text-slate-500 truncate">{{ $album->artist }}</p>
                     <p class="text-[11px] text-slate-600 mt-0.5">{{ $album->release_year }}</p>
 
-                    <button type="button"
-                        class="mt-2 w-full text-[11px] font-medium text-[#00e054] border border-[#00e054]/30 rounded-md py-1.5 hover:bg-[#00e054] hover:text-[#14181c] transition">
+                    @if ($album->reviews_avg_rating)
+                        <p class="text-xs text-[#ff8000] mt-1">{{ number_format($album->reviews_avg_rating, 1) }} / 5</p>
+                    @endif
+
+                    <a href="/albums/{{ $album->id }}#review"
+                        class="mt-2 block text-center w-full text-[11px] font-medium text-[#00e054] border border-[#00e054]/30 rounded-md py-1.5 hover:bg-[#00e054] hover:text-[#14181c] transition">
                         Rate & Review
-                    </button>
+                    </a>
                 </div>
             @endforeach
         </div>

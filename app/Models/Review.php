@@ -8,6 +8,8 @@ class Review extends Model
 {
     protected $fillable = ['user_id', 'album_id', 'rating', 'content'];
 
+    protected $casts = ['rating' => 'integer'];
+
     public function user()
 {
     return $this->belongsTo(User::class);

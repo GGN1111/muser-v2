@@ -9,8 +9,8 @@ class AlbumController extends Controller
 {
     public function index()
     {
-        // Fetch all albums from the database
-        $albums = Album::all();
+        // Fetch all albums from the database, with their average rating
+        $albums = Album::withAvg('reviews', 'rating')->get();
         
         // Pass the albums to the view
         return view('albums', ['albums' => $albums]);
@@ -66,7 +66,7 @@ class AlbumController extends Controller
     }
     public function show(Album $album)
     {
-        $album->load('songs');
+        $album->load(['songs', 'reviews' => fn ($query) => $query->latest('updated_at'), 'reviews.user']);
         return view('show-album', ['album' => $album]);
     }
 

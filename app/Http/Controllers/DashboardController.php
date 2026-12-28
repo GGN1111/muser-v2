@@ -3,17 +3,21 @@
 namespace App\Http\Controllers;
 
 use App\Models\Album;
+use App\Models\Review;
 use App\Models\Song;
 use App\Models\User;
+use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
     /**
      * The signed-in user's own page.
      */
-    public function index()
+    public function index(Request $request)
     {
-        return view('dashboard');
+        return view('dashboard', [
+            'reviews' => $request->user()->reviews()->with('album')->latest('updated_at')->get(),
+        ]);
     }
 
     /**
@@ -25,6 +29,7 @@ class DashboardController extends Controller
             'stats' => [
                 'Albums' => Album::count(),
                 'Songs' => Song::count(),
+                'Reviews' => Review::count(),
                 'Users' => User::count(),
             ],
         ]);
