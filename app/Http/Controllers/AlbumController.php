@@ -95,9 +95,9 @@ class AlbumController extends Controller
     }
     public function adminIndex()
     {
-    // Fetch the albums for the admin table
-    $albums = Album::all();
-    
+    // One page of albums for the admin table, newest first
+    $albums = $this->pages(Album::latest('id'), 50);
+
     // Return the new admin view
     return view('admin-albums', ['albums' => $albums]);
     }
@@ -124,8 +124,8 @@ class AlbumController extends Controller
     // Delete the album from the database
     $album->delete();
 
-    // Send the user back to the updated grid
-    return redirect('/admin/albums');
+    // Send the user back to the same page of the list
+    return $this->toList('/admin/albums');
     }
     public function edit(Album $album)
     {

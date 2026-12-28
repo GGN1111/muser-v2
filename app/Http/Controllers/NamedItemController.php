@@ -24,7 +24,7 @@ abstract class NamedItemController extends Controller
     public function adminIndex()
     {
         return view('admin-named-items', [
-            'items' => $this->model::withCount($this->counts)->orderBy('name')->get(),
+            'items' => $this->pages($this->model::withCount($this->counts)->orderBy('name')->orderBy('id'), 50),
             'counts' => $this->counts,
             'noun' => $this->noun,
         ]);
@@ -65,7 +65,7 @@ abstract class NamedItemController extends Controller
     {
         $this->model::findOrFail($id)->delete();
 
-        return redirect("/admin/{$this->noun}s")->with('status', ucfirst($this->noun).' deleted.');
+        return $this->toList("/admin/{$this->noun}s")->with('status', ucfirst($this->noun).' deleted.');
     }
 
     private function validated(Request $request, ?Model $current = null): array

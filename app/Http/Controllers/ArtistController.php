@@ -77,7 +77,7 @@ class ArtistController extends NamedItemController
         $artist = Artist::withCount(['albums', 'songs'])->findOrFail($id);
 
         if ($artist->albums_count || $artist->songs_count) {
-            return redirect('/admin/artists')
+            return $this->toList('/admin/artists')
                 ->withErrors("{$artist->name} still has albums or songs. Delete those or give them another artist first.");
         }
 

@@ -72,6 +72,7 @@
             @endforelse
 
         </div>
+        <x-pages :items="$songs"/>
     </section>
 
 @endsection

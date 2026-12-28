@@ -46,12 +46,7 @@
             @endforeach
         </div>
 
-        @if ($users->hasPages())
-            <nav class="flex justify-between text-sm text-gold" aria-label="Pages">
-                <span>@if ($users->previousPageUrl())<a href="{{ $users->previousPageUrl() }}" class="hover:underline">Previous</a>@endif</span>
-                <span>@if ($users->nextPageUrl())<a href="{{ $users->nextPageUrl() }}" class="hover:underline">Next</a>@endif</span>
-            </nav>
-        @endif
+        <x-pages :items="$users"/>
     </section>
 
 @endsection

@@ -77,6 +77,7 @@
             @endforelse
 
         </div>
+        <x-pages :items="$albums"/>
     </section>
 
 @endsection

@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Album;
 use App\Models\AlbumList;
 use App\Models\Artist;
+use App\Models\Genre;
 use App\Models\Song;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -64,6 +65,39 @@ class PaginationTest extends TestCase
         foreach (['albums' => ['Name 10', 'Name 34'], 'artists' => ['Name 10', 'Name 34'], 'lists' => ['Name 34', 'Name 10']] as $page => [$first, $last]) {
             $this->get("/{$page}")->assertSee($first)->assertDontSee($last)->assertSee('Page 1 of 2');
             $this->get("/{$page}?page=2")->assertSee($last)->assertDontSee($first);
+        }
+    }
+
+    public function test_admin_lists_have_50_on_a_page(): void
+    {
+        $this->freezeTime();
+        $this->actingAs(User::factory()->admin()->create(['name' => 'Aaa']));
+        User::factory(50)->create();
+        foreach (range(1, 51) as $i) {
+            $artist = Artist::named("Name {$i}.");
+            Genre::named("Name {$i}.");
+            Song::create(['title' => "Name {$i}.", 'artist_id' => $artist->id, 'duration' => '3:00']);
+            Album::create(['title' => "Name {$i}.", 'artist_id' => $artist->id, 'release_year' => 2020]);
+        }
+
+        foreach (['songs' => 'songs', 'albums' => 'albums', 'artists' => 'items', 'genres' => 'items', 'users' => 'users'] as $page => $list) {
+            $seen = collect([1, 2])->map(fn ($number) => $this->get("/admin/{$page}?page={$number}")->assertSee("Page {$number} of 2")->viewData($list)->pluck('id'));
+            $this->assertSame([50, 1], $seen->map->count()->all(), $page);
+            $this->assertCount(51, $seen->flatten()->unique(), $page);
+        }
+        $this->get('/admin/albums')->assertSee('Name 51.'); // The newest is on the first page
+    }
+
+    public function test_deleting_keeps_the_admin_on_the_same_page(): void
+    {
+        $this->songs(52);
+        $genre = Genre::named('Pop');
+        $album = Album::create(['title' => 'Nectar', 'artist_id' => Artist::sole()->id, 'release_year' => 2020]);
+        $this->actingAs(User::factory()->admin()->create());
+
+        foreach (['songs' => Song::latest('id')->first(), 'albums' => $album, 'genres' => $genre] as $page => $item) {
+            $this->from("/admin/{$page}?page=2")->delete("/admin/{$page}/{$item->id}")->assertRedirect("/admin/{$page}?page=2");
+            $this->assertModelMissing($item);
         }
     }
 

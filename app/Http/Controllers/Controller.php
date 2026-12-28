@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Contracts\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 abstract class Controller
@@ -18,5 +19,15 @@ abstract class Controller
         }
 
         return $items->withQueryString();
+    }
+
+    /**
+     * Go to a list, on the page the user came from if it was that list.
+     */
+    protected function toList(string $path): RedirectResponse
+    {
+        $previous = url()->previous();
+
+        return redirect(str_starts_with($previous, url($path).'?') ? $previous : $path);
     }
 }

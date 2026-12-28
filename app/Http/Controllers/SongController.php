@@ -64,7 +64,7 @@ class SongController extends Controller
      */
     public function adminIndex()
     {
-        $songs = Song::latest()->get();
+        $songs = $this->pages(Song::latest()->orderBy('id'), 50);
 
         return view('admin-songs', ['songs' => $songs]);
     }
@@ -120,7 +120,7 @@ class SongController extends Controller
     {
         $song->delete();
 
-        return redirect('/admin/songs');
+        return $this->toList('/admin/songs');
     }
 
     private function validated(Request $request): array

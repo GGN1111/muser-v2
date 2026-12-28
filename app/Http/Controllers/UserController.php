@@ -16,7 +16,7 @@ class UserController extends Controller
     public function index()
     {
         return view('admin-users', [
-            'users' => User::withCount(['reviews', 'songRatings', 'albumLists'])->orderBy('name')->paginate(50),
+            'users' => $this->pages(User::withCount(['reviews', 'songRatings', 'albumLists'])->orderBy('name')->orderBy('id'), 50),
         ]);
     }
 
