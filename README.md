@@ -6,10 +6,17 @@ their stats. Admins manage the catalogue.
 
 ![The Muser home page, with the top rated song of the week and recommendations](docs/screenshots/home.png)
 
-This is a Laravel rebuild of the original [Muser](https://github.com/GGN1111/muser),
-which was written in ASP.NET MVC.
+## Features
 
-**Stack:** Laravel 13, PHP 8.3+, SQLite, Blade, Tailwind CSS, Alpine.js
+- **Needle rating:** drop the needle on a record to rate a song or album, from 0.5 to 5 in half points
+- **Reviews:** add a few words to a rating, or leave only the score
+- **Discovery:** song recommendations based on what you rate highly, popular songs and trending artists
+- **Search and filters:** find songs, albums and artists, and filter songs by genre, artist or decade
+- **Lists:** collect albums in your own order and share them with a link
+- **Profiles:** a username, picture, bio and four favorite songs
+- **Stats:** your top genres, most rated artists, and ratings by month and year
+- **Real music:** admins find songs online and add them, or whole albums, with genres and covers
+- **Admin area:** manage songs, albums, artists, genres, users and messages
 
 ## Screenshots
 
@@ -23,6 +30,10 @@ which was written in ASP.NET MVC.
 
 The artists, songs and listeners in these pictures are made up. Muser draws a cover
 for any album that doesn't have one.
+
+## Built with
+
+Laravel 13, PHP 8.3+, SQLite, Blade, Tailwind CSS and Alpine.js
 
 ## Running it
 
@@ -45,23 +56,22 @@ To use the admin area, sign up in the app and make that account an admin:
 php artisan muser:make-admin you@example.com
 ```
 
-## Pages
+## Main pages
 
 | Page | URL |
 | --- | --- |
-| Home: top rated song, recommendations, popular songs and albums, fresh reviews | `/` |
-| Albums, album details and reviews | `/albums` |
-| Songs with filters, top rated songs, song ratings and reviews | `/songs` |
-| Artists | `/artists` |
-| Genres | `/genres` |
-| Album lists | `/lists` |
-| Your reviews and lists | `/dashboard` |
-| Search albums, songs and artists | `/search` |
-| A user's public profile | `/users/{username}` |
-| Your stats: top genres, artists, ratings over time | `/stats` |
-| Profile, picture and favorite songs | `/profile` |
-| Contact | `/contact` |
-| Admin dashboard, albums, songs, artists, genres, users, messages (admins only) | `/admin` |
+| Home | `/` |
+| Songs | `/songs` |
+| Albums | `/albums` |
+| Lists | `/lists` |
+| Your stats | `/stats` |
+| Admin area | `/admin` |
+
+## Tests
+
+```
+php artisan test
+```
 
 ## Real songs and covers
 
@@ -72,26 +82,7 @@ its artist, album, genres and cover, or add its whole album with every track. Th
 to their artists and labels. On a live site, set `MUSIC_USER_AGENT` in `.env` to
 your site's name and address.
 
-## Tests
+## About this version
 
-```
-php artisan test
-```
-
-## Phases
-
-- [x] **1. Login and access:** dashboards, account links, admin role
-- [x] **2. Catalogue admin:** album delete, form errors, input kept after a mistake
-- [x] **3. Reviews:** rate and review albums, edit, delete, averages
-- [x] **4. Contact:** saved messages and an admin inbox
-- [x] **5. Real data:** home page albums come from the database
-- [x] **6. Lists:** create, order and share album lists
-- [x] **7. Back from v1:** artists, genres, song ratings, top rated songs
-- [x] **7b. Also from v1:** cover and artist image uploads, user management
-- [x] **8. Listening stats:** top genres, most rated artists, ratings by month and year
-- [x] **8b. Discovery:** song recommendations on the home page, trending artists
-- [x] **9. Search and profiles:** search, usernames, bios, public profiles
-- [x] **10. Needle rating:** drop the needle on a record to rate, in half points from 0.5 to 5
-- [x] **11. Listening room look:** cover-colored pages, spinning records, drawn covers, animations, phone menu
-- [x] **12. Profile extras:** profile pictures, four favorite songs, song filters, services on the home page
-- [x] **13. Real music:** admins find songs online and add them, or whole albums, with genres and covers
+This is a Laravel rebuild of the original [Muser](https://github.com/GGN1111/muser),
+which was written in ASP.NET MVC.
