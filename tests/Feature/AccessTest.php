@@ -17,6 +17,19 @@ class AccessTest extends TestCase
         }
     }
 
+    public function test_account_pages_use_the_muser_layout(): void
+    {
+        $pages = ['/login' => 'Log in', '/register' => 'Sign up', '/forgot-password' => 'Forgot password', '/reset-password/token' => 'Reset password'];
+        foreach ($pages as $page => $title) {
+            $this->get($page)->assertOk()->assertSee("<title>Muser - {$title}</title>", false)->assertSee('href="/albums"', false);
+        }
+
+        $this->actingAs(User::factory()->unverified()->create());
+        foreach (['/profile' => 'Profile', '/confirm-password' => 'Confirm password', '/verify-email' => 'Verify your email'] as $page => $title) {
+            $this->get($page)->assertOk()->assertSee("<title>Muser - {$title}</title>", false)->assertSee('href="/albums"', false);
+        }
+    }
+
     public function test_guests_are_sent_to_login(): void
     {
         foreach (['/dashboard', '/profile', '/admin', '/admin/albums', '/admin/songs'] as $page) {
