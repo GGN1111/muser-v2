@@ -16,14 +16,14 @@
             @include('rating-input', ['value' => old('rating', $mine?->rating ?? 0)])
 
             <div>
-                <label for="content" class="block text-sm font-medium mb-1 text-slate-300">Your review @unless ($textRequired)<span class="text-slate-500">(optional)</span>@endunless</label>
-                <textarea id="content" name="content" rows="4" maxlength="2000" @required($textRequired)
+                <label for="content" class="block text-sm font-medium mb-1 text-slate-300">Your review <span class="text-slate-400">(optional)</span></label>
+                <textarea id="content" name="content" rows="4" maxlength="2000"
                     class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e8b647]">{{ old('content', $mine?->content) }}</textarea>
             </div>
 
             <button type="submit"
                 class="bg-[#e8b647] text-[#14181c] font-semibold px-5 py-2.5 rounded-md hover:bg-[#d4a235] transition">
-                {{ $mine ? 'Update review' : 'Post review' }}
+                {{ $mine ? 'Update rating' : 'Save rating' }}
             </button>
         </form>
     @else

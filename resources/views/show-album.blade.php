@@ -92,7 +92,6 @@
         'noun' => 'album',
         'action' => "/albums/{$album->id}/reviews",
         'deletePath' => '/reviews',
-        'textRequired' => true,
         'cover' => $album->imageUrl() ?? $album->cover_image_url,
     ])
 

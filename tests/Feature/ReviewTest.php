@@ -62,6 +62,25 @@ class ReviewTest extends TestCase
         $this->assertSame([5.0, 'It grew on me'], [Review::sole()->rating, Review::sole()->content]);
     }
 
+    public function test_an_album_can_be_rated_without_a_review(): void
+    {
+        $this->actingAs($user = User::factory()->create());
+        $url = "/albums/{$this->album->id}";
+
+        $this->post("{$url}/reviews", ['rating' => 4.5])->assertSessionHasNoErrors();
+        $this->assertSame([4.5, null], [Review::sole()->rating, Review::sole()->content]);
+        foreach ([$url, '/dashboard', "/users/{$user->username}"] as $page) {
+            $this->get($page)->assertOk()->assertSee('4.5 / 5');
+        }
+
+        // A review can be added later, and taken away again.
+        $this->post("{$url}/reviews", ['rating' => 4.5, 'content' => 'Now with words']);
+        $this->assertSame('Now with words', Review::sole()->content);
+        $this->post("{$url}/reviews", ['rating' => 4.5, 'content' => '']);
+        $this->assertNull(Review::sole()->content);
+        $this->post("{$url}/reviews", ['rating' => 4, 'content' => str_repeat('a', 2001)])->assertSessionHasErrors('content');
+    }
+
     public function test_bad_ratings_are_rejected(): void
     {
         $this->actingAs(User::factory()->create());

@@ -30,7 +30,6 @@
             'noun' => 'song',
             'action' => "/songs/{$song->id}/ratings",
             'deletePath' => '/song-ratings',
-            'textRequired' => false,
             'cover' => $song->album?->imageUrl() ?? $song->album?->cover_image_url,
         ])
     </div>

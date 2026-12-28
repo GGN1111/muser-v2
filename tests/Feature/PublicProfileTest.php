@@ -30,6 +30,13 @@ class PublicProfileTest extends TestCase
         $this->actingAs($user)->get('/users/ana_b')->assertSee('Edit profile');
     }
 
+    public function test_the_header_shows_the_username(): void
+    {
+        $user = User::factory()->create(['name' => 'Ana Real Name', 'username' => 'ana_b']);
+
+        $this->actingAs($user)->get('/albums')->assertSee('@ana_b')->assertDontSee('Ana Real Name');
+    }
+
     public function test_a_disabled_user_keeps_reviews_but_not_the_bio(): void
     {
         $user = User::factory()->create(['bio' => 'Buy my stuff']);

@@ -31,7 +31,7 @@
                     @if (auth()->user()->is_admin)
                         <a href="/admin" class="text-slate-300 hover:text-[#e8b647] transition">Admin</a>
                     @endif
-                    <a href="/dashboard" class="{{ request()->is('dashboard') ? 'text-white' : 'text-slate-300' }} hover:text-[#e8b647] transition">{{ auth()->user()->name }}</a>
+                    <a href="/dashboard" class="{{ request()->is('dashboard') ? 'text-white' : 'text-slate-300' }} hover:text-[#e8b647] transition">{{ '@'.auth()->user()->username }}</a>
                     <form method="POST" action="/logout" class="inline">
                         @csrf
                         <button type="submit" class="text-slate-500 hover:text-red-500 transition">Log out</button>

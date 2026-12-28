@@ -34,7 +34,9 @@
                             <span class="text-slate-500">{{ $review->album->artist->name }}</span>
                             <span class="text-[#ff8000] ml-2">{{ $review->rating }} / 5</span>
                         </p>
-                        <p class="text-sm text-slate-400 mt-2 whitespace-pre-line break-words">{{ $review->content }}</p>
+                        @if ($review->content)
+                            <p class="text-sm text-slate-400 mt-2 whitespace-pre-line break-words">{{ $review->content }}</p>
+                        @endif
                     </a>
                 @empty
                     <p class="text-sm text-slate-400">No album reviews yet.</p>
