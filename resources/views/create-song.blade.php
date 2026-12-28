@@ -16,9 +16,9 @@
     </header>
 
     <!-- Form -->
-    <section class="flex-grow flex items-start justify-center px-8 py-12">
+    <section class="flex-grow flex items-start justify-center px-4 sm:px-8 py-6 sm:py-12">
         <form method="POST" action="/admin/songs"
-            class="w-full max-w-xl bg-panel border border-white/5 rounded-lg p-8 space-y-5">
+            class="w-full max-w-xl bg-panel border border-white/5 rounded-lg p-5 sm:p-8 space-y-5">
             @csrf
             @include('form-errors')
             @include('artist-options')

@@ -17,7 +17,7 @@
 
     <!-- Form -->
     <section class="max-w-xl mx-auto px-4 py-10 w-full flex-grow">
-        <form method="POST" enctype="multipart/form-data" action="/admin/albums" class="bg-panel border border-white/5 rounded-lg p-8 space-y-5">
+        <form method="POST" enctype="multipart/form-data" action="/admin/albums" class="bg-panel border border-white/5 rounded-lg p-5 sm:p-8 space-y-5">
             @csrf
             @include('form-errors')
             @include('artist-options')

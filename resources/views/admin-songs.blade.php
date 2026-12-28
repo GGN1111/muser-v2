@@ -5,8 +5,8 @@
 @section('content')
 
     <!-- Page Header -->
-    <header class="bg-panel border-b border-white/5 px-8 py-8">
-        <div class="flex items-center justify-between">
+    <header class="bg-panel border-b border-white/5 px-4 sm:px-8 py-6 sm:py-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
                 <p class="uppercase tracking-widest text-xs text-gold font-semibold mb-2">
                     Admin
@@ -27,7 +27,7 @@
     </header>
 
     <!-- Songs Table -->
-    <section class="px-8 py-8 flex-grow">
+    <section class="px-4 sm:px-8 py-6 sm:py-8 flex-grow">
         <div class="bg-panel border border-white/5 rounded-lg overflow-hidden">
 
             <!-- Table Header -->
@@ -51,14 +51,14 @@
 
                     <div class="col-span-4 md:col-span-2 flex items-center justify-end gap-4">
                         <a href="/admin/songs/{{ $song->id }}/edit"
-                            class="text-xs text-slate-400 hover:text-gold transition">
+                            class="text-xs max-lg:text-sm max-lg:py-2 text-slate-400 hover:text-gold transition">
                             Edit
                         </a>
                         <form class="flex" action="/admin/songs/{{ $song->id }}" method="POST"
                             onsubmit="return confirm('Delete this song?');">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="text-xs text-slate-400 hover:text-red-500 transition">
+                            <button type="submit" class="text-xs max-lg:text-sm max-lg:py-2 text-slate-400 hover:text-red-500 transition">
                                 Delete
                             </button>
                         </form>

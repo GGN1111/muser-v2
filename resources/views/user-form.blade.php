@@ -4,13 +4,13 @@
 
 @section('content')
 
-    <header class="bg-panel border-b border-white/5 px-8 py-8">
+    <header class="bg-panel border-b border-white/5 px-4 sm:px-8 py-6 sm:py-8">
         <h1 class="text-2xl md:text-3xl font-extrabold text-white">{{ $user->exists ? 'Edit User' : 'Add User' }}</h1>
     </header>
 
-    <section class="flex-grow flex items-start justify-center px-8 py-12">
+    <section class="flex-grow flex items-start justify-center px-4 sm:px-8 py-6 sm:py-12">
         <form method="POST" action="/admin/users{{ $user->exists ? '/'.$user->id : '' }}" enctype="multipart/form-data"
-            class="w-full max-w-xl bg-panel border border-white/5 rounded-lg p-8 space-y-5">
+            class="w-full max-w-xl bg-panel border border-white/5 rounded-lg p-5 sm:p-8 space-y-5">
             @csrf
             @if ($user->exists)
                 @method('PUT')

@@ -4,7 +4,7 @@
 
 @section('content')
 
-    <header class="bg-panel border-b border-white/5 px-8 py-8">
+    <header class="bg-panel border-b border-white/5 px-4 sm:px-8 py-6 sm:py-8">
         <h1 class="text-2xl md:text-3xl font-bold text-white">Find Music</h1>
         <p class="text-sm text-slate-400 mt-1">Search for a real song, then add it with its cover or add its whole album.</p>
         <form action="/admin/music" role="search" class="flex gap-3 mt-5 max-w-2xl">
@@ -14,7 +14,7 @@
         </form>
     </header>
 
-    <section class="px-8 py-8 flex-grow max-w-5xl w-full space-y-5">
+    <section class="px-4 sm:px-8 py-6 sm:py-8 flex-grow max-w-5xl w-full space-y-5">
         @if (session('status'))
             <p role="status" class="text-sm text-gold">
                 {{ session('status') }}

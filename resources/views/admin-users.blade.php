@@ -4,8 +4,8 @@
 
 @section('content')
 
-    <header class="bg-panel border-b border-white/5 px-8 py-8">
-        <div class="flex items-center justify-between">
+    <header class="bg-panel border-b border-white/5 px-4 sm:px-8 py-6 sm:py-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
             <h1 class="text-2xl md:text-3xl font-bold text-white">Manage Users</h1>
             <a href="/admin/users/create"
                 class="bg-gold text-night font-semibold px-5 py-2.5 rounded-md hover:bg-gold-dark transition text-sm">
@@ -14,7 +14,7 @@
         </div>
     </header>
 
-    <section class="px-8 py-8 flex-grow space-y-6">
+    <section class="px-4 sm:px-8 py-6 sm:py-8 flex-grow space-y-6">
         @if (session('status'))
             <p role="status" class="text-sm text-gold">{{ session('status') }}</p>
         @endif
@@ -41,7 +41,7 @@
                             {{ $user->album_lists_count }} {{ Str::plural('list', $user->album_lists_count) }}
                         </p>
                     </div>
-                    <a href="/admin/users/{{ $user->id }}/edit" class="text-xs text-slate-400 hover:text-gold transition">Edit</a>
+                    <a href="/admin/users/{{ $user->id }}/edit" class="text-xs max-lg:text-sm max-lg:py-2 text-slate-400 hover:text-gold transition">Edit</a>
                 </div>
             @endforeach
         </div>

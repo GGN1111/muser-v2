@@ -4,10 +4,10 @@
 
 @section('content')
 
-    <header class="bg-panel border-b border-white/5 px-8 py-8">
+    <header class="bg-panel border-b border-white/5 px-4 sm:px-8 py-6 sm:py-8">
         <div class="flex flex-wrap items-center justify-between gap-4">
             <h1 class="text-2xl md:text-3xl font-bold text-white">Manage {{ ucfirst($noun) }}s</h1>
-            <div class="flex flex-wrap justify-end gap-3 text-sm font-semibold">
+            <div class="flex flex-wrap sm:justify-end gap-3 text-sm font-semibold">
                 @if ($missingPictures ?? 0)
                     <form action="/admin/artists/pictures" method="POST" onsubmit="this.querySelector('button').disabled = true; this.querySelector('button').textContent = 'Looking for pictures…';">
                         @csrf
@@ -21,7 +21,7 @@
         </div>
     </header>
 
-    <section class="px-8 py-8 flex-grow space-y-6">
+    <section class="px-4 sm:px-8 py-6 sm:py-8 flex-grow space-y-6">
         @include('form-errors')
         @if (session('status'))
             <p role="status" class="text-sm text-gold">{{ session('status') }}</p>
@@ -38,11 +38,11 @@
                             @endforeach
                         </p>
                     </div>
-                    <a href="/admin/{{ $noun }}s/{{ $item->id }}/edit" class="text-xs text-slate-400 hover:text-gold transition">Edit</a>
+                    <a href="/admin/{{ $noun }}s/{{ $item->id }}/edit" class="text-xs max-lg:text-sm max-lg:py-2 text-slate-400 hover:text-gold transition">Edit</a>
                     <form class="flex" action="/admin/{{ $noun }}s/{{ $item->id }}" method="POST" onsubmit="return confirm('Delete this {{ $noun }}?');">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="text-xs text-slate-400 hover:text-red-500 transition">Delete</button>
+                        <button type="submit" class="text-xs max-lg:text-sm max-lg:py-2 text-slate-400 hover:text-red-500 transition">Delete</button>
                     </form>
                 </div>
             @empty
