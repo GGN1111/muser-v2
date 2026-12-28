@@ -30,6 +30,11 @@ class AccessTest extends TestCase
         }
     }
 
+    public function test_services_page_offers_lists_but_not_playlists_or_discussions(): void
+    {
+        $this->get('/services')->assertSee('Custom Lists')->assertDontSee('laylist')->assertDontSee('iscussion');
+    }
+
     public function test_guests_are_sent_to_login(): void
     {
         foreach (['/dashboard', '/profile', '/admin', '/admin/albums', '/admin/songs'] as $page) {

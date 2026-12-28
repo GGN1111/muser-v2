@@ -102,37 +102,19 @@
     </section>
 
     <!-- Service 5 -->
-    <section class="flex flex-col md:flex-row border-b border-white/5">
+    <section class="flex flex-col md:flex-row">
         <div class="w-full md:w-1/2 bg-[#171b1f] flex items-center justify-center min-h-[280px]">
             <div class="w-2/3 h-2/3 bg-[#1c2228] border border-white/10 rounded-2xl flex items-center justify-center">
-                <span class="text-[#40bcf4] font-semibold text-lg">Custom Playlists</span>
+                <span class="text-[#40bcf4] font-semibold text-lg">Custom Lists</span>
             </div>
         </div>
         <div class="w-full md:w-1/2 flex items-center px-8 py-16 md:px-16">
             <div class="max-w-lg">
-                <h2 class="text-2xl md:text-3xl font-bold mb-4 text-white">Custom Playlists</h2>
+                <h2 class="text-2xl md:text-3xl font-bold mb-4 text-white">Custom Lists</h2>
                 <p class="text-slate-400">
-                    Build and share playlists based on your top-rated tracks, mood, or favorite
-                    decades of music.
+                    Collect albums into your own lists, put them in the order you want, and share
+                    them with a link.
                 </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Service 6 -->
-    <section class="flex flex-col md:flex-row">
-        <div class="w-full md:w-1/2 flex items-center px-8 py-16 md:px-16 order-2 md:order-1">
-            <div class="max-w-lg">
-                <h2 class="text-2xl md:text-3xl font-bold mb-4 text-white">Community Discussions</h2>
-                <p class="text-slate-400">
-                    Join conversations around new releases, classic albums, and everything in
-                    between with other music enthusiasts.
-                </p>
-            </div>
-        </div>
-        <div class="w-full md:w-1/2 bg-[#171b1f] flex items-center justify-center min-h-[280px] order-1 md:order-2">
-            <div class="w-2/3 h-2/3 bg-[#1c2228] border border-white/10 rounded-2xl flex items-center justify-center">
-                <span class="text-[#00e054] font-semibold text-lg">Discussion Threads</span>
             </div>
         </div>
     </section>
