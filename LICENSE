@@ -1,0 +1,40 @@
+Muser v2 License
+
+Copyright (c) 2026 GGN1111. All rights reserved.
+
+The source code, design and documentation in this repository ("the Work") may
+be viewed for personal and educational reference only.
+
+Without prior written permission from the copyright holder, you may NOT:
+
+1. Use the Work, in whole or in part, for any commercial purpose.
+2. Redistribute the Work, including by publishing, sharing, sublicensing,
+   selling or hosting copies of it, modified or not.
+3. Create derivative works, including by modifying, adapting, translating or
+   building upon the Work.
+
+To ask for permission, contact the copyright holder at
+https://github.com/GGN1111. Permission is only valid in writing, and only for
+the use it describes. Any right not expressly granted here is reserved.
+
+This license does not limit rights that the law gives you and that cannot be
+waived, or the rights that GitHub's Terms of Service give its users to view and
+fork public repositories within GitHub.
+
+THIRD-PARTY MATERIAL
+
+This license does not cover material that belongs to others:
+
+- Laravel, including the application skeleton this project started from, is
+  Copyright (c) Taylor Otwell and available under the MIT License
+  (https://opensource.org/license/mit). Other packages and libraries used by
+  the Work keep their own licenses.
+- All artist names, songs, albums, cover art, photos and trademarks shown in or
+  fetched by the Work belong to their respective owners. No ownership of them
+  is claimed.
+
+NO WARRANTY
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY ARISING FROM THE WORK OR ITS USE.

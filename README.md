@@ -92,3 +92,10 @@ your site's name and address.
 
 This is a Laravel rebuild of the original [Muser](https://github.com/GGN1111/muser),
 which was written in ASP.NET MVC.
+
+## License
+
+All rights reserved. Commercial use, redistribution and derivative works are not
+allowed without written permission. See [LICENSE](LICENSE).
+
+All artists, songs, albums and pictures belong to their respective owners.

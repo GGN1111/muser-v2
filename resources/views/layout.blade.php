@@ -57,8 +57,9 @@
             @foreach (['about' => 'About', 'team' => 'Team', 'contact' => 'Contact'] as $path => $label)
                 <a href="/{{ $path }}" class="{{ request()->is($path) ? 'text-gold' : '' }} hover:text-gold">{{ $label }}</a>
             @endforeach
-            <p class="text-xs">&copy; {{ date('Y') }} All rights reserved.</p>
+            <p class="text-xs">&copy; {{ date('Y') }} Muser. All rights reserved.</p>
         </div>
+        <p class="max-w-6xl mx-auto px-4 mt-3 text-center text-xs text-slate-400">All artists, songs, albums and pictures belong to their respective owners.</p>
     </footer>
 
 </body>

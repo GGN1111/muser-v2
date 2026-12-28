@@ -85,7 +85,7 @@ class HomeTest extends TestCase
     public function test_the_home_footer_is_the_same_as_on_other_pages(): void
     {
         $footer = fn (string $page) => preg_match('/<footer.*?<\/footer>/s', $this->get($page)->getContent(), $found) ? $found[0] : null;
-        $this->assertNotNull($footer('/'));
+        $this->assertStringContainsString('belong to their respective owners', $footer('/'));
         $this->assertSame($footer('/songs'), $footer('/'));
     }
 
