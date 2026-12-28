@@ -21,8 +21,8 @@
             </form>
             <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium">
                 <a href="/search" class="lg:hidden {{ request()->is('search') ? 'text-white' : 'text-slate-300' }} hover:text-[#e8b647] transition">Search</a>
-                <a href="/albums" class="{{ request()->is('albums') ? 'text-white' : 'text-slate-300' }} hover:text-[#e8b647] transition">Albums</a>
                 <a href="/songs" class="{{ request()->is('songs') ? 'text-white' : 'text-slate-300' }} hover:text-[#e8b647] transition">Songs</a>
+                <a href="/albums" class="{{ request()->is('albums') ? 'text-white' : 'text-slate-300' }} hover:text-[#e8b647] transition">Albums</a>
                 <a href="/artists" class="{{ request()->is('artists*') ? 'text-white' : 'text-slate-300' }} hover:text-[#e8b647] transition">Artists</a>
                 <a href="/genres" class="{{ request()->is('genres*') ? 'text-white' : 'text-slate-300' }} hover:text-[#e8b647] transition">Genres</a>
                 <a href="/lists" class="{{ request()->is('lists') ? 'text-white' : 'text-slate-300' }} hover:text-[#e8b647] transition">Lists</a>

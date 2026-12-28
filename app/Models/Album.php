@@ -13,6 +13,8 @@ class Album extends Model
 {
     use HasFactory, HasImage;
 
+    public const NO_COVER = 'https://placehold.co/600x600/1e293b/a9a9a9?text=No+Cover';
+
     protected $fillable = [
         'title',
         'artist_id',
@@ -35,7 +37,7 @@ class Album extends Model
     {
         return $this->imageUrl()
             ?? $this->cover_image_url
-            ?? 'https://placehold.co/600x600/1e293b/a9a9a9?text=No+Cover';
+            ?? self::NO_COVER;
     }
 
     public function genres(): BelongsToMany

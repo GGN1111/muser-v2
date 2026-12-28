@@ -64,6 +64,6 @@ php artisan test
 - [x] **7. Back from v1:** artists, genres, song ratings, top rated songs
 - [x] **7b. Also from v1:** cover and artist image uploads, user management
 - [x] **8. Listening stats:** top genres, most rated artists, ratings by month and year
-- [x] **8b. Discovery:** album recommendations on the home page, trending artists
+- [x] **8b. Discovery:** song recommendations on the home page, trending artists
 - [x] **9. Search and profiles:** search, usernames, bios, public profiles
 - [x] **10. Needle rating:** drop the needle on a record to rate, in half points from 0.5 to 5

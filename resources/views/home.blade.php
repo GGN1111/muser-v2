@@ -39,29 +39,38 @@
     </section>
 
     @if ($recommended)
-        <!-- Recommended Albums -->
+        <!-- Recommended Songs -->
         <section class="max-w-6xl mx-auto px-4 pt-20 w-full">
             <h2 class="text-2xl md:text-3xl font-bold text-white mb-8">Recommended for you</h2>
 
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
-                @forelse ($recommended as $album)
-                    <a href="/albums/{{ $album->id }}" class="group block min-w-0">
-                        <div class="aspect-square bg-[#171b1f] border border-white/10 rounded-lg overflow-hidden mb-2 group-hover:border-[#e8b647] transition">
-                            <img src="{{ $album->coverUrl() }}" alt="{{ $album->title }}" class="w-full h-full object-cover">
-                        </div>
-                        <p class="text-sm text-slate-200 font-medium truncate">{{ $album->title }}</p>
-                        <p class="text-xs text-slate-500 truncate">{{ $album->artist->name }}</p>
-                        <p class="text-xs text-slate-400 mt-1">{{ $album->reason }}</p>
-                    </a>
+                @forelse ($recommended as $song)
+                    @include('song-card', ['note' => $song->reason])
                 @empty
                     <p class="col-span-full text-sm text-slate-400">
-                        Nothing to suggest yet. Rate more <a href="/albums" class="text-[#e8b647] hover:underline">albums</a>
-                        and <a href="/songs" class="text-[#e8b647] hover:underline">songs</a> you like, and matches will show up here.
+                        Nothing to suggest yet. Rate more <a href="/songs" class="text-[#e8b647] hover:underline">songs</a>
+                        and <a href="/albums" class="text-[#e8b647] hover:underline">albums</a> you like, and matches will show up here.
                     </p>
                 @endforelse
             </div>
         </section>
     @endif
+
+    <!-- Popular Songs Grid -->
+    <section class="max-w-6xl mx-auto px-4 pt-20 w-full">
+        <div class="flex items-center justify-between mb-8">
+            <h2 class="text-2xl md:text-3xl font-bold text-white">Popular Songs</h2>
+            <a href="/songs" class="text-sm text-[#e8b647] hover:underline">View all</a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+            @forelse ($songs as $song)
+                @include('song-card', ['note' => null])
+            @empty
+                <p class="col-span-full text-sm text-slate-500">No songs yet.</p>
+            @endforelse
+        </div>
+    </section>
 
     <!-- Popular Albums Grid -->
     <section class="max-w-6xl mx-auto px-4 py-20 w-full flex-grow">

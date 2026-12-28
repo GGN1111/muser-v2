@@ -26,6 +26,14 @@ class Song extends Model
         return $this->belongsTo(Artist::class);
     }
 
+    /**
+     * A song shows the cover of its album.
+     */
+    public function coverUrl(): string
+    {
+        return $this->album?->coverUrl() ?? Album::NO_COVER;
+    }
+
     public function ratings(): HasMany
     {
         return $this->hasMany(SongRating::class);

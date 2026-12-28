@@ -5,12 +5,13 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Album;
 use App\Models\Artist;
+use App\Models\Song;
 use App\Support\Recommendations;
 
 class AlbumController extends Controller
 {
     /**
-     * Home page, with the most reviewed albums first.
+     * Home page, with the most rated songs and albums first.
      */
     public function home(Request $request)
     {
@@ -22,9 +23,19 @@ class AlbumController extends Controller
             ->take(6)
             ->get();
 
+        $songs = Song::with('album')
+            ->withCount('ratings')
+            ->withAvg('ratings', 'rating')
+            ->orderByDesc('ratings_count')
+            ->orderByDesc('ratings_avg_rating')
+            ->latest()
+            ->take(6)
+            ->get();
+
         return view('home', [
             'albums' => $albums,
-            'recommended' => $request->user() ? (new Recommendations($request->user()))->albums() : null,
+            'songs' => $songs,
+            'recommended' => $request->user() ? (new Recommendations($request->user()))->songs() : null,
         ]);
     }
 

@@ -34,21 +34,30 @@ class DiscoveryTest extends TestCase
         $user->songRatings()->create(['song_id' => $song->id, 'rating' => $rating]);
     }
 
-    private function recommended(User $user): array
+    /**
+     * A song nobody has rated.
+     */
+    private function song(string $title, string $artist, ?Album $album = null): Song
     {
-        return (new Recommendations($user))->albums()->pluck('reason', 'title')->all();
+        return Song::create(['title' => $title, 'artist_id' => Artist::named($artist)->id, 'duration' => '3:00', 'album_id' => $album?->id]);
     }
 
-    public function test_albums_come_from_liked_artists_then_liked_genres(): void
+    private function recommended(User $user): array
+    {
+        return (new Recommendations($user))->songs()->pluck('reason', 'title')->all();
+    }
+
+    public function test_songs_come_from_liked_artists_then_liked_genres(): void
     {
         $user = User::factory()->create();
-        $this->review($user, $this->album('Nectar', 'Joji', ['R&B']), 5);
-        $this->album('Blonde', 'Frank Ocean', ['R&B']);
-        $this->album('Ballads 1', 'Joji');
-        $this->album('Unrelated', 'Metallica', ['Metal']);
+        $nectar = $this->album('Nectar', 'Joji', ['R&B']);
+        $this->rateSong($user, 'Joji', 5, $nectar);
+        $this->song('Nights', 'Frank Ocean', $this->album('Blonde', 'Frank Ocean', ['R&B']));
+        $this->song('Slow Dancing', 'Joji');
+        $this->song('One', 'Metallica', $this->album('Justice', 'Metallica', ['Metal']));
 
-        // Not Nectar: it is already reviewed.
-        $this->assertSame(['Ballads 1' => 'Because you like Joji', 'Blonde' => 'Because you like R&B'], $this->recommended($user));
+        // Not the song called Song: it is already rated.
+        $this->assertSame(['Slow Dancing' => 'Because you like Joji', 'Nights' => 'Because you like R&B'], $this->recommended($user));
     }
 
     public function test_disliked_and_middling_music_is_not_recommended(): void
@@ -57,21 +66,33 @@ class DiscoveryTest extends TestCase
         $this->review($user, $this->album('Bad', 'NIKI', ['Pop']), 1);
         $this->review($user, $this->album('Fine', 'Daniel Caesar', ['Soul']), 3);
         $this->review($user, $this->album('Great', 'Joji', ['R&B']), 4);
-        $this->album('More NIKI', 'NIKI', ['R&B']);
-        $this->album('More Daniel', 'Daniel Caesar', ['Soul']);
+        $this->song('More NIKI', 'NIKI', $this->album('A', 'NIKI', ['R&B']));
+        $this->song('More Daniel', 'Daniel Caesar', $this->album('B', 'Daniel Caesar', ['Soul']));
 
         $this->assertSame([], $this->recommended($user));
     }
 
-    public function test_song_ratings_count_too(): void
+    public function test_album_reviews_count_too(): void
     {
         $user = User::factory()->create();
-        $nectar = $this->album('Nectar', 'Joji', ['R&B']);
-        $this->rateSong($user, 'Joji', 5, $nectar);
-        $this->rateSong($user, 'NIKI', 4);
-        $this->album('Moonchild', 'NIKI');
+        $nectar = $this->album('Nectar', 'Joji');
+        $this->review($user, $nectar, 5);
+        $this->song('Run', 'Joji', $nectar);
 
-        $this->assertSame(['Nectar' => 'Because you like Joji', 'Moonchild' => 'Because you like NIKI'], $this->recommended($user));
+        $this->assertSame(['Run' => 'Because you like Joji'], $this->recommended($user));
+    }
+
+    public function test_one_artist_does_not_fill_the_row(): void
+    {
+        $user = User::factory()->create();
+        $this->rateSong($user, 'Joji', 5);
+        $this->rateSong($user, 'NIKI', 4);
+        foreach (range(1, 7) as $n) {
+            $this->song("Joji {$n}", 'Joji');
+        }
+        $this->song('Buzz', 'NIKI');
+
+        $this->assertSame(['Joji 1', 'Joji 2', 'Buzz', 'Joji 3', 'Joji 4', 'Joji 5'], array_keys($this->recommended($user)));
     }
 
     public function test_the_home_page_recommends_only_to_signed_in_users(): void
@@ -80,8 +101,8 @@ class DiscoveryTest extends TestCase
         $this->get('/')->assertOk()->assertDontSee('Recommended for you');
         $this->actingAs($user)->get('/')->assertSee('Recommended for you')->assertSee('Nothing to suggest yet');
 
-        $this->review($user, $this->album('Nectar', 'Joji'), 5);
-        $this->album('Ballads 1', 'Joji');
+        $this->rateSong($user, 'Joji', 5);
+        $this->song('Run', 'Joji');
         $this->get('/')->assertSee('Because you like Joji')->assertDontSee('Nothing to suggest yet');
         $this->actingAs(User::factory()->create())->get('/')->assertDontSee('Because you like Joji');
     }
