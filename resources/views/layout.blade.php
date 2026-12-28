@@ -9,8 +9,11 @@
 </head>
 <body class="font-sans bg-night text-slate-300 min-h-screen flex flex-col">
 
+    {{-- On the home page the header and footer have no color of their own, so the page looks like one piece. --}}
+    @php($home = request()->is('/'))
+
     <!-- Navigation. On a phone the links are behind the menu button. -->
-    <nav class="bg-night/95 border-b border-white/10 sticky top-0 z-50">
+    <nav class="{{ $home ? 'home-nav' : 'bg-night/95 border-b border-white/10' }} sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center gap-x-6 min-h-16">
             <a href="/" class="flex items-center gap-2.5 text-2xl font-extrabold text-white" aria-label="Muser home">
                 <img src="/images/muser-mark.svg?v=3" alt="" width="36" height="36"><span><span class="text-gold">mus</span>er</span>
@@ -34,7 +37,7 @@
                     <a href="/dashboard" class="flex items-center gap-2 py-2.5 lg:py-1 {{ request()->is('dashboard') ? 'text-gold' : 'text-white' }} hover:text-gold"><x-avatar :user="auth()->user()" class="w-7 h-7 text-xs"/>{{ '@'.auth()->user()->username }}</a>
                     <form method="POST" action="/logout">
                         @csrf
-                        <button type="submit" class="py-2.5 lg:py-1 text-slate-400 hover:text-red-400">Log out</button>
+                        <button type="submit" class="py-2.5 lg:py-1 text-slate-300 hover:text-red-400">Log out</button>
                     </form>
                 @else
                     <a href="/login" class="bg-gold text-night text-center px-4 py-2 max-lg:mt-2 rounded-md hover:bg-gold-dark">Log in</a>
@@ -49,7 +52,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-deep border-t border-white/5 py-8">
+    <footer class="{{ $home ? '' : 'bg-deep border-t border-white/5' }} py-8">
         <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-center gap-x-6 gap-y-3 text-sm text-slate-400">
             @foreach (['about' => 'About', 'team' => 'Team', 'contact' => 'Contact'] as $path => $label)
                 <a href="/{{ $path }}" class="{{ request()->is($path) ? 'text-gold' : '' }} hover:text-gold">{{ $label }}</a>

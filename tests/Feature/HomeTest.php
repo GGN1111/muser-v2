@@ -76,6 +76,12 @@ class HomeTest extends TestCase
         $this->get('/')->assertSeeInOrder(['Fresh reviews', 'Song <b>words</b>', 'Album words'])->assertDontSee('<b>words</b>', false);
     }
 
+    public function test_only_the_home_header_is_see_through(): void
+    {
+        $this->get('/')->assertSee('home-nav', false)->assertDontSee('bg-night/95', false);
+        $this->get('/songs')->assertSee('bg-night/95', false)->assertDontSee('home-nav', false);
+    }
+
     public function test_a_song_page_shows_how_people_voted(): void
     {
         $song = Song::create(['title' => 'Run', 'artist_id' => Artist::named('Joji')->id, 'duration' => '3:00']);

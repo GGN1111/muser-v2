@@ -6,8 +6,8 @@
 
     @if ($featured)
         <!-- Featured song -->
-        <section class="tinted">
-            <img src="{{ $featured->coverUrl() }}" alt="" class="tint">
+        <div class="backdrop" aria-hidden="true"><img src="{{ $featured->coverUrl() }}" alt=""></div>
+        <section>
             <div class="max-w-6xl mx-auto px-4 py-10 md:py-12 flex flex-wrap items-center justify-between gap-x-10 gap-y-8">
                 <div class="flex-1 min-w-[16rem]">
                     <p class="text-sm font-bold text-gold">{{ $featured->label }}</p>
@@ -32,7 +32,7 @@
 
     @if (! $featured || ! auth()->check())
         <!-- What Muser is, for people who are new -->
-        <section class="border-b border-white/5 {{ $featured ? 'bg-panel' : 'page-head' }}">
+        <section>
             <div class="max-w-6xl mx-auto px-4 py-8 flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
                 <div class="max-w-2xl">
                     <h2 class="text-2xl font-extrabold text-white">Log. Rate. Review.</h2>
