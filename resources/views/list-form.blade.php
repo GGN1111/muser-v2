@@ -37,7 +37,7 @@
 
             <fieldset>
                 <legend class="text-sm font-medium mb-1 text-slate-300">Songs</legend>
-                <p class="text-xs text-slate-500 mb-2">You can change the order after saving.</p>
+                <p class="text-xs text-slate-500 mb-2">After saving, drag the songs to change the order.</p>
                 {{-- After a mistake, use what was submitted, even if every box was unticked. --}}
                 @php($ticked = $errors->any() ? old('songs', []) : $chosen)
                 <input type="search" id="find-song" aria-label="Find a song or artist" placeholder="Find a song or artist"

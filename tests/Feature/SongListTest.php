@@ -68,20 +68,33 @@ class SongListTest extends TestCase
         $this->assertSame([], $list->songIds());
     }
 
-    public function test_songs_can_be_moved_up(): void
+    public function test_the_owner_can_reorder_the_songs(): void
     {
         [$a, $b, $c] = $this->ids;
         $list = $this->makeList([$a, $b]);
-        $this->actingAs($this->owner);
+        $this->actingAs($this->owner)->get("/lists/{$list->id}")->assertSee('data-handle', false)->assertSee('sort-list.js', false);
 
-        $this->post("/lists/{$list->id}/songs/{$b}/up")->assertRedirect();
+        $this->putJson("/lists/{$list->id}/order", ['songs' => [$b, $a]])->assertNoContent();
         $this->assertSame([$b, $a], $list->songIds());
-        $this->post("/lists/{$list->id}/songs/{$b}/up")->assertRedirect();
-        $this->assertSame([$b, $a], $list->songIds());
-        $this->post("/lists/{$list->id}/songs/{$c}/up")->assertNotFound();
+
+        // Songs that are not in the list are left out, and ones missing from the request stay.
+        $list->setSongs([$a, $b, $c]);
+        $this->putJson("/lists/{$list->id}/order", ['songs' => [$c, 999, $c, $a]])->assertNoContent();
+        $this->assertSame([$c, $a, $b], $list->songIds());
+        $this->putJson("/lists/{$list->id}/order", ['songs' => 'x'])->assertUnprocessable();
     }
 
-    public function test_an_song_can_be_added_from_its_page_once(): void
+    public function test_handles_are_only_for_the_owner_of_a_list_with_several_songs(): void
+    {
+        [$a, $b] = $this->ids;
+        $list = $this->makeList([$a, $b]);
+        $this->get("/lists/{$list->id}")->assertDontSee('data-handle', false);
+        $this->actingAs(User::factory()->admin()->create())->get("/lists/{$list->id}")->assertDontSee('data-handle', false);
+        $list->setSongs([$a]);
+        $this->actingAs($this->owner)->get("/lists/{$list->id}")->assertDontSee('data-handle', false);
+    }
+
+    public function test_a_song_can_be_added_from_its_page_once(): void
     {
         [$a, $b] = $this->ids;
         $list = $this->makeList([$a]);
@@ -101,7 +114,7 @@ class SongListTest extends TestCase
         $this->get("/lists/{$list->id}/edit")->assertForbidden();
         $this->put("/lists/{$list->id}", ['title' => 'Mine'])->assertForbidden();
         $this->delete("/lists/{$list->id}")->assertForbidden();
-        $this->post("/lists/{$list->id}/songs/{$b}/up")->assertForbidden();
+        $this->putJson("/lists/{$list->id}/order", ['songs' => [$b, $a]])->assertForbidden();
         $this->post("/songs/{$b}/lists", ['list_id' => $list->id])->assertForbidden();
         $this->assertSame([$a, $b], $list->songIds());
     }

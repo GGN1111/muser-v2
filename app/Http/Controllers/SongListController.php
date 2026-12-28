@@ -82,22 +82,18 @@ class SongListController extends Controller
     }
 
     /**
-     * Move a song one place up in the list.
+     * Save the order after a song was dragged. This never adds or removes songs:
+     * ones added meanwhile, in another tab, go to the end.
      */
-    public function moveUp(Request $request, SongList $list, Song $song)
+    public function reorder(Request $request, SongList $list)
     {
         $this->ownerOnly($request, $list);
+        $order = array_map('intval', $request->validate(['songs' => 'required|array', 'songs.*' => 'integer'])['songs']);
 
         $ids = $list->songIds();
-        $index = array_search($song->id, $ids);
-        abort_if($index === false, 404);
+        $list->setSongs([...array_intersect($order, $ids), ...$ids]);
 
-        if ($index > 0) {
-            [$ids[$index - 1], $ids[$index]] = [$ids[$index], $ids[$index - 1]];
-            $list->setSongs($ids);
-        }
-
-        return redirect("/lists/{$list->id}");
+        return response()->noContent();
     }
 
     private function form(SongList $list)

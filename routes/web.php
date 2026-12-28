@@ -114,7 +114,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/lists/{list}/edit', [SongListController::class, 'edit']);
     Route::put('/lists/{list}', [SongListController::class, 'update']);
     Route::delete('/lists/{list}', [SongListController::class, 'destroy']);
-    Route::post('/lists/{list}/songs/{song}/up', [SongListController::class, 'moveUp']);
+    Route::put('/lists/{list}/order', [SongListController::class, 'reorder']);
     Route::post('/songs/{song}/lists', [SongListController::class, 'addSong']);
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

@@ -71,6 +71,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
     .grow-x { transform-origin: left; animation: grow-x .6s ease-out backwards; }
     .score-ring { animation: ring .8s ease-out backwards; }
 }
+/* Dragging songs in a list. A finger on the handle must not scroll the page. */
+.handle { cursor: grab; touch-action: none; }
+.dragging { position: relative; background: #242040; box-shadow: 0 0 0 2px #e8b647, 0 12px 30px #0009; border-radius: 8px; z-index: 1; }
+.dragging .handle { cursor: grabbing; color: #e8b647; }
+
 @media (hover: hover) {
     /* In front of the next cover, which would hide the record */
     .slides:hover, .slides:focus-within { z-index: 10; }

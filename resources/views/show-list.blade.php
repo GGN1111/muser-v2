@@ -3,6 +3,7 @@
 @section('title', $list->title)
 
 @php($isOwner = auth()->id() === $list->user_id)
+@php($canSort = $isOwner && $list->songs->count() > 1)
 
 @section('content')
 
@@ -35,10 +36,16 @@
             <p role="status" class="text-sm text-gold mb-6">{{ session('status') }}</p>
         @endif
 
-        <ol class="bg-panel border border-white/5 rounded-lg overflow-hidden" data-rise>
+        @if ($canSort)
+            <p id="sort-help" class="text-sm text-slate-400 mb-3">Drag a song by its handle to move it<span class="hidden sm:inline">, or use the up and down arrow keys</span>. The order saves by itself.</p>
+            <p id="order-message" role="status" class="text-sm text-gold mb-3 min-h-5"></p>
+        @endif
+
+        <ol class="bg-panel border border-white/5 rounded-lg overflow-hidden" data-rise
+            @if ($canSort) id="sortable" data-url="/lists/{{ $list->id }}/order" data-token="{{ csrf_token() }}" @endif>
             @forelse ($list->songs as $song)
-                <li class="flex items-center gap-3 sm:gap-4 px-3 sm:px-6 py-3 border-b border-white/5 last:border-b-0">
-                    <span class="text-slate-500 text-sm w-6 text-right shrink-0">{{ $loop->iteration }}</span>
+                <li data-song="{{ $song->id }}" data-title="{{ $song->title }}" class="flex items-center gap-3 sm:gap-4 px-3 sm:px-6 py-3 border-b border-white/5 last:border-b-0">
+                    <span data-number class="text-slate-500 text-sm w-6 text-right shrink-0">{{ $loop->iteration }}</span>
                     <img
                         src="{{ $song->coverUrl() }}"
                         alt=""
@@ -49,11 +56,11 @@
                         <p class="text-xs text-slate-500 truncate">{{ $song->artist->name }}</p>
                     </div>
                     <span class="text-sm text-slate-400 tabular-nums shrink-0">{{ $song->duration }}</span>
-                    @if ($isOwner && ! $loop->first)
-                        <form method="POST" action="/lists/{{ $list->id }}/songs/{{ $song->id }}/up" class="shrink-0">
-                            @csrf
-                            <button type="submit" aria-label="Move {{ $song->title }} up" class="text-xs text-slate-400 hover:text-gold transition">Move up</button>
-                        </form>
+                    @if ($canSort)
+                        <button type="button" data-handle aria-label="Move {{ $song->title }}" aria-describedby="sort-help"
+                            class="handle w-11 h-11 -my-1 -mr-2 flex items-center justify-center rounded-md text-slate-400 hover:text-gold shrink-0">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg>
+                        </button>
                     @endif
                 </li>
             @empty
@@ -75,5 +82,8 @@
             }
         });
     </script>
+    @if ($canSort)
+        <script src="/js/sort-list.js?v={{ filemtime(public_path('js/sort-list.js')) }}"></script>
+    @endif
 
 @endsection
