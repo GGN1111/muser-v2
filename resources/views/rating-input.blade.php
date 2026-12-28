@@ -95,7 +95,7 @@
             el('rating-score').textContent = value ? `${value} / 5` : '– / 5';
             el('rating-word').textContent = word;
             if (value) el('rating-error').textContent = '';
-            grooves.forEach((groove, i) => groove.setAttribute('stroke', i < value * 2 ? '#e8b647' : '#4d4676'));
+            grooves.forEach((groove, i) => groove.setAttribute('stroke', i < value * 2 ? '#e8b647' : '#2e2a4a'));
             record.classList.toggle('playing', value > 0);
         };
 

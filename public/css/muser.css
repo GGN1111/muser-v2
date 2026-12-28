@@ -4,19 +4,15 @@
 main { overflow-x: clip; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #e8b647; outline-offset: 3px; border-radius: 4px; }
 
-/* A cover with a record behind it. The record is lighter than the page, so it stands out,
-   and the dot on its label shows that it turns. */
+/* A cover with a record behind it */
 .cover { position: relative; display: block; aspect-ratio: 1; }
 .cover img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; background: #1a1730; }
 .disc {
     position: absolute; inset: 3%; border-radius: 50%;
     background:
-        radial-gradient(circle closest-side, #0f0d1a 5%, transparent 6%),
-        radial-gradient(circle at 50% 39%, #0f0d1a 2.5%, transparent 3%),
-        radial-gradient(circle closest-side, #e8b647 32%, #0f0d1a 33% 36%, transparent 37% 96%, #cfc9e6 97%),
-        conic-gradient(from 20deg, transparent, #ffffff8c 6%, transparent 14% 50%, #ffffff8c 56%, transparent 64%),
-        repeating-radial-gradient(circle, #4d4676 0 3px, #6d659c 3px 4px);
-    box-shadow: 0 4px 18px #00000080;
+        conic-gradient(from 20deg, transparent, #ffffff2b 6%, transparent 14% 50%, #ffffff2b 56%, transparent 64%),
+        radial-gradient(circle closest-side, #0f0d1a 5%, #e8b647 6% 32%, #080711 33% 37%, transparent 38%),
+        repeating-radial-gradient(circle, #080711 0 3px, #262140 3px 4px);
 }
 
 /* Page headers, with the edge of a record in the corner */
