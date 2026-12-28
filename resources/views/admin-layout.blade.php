@@ -21,6 +21,10 @@
                 class="flex items-center px-3 py-2.5 rounded-md text-sm font-medium {{ request()->is('admin') ? 'bg-raised text-white' : 'text-slate-400 hover:bg-raised hover:text-white' }} transition">
                 Dashboard
             </a>
+            <a href="/admin/music"
+                class="flex items-center px-3 py-2.5 rounded-md text-sm font-medium {{ request()->is('admin/music') ? 'bg-raised text-white' : 'text-slate-400 hover:bg-raised hover:text-white' }} transition">
+                Find Music
+            </a>
             <a href="/admin/albums"
                 class="flex items-center px-3 py-2.5 rounded-md text-sm font-medium {{ request()->is('admin/albums*') ? 'bg-raised text-white' : 'text-slate-400 hover:bg-raised hover:text-white' }} transition">
                 Manage Albums

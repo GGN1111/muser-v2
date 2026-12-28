@@ -28,6 +28,12 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    // How "Find Music" introduces Muser to MusicBrainz and its sister sites.
+    // They ask live sites to include a way to reach the owner.
+    'music' => [
+        'user_agent' => env('MUSIC_USER_AGENT', 'music-catalogue/1.0'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

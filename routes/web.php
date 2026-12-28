@@ -7,6 +7,7 @@ use App\Http\Controllers\ArtistController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GenreController;
+use App\Http\Controllers\MusicController;
 use App\Http\Controllers\SongController;
 use App\Http\Controllers\SongRatingController;
 use App\Http\Controllers\StatsController;
@@ -49,6 +50,10 @@ Route::post('/contact', [ContactController::class, 'store'])->middleware('thrott
 Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
 
     Route::get('/', [DashboardController::class, 'admin']);
+
+    // Real songs from an online music database
+    Route::get('/music', [MusicController::class, 'index']);
+    Route::post('/music', [MusicController::class, 'store']);
 
     // Albums CRUD
     Route::get('/albums', [AlbumController::class, 'adminIndex']);

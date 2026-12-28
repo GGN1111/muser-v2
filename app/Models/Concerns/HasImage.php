@@ -4,6 +4,7 @@ namespace App\Models\Concerns;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use RuntimeException;
 
 /**
@@ -45,6 +46,17 @@ trait HasImage
             $this->image_path = null;
         }
 
+        $this->save();
+    }
+
+    /**
+     * Store a picture that was not uploaded, such as a downloaded cover.
+     */
+    public function saveImage(string $bytes, string $extension): void
+    {
+        $path = 'images/'.Str::random(40).'.'.$extension;
+        Storage::disk('public')->put($path, $bytes) ?: throw new RuntimeException('The image could not be stored.');
+        $this->image_path = $path;
         $this->save();
     }
 

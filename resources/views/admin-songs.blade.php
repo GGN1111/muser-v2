@@ -13,10 +13,16 @@
                 </p>
                 <h1 class="text-2xl md:text-3xl font-bold text-white">Manage Songs</h1>
             </div>
-            <a href="/admin/songs/create"
-                class="bg-gold text-night font-semibold px-5 py-2.5 rounded-md hover:bg-gold-dark transition text-sm">
-                Add New Song
-            </a>
+            <div class="flex flex-wrap justify-end gap-3">
+                <a href="/admin/songs/create"
+                    class="border border-gold text-gold font-semibold px-5 py-2.5 rounded-md hover:bg-gold hover:text-night transition text-sm">
+                    Add New Song
+                </a>
+                <a href="/admin/music"
+                    class="bg-gold text-night font-semibold px-5 py-2.5 rounded-md hover:bg-gold-dark transition text-sm">
+                    Find Music
+                </a>
+            </div>
         </div>
     </header>
 
