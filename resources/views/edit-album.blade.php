@@ -26,7 +26,7 @@
                 <label for="title" class="block text-sm font-medium mb-1 text-slate-300">Title</label>
                 <input type="text" id="title" name="title" required
                     value="{{ old('title', $album->title) }}"
-                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054] focus:border-[#00e054] placeholder-slate-600"
+                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e8b647] focus:border-[#e8b647] placeholder-slate-600"
                     placeholder="Album title">
             </div>
 
@@ -34,7 +34,7 @@
                 <label for="artist" class="block text-sm font-medium mb-1 text-slate-300">Artist</label>
                 <input type="text" id="artist" name="artist" list="artist-options" required
                     value="{{ old('artist', $album->artist->name) }}"
-                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054] focus:border-[#00e054] placeholder-slate-600"
+                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e8b647] focus:border-[#e8b647] placeholder-slate-600"
                     placeholder="Artist name">
             </div>
 
@@ -42,7 +42,7 @@
                 <label for="release_year" class="block text-sm font-medium mb-1 text-slate-300">Release Year</label>
                 <input type="number" id="release_year" name="release_year" min="1900" max="{{ date('Y') + 1 }}" required
                     value="{{ old('release_year', $album->release_year) }}"
-                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054] focus:border-[#00e054] placeholder-slate-600"
+                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e8b647] focus:border-[#e8b647] placeholder-slate-600"
                     placeholder="e.g. 2024">
             </div>
 
@@ -52,7 +52,7 @@
                 </label>
                 <input type="text" id="cover_image_url" name="cover_image_url"
                     value="{{ old('cover_image_url', $album->cover_image_url) }}"
-                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054] focus:border-[#00e054] placeholder-slate-600"
+                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e8b647] focus:border-[#e8b647] placeholder-slate-600"
                     placeholder="https://example.com/cover.jpg">
             </div>
 
@@ -62,7 +62,7 @@
 
             <div class="flex gap-4 pt-2">
                 <button type="submit"
-                    class="flex-grow bg-[#00e054] text-[#14181c] font-semibold py-2.5 rounded-md hover:bg-[#00c94a] transition">
+                    class="flex-grow bg-[#e8b647] text-[#14181c] font-semibold py-2.5 rounded-md hover:bg-[#d4a235] transition">
                     Save Changes
                 </button>
                 <a href="/admin/albums"

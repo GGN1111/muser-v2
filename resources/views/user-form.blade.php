@@ -20,19 +20,32 @@
             <div>
                 <label for="name" class="block text-sm font-medium mb-1 text-slate-300">Name</label>
                 <input type="text" id="name" name="name" required maxlength="255" value="{{ old('name', $user->name) }}"
-                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054]">
+                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e8b647]">
+            </div>
+
+            <div>
+                <label for="username" class="block text-sm font-medium mb-1 text-slate-300">Username</label>
+                <input type="text" id="username" name="username" required minlength="3" maxlength="31" autocapitalize="none" spellcheck="false" autocomplete="off" value="{{ old('username', $user->username) }}"
+                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e8b647]">
+                <p class="text-xs text-slate-400 mt-1">3 to 30 letters, numbers or underscores.</p>
+            </div>
+
+            <div>
+                <label for="bio" class="block text-sm font-medium mb-1 text-slate-300">Bio <span class="text-slate-500">(optional)</span></label>
+                <textarea id="bio" name="bio" rows="3" maxlength="500"
+                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e8b647]">{{ old('bio', $user->bio) }}</textarea>
             </div>
 
             <div>
                 <label for="email" class="block text-sm font-medium mb-1 text-slate-300">Email</label>
                 <input type="email" id="email" name="email" required maxlength="255" value="{{ old('email', $user->email) }}"
-                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054]">
+                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e8b647]">
             </div>
 
             <div>
                 <label for="password" class="block text-sm font-medium mb-1 text-slate-300">{{ $user->exists ? 'New password' : 'Password' }}</label>
                 <input type="password" id="password" name="password" autocomplete="new-password" @required(! $user->exists)
-                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054]">
+                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e8b647]">
                 <p class="text-xs text-slate-500 mt-1">At least 8 characters.{{ $user->exists ? ' Leave empty to keep the current one.' : '' }}</p>
             </div>
 
@@ -40,12 +53,12 @@
                 <p class="text-sm text-slate-500">This is your account, so you cannot remove your own admin access or disable it.</p>
             @else
                 <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
-                    <input type="checkbox" name="is_admin" value="1" class="accent-[#00e054]"
+                    <input type="checkbox" name="is_admin" value="1" class="accent-[#e8b647]"
                         @checked($errors->any() ? old('is_admin') : $user->is_admin)>
                     Admin: can manage everything here
                 </label>
                 <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
-                    <input type="checkbox" name="disabled" value="1" class="accent-[#00e054]"
+                    <input type="checkbox" name="disabled" value="1" class="accent-[#e8b647]"
                         @checked($errors->any() ? old('disabled') : $user->disabled_at)>
                     Disabled: cannot log in, but their reviews and lists stay
                 </label>
@@ -53,7 +66,7 @@
 
             <div class="flex gap-4 pt-2">
                 <button type="submit"
-                    class="flex-grow bg-[#00e054] text-[#14181c] font-semibold py-2.5 rounded-md hover:bg-[#00c94a] transition">
+                    class="flex-grow bg-[#e8b647] text-[#14181c] font-semibold py-2.5 rounded-md hover:bg-[#d4a235] transition">
                     {{ $user->exists ? 'Save Changes' : 'Add User' }}
                 </button>
                 <a href="/admin/users"

@@ -9,7 +9,7 @@
 
         <div class="w-full md:w-1/2 flex items-center bg-[#14181c] px-8 py-24 md:px-16">
             <div class="max-w-lg mx-auto md:mx-0">
-                <p class="uppercase tracking-widest text-xs text-[#00e054] font-semibold mb-4">
+                <p class="uppercase tracking-widest text-xs text-[#e8b647] font-semibold mb-4">
                     Welcome to Muser
                 </p>
                 <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight text-white">
@@ -21,10 +21,10 @@
                     the community is spinning right now.
                 </p>
                 <div class="flex flex-wrap gap-4">
-                    <a href="/albums" class="bg-[#00e054] text-[#14181c] font-semibold px-6 py-3 rounded-md hover:bg-[#00c94a] transition">
+                    <a href="/albums" class="bg-[#e8b647] text-[#14181c] font-semibold px-6 py-3 rounded-md hover:bg-[#d4a235] transition">
                         Browse Albums
                     </a>
-                    <a href="/lists" class="border border-slate-600 text-slate-200 font-semibold px-6 py-3 rounded-md hover:border-[#00e054] hover:text-[#00e054] transition">
+                    <a href="/lists" class="border border-slate-600 text-slate-200 font-semibold px-6 py-3 rounded-md hover:border-[#e8b647] hover:text-[#e8b647] transition">
                         Explore Lists
                     </a>
                 </div>
@@ -32,8 +32,8 @@
         </div>
 
         <div class="w-full md:w-1/2 bg-gradient-to-br from-[#1c2228] to-[#0d1114] flex items-center justify-center min-h-[360px] md:min-h-0 relative overflow-hidden">
-            <div class="absolute inset-0 opacity-40 bg-[radial-gradient(circle_at_30%_30%,#00e05433,transparent_60%)]"></div>
-            <img src="/images/muser-logo.png" alt="Muser" width="1006" height="1006" class="w-64 md:w-80 h-auto my-12 border border-white/10 rounded-2xl relative z-10">
+            <div class="absolute inset-0 opacity-40 bg-[radial-gradient(circle_at_30%_30%,#e8b64733,transparent_60%)]"></div>
+            <img src="/images/muser-logo.png?v=2" alt="Muser" width="1006" height="1006" class="w-64 md:w-80 h-auto my-12 border border-white/10 rounded-2xl relative z-10">
         </div>
 
     </section>
@@ -46,7 +46,7 @@
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
                 @forelse ($recommended as $album)
                     <a href="/albums/{{ $album->id }}" class="group block min-w-0">
-                        <div class="aspect-square bg-[#171b1f] border border-white/10 rounded-lg overflow-hidden mb-2 group-hover:border-[#00e054] transition">
+                        <div class="aspect-square bg-[#171b1f] border border-white/10 rounded-lg overflow-hidden mb-2 group-hover:border-[#e8b647] transition">
                             <img src="{{ $album->coverUrl() }}" alt="{{ $album->title }}" class="w-full h-full object-cover">
                         </div>
                         <p class="text-sm text-slate-200 font-medium truncate">{{ $album->title }}</p>
@@ -55,8 +55,8 @@
                     </a>
                 @empty
                     <p class="col-span-full text-sm text-slate-400">
-                        Nothing to suggest yet. Rate more <a href="/albums" class="text-[#00e054] hover:underline">albums</a>
-                        and <a href="/songs" class="text-[#00e054] hover:underline">songs</a> you like, and matches will show up here.
+                        Nothing to suggest yet. Rate more <a href="/albums" class="text-[#e8b647] hover:underline">albums</a>
+                        and <a href="/songs" class="text-[#e8b647] hover:underline">songs</a> you like, and matches will show up here.
                     </p>
                 @endforelse
             </div>
@@ -67,13 +67,13 @@
     <section class="max-w-6xl mx-auto px-4 py-20 w-full flex-grow">
         <div class="flex items-center justify-between mb-8">
             <h2 class="text-2xl md:text-3xl font-bold text-white">Popular Albums</h2>
-            <a href="/albums" class="text-sm text-[#00e054] hover:underline">View all</a>
+            <a href="/albums" class="text-sm text-[#e8b647] hover:underline">View all</a>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
             @forelse ($albums as $album)
                 <a href="/albums/{{ $album->id }}" class="group block">
-                    <div class="aspect-square bg-[#171b1f] border border-white/10 rounded-lg overflow-hidden mb-2 group-hover:border-[#00e054] transition">
+                    <div class="aspect-square bg-[#171b1f] border border-white/10 rounded-lg overflow-hidden mb-2 group-hover:border-[#e8b647] transition">
                         <img
                             src="{{ $album->coverUrl() }}"
                             alt="{{ $album->title }}"

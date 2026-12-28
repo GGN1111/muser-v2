@@ -8,13 +8,13 @@
     <header class="bg-[#171b1f] border-b border-white/5 px-8 py-8">
         <div class="flex items-center justify-between">
             <div>
-                <p class="uppercase tracking-widest text-xs text-[#00e054] font-semibold mb-2">
+                <p class="uppercase tracking-widest text-xs text-[#e8b647] font-semibold mb-2">
                     Admin
                 </p>
                 <h1 class="text-2xl md:text-3xl font-bold text-white">Manage Albums</h1>
             </div>
             <a href="/admin/albums/create"
-                class="bg-[#00e054] text-[#14181c] font-semibold px-5 py-2.5 rounded-md hover:bg-[#00c94a] transition text-sm">
+                class="bg-[#e8b647] text-[#14181c] font-semibold px-5 py-2.5 rounded-md hover:bg-[#d4a235] transition text-sm">
                 Add New Album
             </a>
         </div>

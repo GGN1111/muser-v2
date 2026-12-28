@@ -6,12 +6,13 @@
 
     <header class="bg-[#171b1f] border-b border-white/5 py-14">
         <div class="max-w-4xl mx-auto px-4">
-            <p class="uppercase tracking-widest text-xs text-[#00e054] font-semibold mb-3">Your account</p>
+            <p class="uppercase tracking-widest text-xs text-[#e8b647] font-semibold mb-3">Your account</p>
             <h1 class="text-3xl md:text-4xl font-bold text-white">Hi, {{ auth()->user()->name }}</h1>
-            <div class="flex gap-6 mt-4 text-sm">
-                <a href="/stats" class="text-[#00e054] hover:underline">Your stats</a>
-                <a href="/albums" class="text-[#00e054] hover:underline">Browse albums</a>
-                <a href="/profile" class="text-[#00e054] hover:underline">Edit profile</a>
+            <div class="flex flex-wrap gap-x-6 gap-y-2 mt-4 text-sm">
+                <a href="/users/{{ auth()->user()->username }}" class="text-[#e8b647] hover:underline">Public profile</a>
+                <a href="/stats" class="text-[#e8b647] hover:underline">Your stats</a>
+                <a href="/albums" class="text-[#e8b647] hover:underline">Browse albums</a>
+                <a href="/profile" class="text-[#e8b647] hover:underline">Edit profile</a>
             </div>
         </div>
     </header>
@@ -22,7 +23,7 @@
         <div class="space-y-4">
             @forelse ($reviews as $review)
                 <a href="/albums/{{ $review->album_id }}#review"
-                    class="block bg-[#171b1f] border border-white/5 rounded-lg p-6 hover:border-[#00e054]/40 transition">
+                    class="block bg-[#171b1f] border border-white/5 rounded-lg p-6 hover:border-[#e8b647]/40 transition">
                     <p class="text-sm text-slate-200 font-medium">
                         {{ $review->album->title }}
                         <span class="text-slate-500">{{ $review->album->artist->name }}</span>
@@ -40,7 +41,7 @@
         <div class="space-y-4">
             @forelse ($songRatings as $rating)
                 <a href="/songs/{{ $rating->song_id }}#review"
-                    class="block bg-[#171b1f] border border-white/5 rounded-lg p-6 text-sm hover:border-[#00e054]/40 transition">
+                    class="block bg-[#171b1f] border border-white/5 rounded-lg p-6 text-sm hover:border-[#e8b647]/40 transition">
                     <span class="text-slate-200 font-medium">{{ $rating->song->title }}</span>
                     <span class="text-slate-500">{{ $rating->song->artist->name }}</span>
                     <span class="text-[#ff8000] ml-2">{{ $rating->rating }} / 5</span>
@@ -55,13 +56,13 @@
 
         <div class="flex items-center justify-between mt-12 mb-6">
             <h2 class="text-xl font-bold text-white">Your lists ({{ $lists->count() }})</h2>
-            <a href="/lists/create" class="text-sm text-[#00e054] hover:underline">New list</a>
+            <a href="/lists/create" class="text-sm text-[#e8b647] hover:underline">New list</a>
         </div>
 
         <div class="space-y-4">
             @forelse ($lists as $list)
                 <a href="/lists/{{ $list->id }}"
-                    class="flex justify-between gap-4 bg-[#171b1f] border border-white/5 rounded-lg p-6 text-sm hover:border-[#00e054]/40 transition">
+                    class="flex justify-between gap-4 bg-[#171b1f] border border-white/5 rounded-lg p-6 text-sm hover:border-[#e8b647]/40 transition">
                     <span class="text-slate-200 font-medium break-words min-w-0">{{ $list->title }}</span>
                     <span class="text-slate-500 shrink-0">{{ $list->albums_count }} {{ Str::plural('album', $list->albums_count) }}</span>
                 </a>

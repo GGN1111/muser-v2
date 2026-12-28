@@ -1,7 +1,7 @@
 <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
     @foreach ($albums as $album)
         <a href="/albums/{{ $album->id }}" class="group block min-w-0">
-            <div class="aspect-square bg-[#171b1f] border border-white/10 rounded-md overflow-hidden mb-2 group-hover:border-[#00e054] transition">
+            <div class="aspect-square bg-[#171b1f] border border-white/10 rounded-md overflow-hidden mb-2 group-hover:border-[#e8b647] transition">
                 <img
                     src="{{ $album->coverUrl() }}"
                     alt="{{ $album->title }}"

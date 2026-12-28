@@ -6,7 +6,7 @@
 
     <header class="bg-[#171b1f] border-b border-white/5 py-14">
         <div class="max-w-4xl mx-auto px-4">
-            <a href="/dashboard" class="text-sm text-slate-400 hover:text-[#00e054]">Dashboard</a>
+            <a href="/dashboard" class="text-sm text-slate-400 hover:text-[#e8b647]">Dashboard</a>
             <h1 class="text-3xl md:text-4xl font-bold text-white mt-3">Your stats</h1>
             <p class="text-slate-400 mt-2">From the albums you review and the songs you rate. Only you can see this.</p>
         </div>
@@ -15,14 +15,14 @@
     <div class="max-w-4xl mx-auto px-4 py-12 w-full flex-grow">
         @if ($stats->years === [])
             <p class="text-slate-400">
-                Nothing to show yet. <a href="/albums" class="text-[#00e054] hover:underline">Review an album</a>
-                or <a href="/songs" class="text-[#00e054] hover:underline">rate a song</a> to start.
+                Nothing to show yet. <a href="/albums" class="text-[#e8b647] hover:underline">Review an album</a>
+                or <a href="/songs" class="text-[#e8b647] hover:underline">rate a song</a> to start.
             </p>
         @else
             <nav class="flex flex-wrap gap-x-6 gap-y-2 mb-8 text-sm" aria-label="Choose a year">
                 @foreach ([...$stats->years, null] as $year)
                     <a href="/stats?year={{ $year ?? 'all' }}" @if ($stats->year === $year) aria-current="page" @endif
-                        class="{{ $stats->year === $year ? 'text-white font-semibold underline underline-offset-8 decoration-2 decoration-[#00e054]' : 'text-slate-400' }} hover:text-[#00e054]">{{ $year ?? 'All time' }}</a>
+                        class="{{ $stats->year === $year ? 'text-white font-semibold underline underline-offset-8 decoration-2 decoration-[#e8b647]' : 'text-slate-400' }} hover:text-[#e8b647]">{{ $year ?? 'All time' }}</a>
                 @endforeach
             </nav>
 
@@ -58,7 +58,7 @@
                                         <li class="chart-mark flex-1 min-w-0 h-full flex items-end justify-center rounded" tabindex="0"
                                             aria-label="{{ $row['label'] }}: {{ $row['count'] }}"
                                             data-label="{{ $row['label'] }}" data-count="{{ $row['count'] }}" data-albums="{{ $row['albums'] }}" data-songs="{{ $row['songs'] }}">
-                                            <span class="chart-fill w-3/5 max-w-[24px] rounded-t bg-[#00b846]" style="height: {{ $row['count'] / end($ticks) * 100 }}%"></span>
+                                            <span class="chart-fill w-3/5 max-w-[24px] rounded-t bg-[#c4922a]" style="height: {{ $row['count'] / end($ticks) * 100 }}%"></span>
                                         </li>
                                     @endforeach
                                 </ol>
@@ -72,7 +72,7 @@
                     </div>
 
                     <details class="mt-6 text-sm">
-                        <summary class="cursor-pointer text-slate-400 hover:text-[#00e054]">Show as a table</summary>
+                        <summary class="cursor-pointer text-slate-400 hover:text-[#e8b647]">Show as a table</summary>
                         <table class="mt-4 w-full text-left tabular-nums">
                             <thead class="text-xs text-slate-400">
                                 <tr>
@@ -127,7 +127,7 @@
             </div>
             <style>
                 .chart-mark:hover .chart-fill, .chart-mark:focus-visible .chart-fill { filter: brightness(1.25); }
-                .chart-mark:focus-visible { outline: 2px solid #00e054; outline-offset: 2px; }
+                .chart-mark:focus-visible { outline: 2px solid #e8b647; outline-offset: 2px; }
             </style>
             <script>
                 (() => {

@@ -27,14 +27,14 @@
         <!-- Remember Me -->
         <div class="block mt-4">
             <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="accent-[#00e054] focus:ring-[#00e054]" name="remember">
+                <input id="remember_me" type="checkbox" class="accent-[#e8b647] focus:ring-[#e8b647]" name="remember">
                 <span class="ms-2 text-sm text-slate-400">{{ __('Remember me') }}</span>
             </label>
         </div>
 
         <div class="flex items-center justify-end mt-4">
             @if (Route::has('password.request'))
-                <a class="underline text-sm text-slate-400 hover:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-[#00e054]" href="{{ route('password.request') }}">
+                <a class="underline text-sm text-slate-400 hover:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-[#e8b647]" href="{{ route('password.request') }}">
                     {{ __('Forgot your password?') }}
                 </a>
             @endif
@@ -47,6 +47,6 @@
 
     <p class="mt-6 pt-6 border-t border-white/5 text-sm text-slate-400 text-center">
         New to Muser?
-        <a href="{{ route('register') }}" class="text-[#00e054] font-semibold hover:underline">Sign up</a>
+        <a href="{{ route('register') }}" class="text-[#e8b647] font-semibold hover:underline">Sign up</a>
     </p>
 </x-guest-layout>

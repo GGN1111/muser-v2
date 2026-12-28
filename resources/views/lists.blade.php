@@ -15,7 +15,7 @@
                 <p class="text-slate-400 mt-2">Album rankings and rotations made by the community.</p>
             </div>
             <a href="/lists/create"
-                class="bg-[#00e054] text-[#14181c] font-semibold px-5 py-2.5 rounded-md hover:bg-[#00c94a] transition text-sm">
+                class="bg-[#e8b647] text-[#14181c] font-semibold px-5 py-2.5 rounded-md hover:bg-[#d4a235] transition text-sm">
                 New list
             </a>
         </div>
@@ -25,12 +25,12 @@
     <section class="max-w-6xl mx-auto px-4 py-16 w-full flex-grow">
 
         @if (session('status'))
-            <p role="status" class="text-sm text-[#00e054] mb-6">{{ session('status') }}</p>
+            <p role="status" class="text-sm text-[#e8b647] mb-6">{{ session('status') }}</p>
         @endif
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             @forelse ($lists as $list)
-                <a href="/lists/{{ $list->id }}" class="bg-[#171b1f] border border-white/5 rounded-lg p-6 hover:border-[#00e054]/40 transition flex flex-col min-w-0">
+                <a href="/lists/{{ $list->id }}" class="bg-[#171b1f] border border-white/5 rounded-lg p-6 hover:border-[#e8b647]/40 transition flex flex-col min-w-0">
                     <div class="flex items-center justify-between gap-4 mb-4">
                         <span class="text-xs font-semibold text-[#ff8000] shrink-0">
                             {{ $list->albums->count() }} {{ Str::plural('album', $list->albums->count()) }}
@@ -58,7 +58,7 @@
         </div>
 
         @if ($lists->hasPages())
-            <nav class="flex justify-between mt-10 text-sm text-[#00e054]" aria-label="Pages">
+            <nav class="flex justify-between mt-10 text-sm text-[#e8b647]" aria-label="Pages">
                 <span>@if ($lists->previousPageUrl())<a href="{{ $lists->previousPageUrl() }}" class="hover:underline">Newer lists</a>@endif</span>
                 <span>@if ($lists->nextPageUrl())<a href="{{ $lists->nextPageUrl() }}" class="hover:underline">Older lists</a>@endif</span>
             </nav>

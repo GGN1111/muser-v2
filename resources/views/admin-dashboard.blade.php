@@ -5,7 +5,7 @@
 @section('content')
 
     <header class="bg-[#171b1f] border-b border-white/5 px-8 py-8">
-        <p class="uppercase tracking-widest text-xs text-[#00e054] font-semibold mb-2">Admin</p>
+        <p class="uppercase tracking-widest text-xs text-[#e8b647] font-semibold mb-2">Admin</p>
         <h1 class="text-2xl md:text-3xl font-bold text-white">Dashboard</h1>
     </header>
 

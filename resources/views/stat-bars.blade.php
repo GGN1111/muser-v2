@@ -12,12 +12,12 @@
                 <li class="chart-mark grid grid-cols-[7rem_1fr] items-center gap-3 text-sm py-1 rounded" tabindex="0"
                     data-label="{{ $row['label'] }}" data-count="{{ $row['count'] }}" data-albums="{{ $row['albums'] }}" data-songs="{{ $row['songs'] }}">
                     @if ($row['url'])
-                        <a href="{{ $row['url'] }}" class="truncate text-slate-300 hover:text-[#00e054]">{{ $row['label'] }}</a>
+                        <a href="{{ $row['url'] }}" class="truncate text-slate-300 hover:text-[#e8b647]">{{ $row['label'] }}</a>
                     @else
                         <span class="text-slate-300">{{ $row['label'] }}</span>
                     @endif
                     <span class="flex items-center gap-2 min-w-0 pr-8">
-                        <span class="chart-fill h-3 rounded-r bg-[#00b846] shrink-0" style="width: {{ round($row['count'] / $highest * 100, 2) }}%"></span>
+                        <span class="chart-fill h-3 rounded-r bg-[#c4922a] shrink-0" style="width: {{ round($row['count'] / $highest * 100, 2) }}%"></span>
                         <span class="text-slate-300 tabular-nums">{{ $row['count'] }}</span>
                     </span>
                 </li>

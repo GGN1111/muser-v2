@@ -68,6 +68,7 @@ class AccessTest extends TestCase
     {
         $this->post('/register', [
             'name' => 'Sneaky',
+            'username' => 'sneaky',
             'email' => 'sneaky@example.com',
             'password' => 'password',
             'password_confirmation' => 'password',

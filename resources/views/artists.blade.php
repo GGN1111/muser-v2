@@ -18,8 +18,8 @@
             <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-14">
                 @foreach ($trending as $artist)
                     <li>
-                        <a href="/artists/{{ $artist->id }}" class="h-full flex items-center gap-4 min-w-0 bg-[#171b1f] border border-white/5 rounded-lg p-6 hover:border-[#00e054]/40 transition">
-                            <span class="text-2xl font-bold text-[#00e054]">{{ $loop->iteration }}</span>
+                        <a href="/artists/{{ $artist->id }}" class="h-full flex items-center gap-4 min-w-0 bg-[#171b1f] border border-white/5 rounded-lg p-6 hover:border-[#e8b647]/40 transition">
+                            <span class="text-2xl font-bold text-[#e8b647]">{{ $loop->iteration }}</span>
                             @if ($artist->imageUrl())
                                 <img src="{{ $artist->imageUrl() }}" alt="" class="w-14 h-14 object-cover rounded-md border border-white/10 shrink-0">
                             @endif
@@ -36,7 +36,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             @forelse ($artists as $artist)
-                <a href="/artists/{{ $artist->id }}" class="flex items-center gap-4 min-w-0 bg-[#171b1f] border border-white/5 rounded-lg p-6 hover:border-[#00e054]/40 transition">
+                <a href="/artists/{{ $artist->id }}" class="flex items-center gap-4 min-w-0 bg-[#171b1f] border border-white/5 rounded-lg p-6 hover:border-[#e8b647]/40 transition">
                     @if ($artist->imageUrl())
                         <img src="{{ $artist->imageUrl() }}" alt="" class="w-14 h-14 object-cover rounded-md border border-white/10 shrink-0">
                     @endif

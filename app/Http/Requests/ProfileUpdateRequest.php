@@ -9,6 +9,16 @@ use Illuminate\Validation\Rule;
 
 class ProfileUpdateRequest extends FormRequest
 {
+    protected function prepareForValidation(): void
+    {
+        $this->merge(['username' => User::cleanUsername($this->input('username'))]);
+    }
+
+    public function messages(): array
+    {
+        return ['username.regex' => __('Use only letters, numbers and underscores.')];
+    }
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -18,6 +28,8 @@ class ProfileUpdateRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
+            'username' => User::usernameRules($this->user()),
+            'bio' => ['nullable', 'string', 'max:500'],
             'email' => [
                 'required',
                 'string',

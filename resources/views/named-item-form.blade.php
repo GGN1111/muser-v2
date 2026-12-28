@@ -21,7 +21,7 @@
                 <label for="name" class="block text-sm font-medium mb-1 text-slate-300">Name</label>
                 <input type="text" id="name" name="name" required maxlength="255"
                     value="{{ old('name', $item->name) }}"
-                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054]">
+                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e8b647]">
             </div>
 
             <div>
@@ -29,7 +29,7 @@
                     Description <span class="text-slate-500">(optional)</span>
                 </label>
                 <textarea id="description" name="description" rows="5" maxlength="5000"
-                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054]">{{ old('description', $item->description) }}</textarea>
+                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e8b647]">{{ old('description', $item->description) }}</textarea>
             </div>
 
             @if ($hasImage)
@@ -38,7 +38,7 @@
 
             <div class="flex gap-4 pt-2">
                 <button type="submit"
-                    class="flex-grow bg-[#00e054] text-[#14181c] font-semibold py-2.5 rounded-md hover:bg-[#00c94a] transition">
+                    class="flex-grow bg-[#e8b647] text-[#14181c] font-semibold py-2.5 rounded-md hover:bg-[#d4a235] transition">
                     {{ $item->exists ? 'Save Changes' : 'Add '.ucfirst($noun) }}
                 </button>
                 <a href="/admin/{{ $noun }}s"

@@ -26,7 +26,7 @@
                 <label for="title" class="block text-sm font-medium mb-1 text-slate-300">Title</label>
                 <input type="text" id="title" name="title" required
                     value="{{ old('title', $song->title) }}"
-                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054] focus:border-[#00e054] placeholder-slate-600"
+                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e8b647] focus:border-[#e8b647] placeholder-slate-600"
                     placeholder="Track title">
             </div>
 
@@ -34,7 +34,7 @@
                 <label for="artist" class="block text-sm font-medium mb-1 text-slate-300">Artist</label>
                 <input type="text" id="artist" name="artist" list="artist-options" required
                     value="{{ old('artist', $song->artist->name) }}"
-                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054] focus:border-[#00e054] placeholder-slate-600"
+                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e8b647] focus:border-[#e8b647] placeholder-slate-600"
                     placeholder="Artist name">
             </div>
 
@@ -42,7 +42,7 @@
                 <label for="duration" class="block text-sm font-medium mb-1 text-slate-300">Duration</label>
                 <input type="text" id="duration" name="duration" required
                     value="{{ old('duration', $song->duration) }}"
-                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054] focus:border-[#00e054] placeholder-slate-600"
+                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e8b647] focus:border-[#e8b647] placeholder-slate-600"
                     placeholder="e.g. 3:45">
             </div>
 
@@ -51,7 +51,7 @@
                     Album <span class="text-slate-600">(optional)</span>
                 </label>
                 <select id="album_id" name="album_id"
-                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054] focus:border-[#00e054]">
+                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e8b647] focus:border-[#e8b647]">
                     <option value="">No album</option>
                     @foreach ($albums as $album)
                         <option value="{{ $album->id }}" @selected(old('album_id', $song->album_id) == $album->id)>
@@ -63,7 +63,7 @@
 
             <div class="flex gap-4 pt-2">
                 <button type="submit"
-                    class="flex-grow bg-[#00e054] text-[#14181c] font-semibold py-2.5 rounded-md hover:bg-[#00c94a] transition">
+                    class="flex-grow bg-[#e8b647] text-[#14181c] font-semibold py-2.5 rounded-md hover:bg-[#d4a235] transition">
                     Save Changes
                 </button>
                 <a href="/admin/songs"

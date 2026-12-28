@@ -21,17 +21,17 @@
         <!-- Album Info -->
         <div class="w-full md:w-3/5 flex items-center px-8 py-12 md:px-16">
             <div class="max-w-lg">
-                <p class="uppercase tracking-widest text-xs text-[#00e054] font-semibold mb-4">
+                <p class="uppercase tracking-widest text-xs text-[#e8b647] font-semibold mb-4">
                     Album
                 </p>
                 <h1 class="text-3xl md:text-5xl font-bold text-white leading-tight mb-3">
                     {{ $album->title }}
                 </h1>
-                <p class="text-lg text-slate-400 mb-1"><a href="/artists/{{ $album->artist_id }}" class="hover:text-[#00e054]">{{ $album->artist->name }}</a></p>
+                <p class="text-lg text-slate-400 mb-1"><a href="/artists/{{ $album->artist_id }}" class="hover:text-[#e8b647]">{{ $album->artist->name }}</a></p>
                 <p class="text-sm text-slate-500 mb-4">{{ $album->release_year }}</p>
                 <div class="flex flex-wrap gap-2 mb-8">
                     @foreach ($album->genres as $genre)
-                        <a href="/genres/{{ $genre->id }}" class="text-xs text-slate-300 border border-white/10 rounded-md px-2.5 py-1 hover:border-[#00e054]">{{ $genre->name }}</a>
+                        <a href="/genres/{{ $genre->id }}" class="text-xs text-slate-300 border border-white/10 rounded-md px-2.5 py-1 hover:border-[#e8b647]">{{ $genre->name }}</a>
                     @endforeach
                 </div>
 
@@ -43,7 +43,7 @@
                 @endif
 
                 <a href="#review"
-                    class="text-sm font-medium text-[#00e054] border border-[#00e054]/30 rounded-md inline-block px-5 py-2.5 hover:bg-[#00e054] hover:text-[#14181c] transition">
+                    class="text-sm font-medium text-[#e8b647] border border-[#e8b647]/30 rounded-md inline-block px-5 py-2.5 hover:bg-[#e8b647] hover:text-[#14181c] transition">
                     Rate & Review
                 </a>
 
@@ -56,7 +56,7 @@
                                 <option value="{{ $list->id }}">{{ $list->title }}</option>
                             @endforeach
                         </select>
-                        <button type="submit" class="text-sm text-slate-300 border border-slate-700 rounded-md px-4 py-2 hover:border-[#00e054] hover:text-[#00e054] transition">
+                        <button type="submit" class="text-sm text-slate-300 border border-slate-700 rounded-md px-4 py-2 hover:border-[#e8b647] hover:text-[#e8b647] transition">
                             Add to list
                         </button>
                     </form>
@@ -75,7 +75,7 @@
             @forelse ($album->songs as $index => $song)
                 <div class="flex items-center gap-4 px-6 py-4 border-b border-white/5 last:border-b-0 hover:bg-[#1c2228] transition">
                     <span class="text-slate-600 text-sm w-6 text-right">{{ $index + 1 }}</span>
-                    <a href="/songs/{{ $song->id }}" class="flex-grow text-slate-100 text-sm font-medium hover:text-[#00e054]">{{ $song->title }}</a>
+                    <a href="/songs/{{ $song->id }}" class="flex-grow text-slate-100 text-sm font-medium hover:text-[#e8b647]">{{ $song->title }}</a>
                     <span class="text-slate-500 text-sm">{{ $song->duration }}</span>
                 </div>
             @empty

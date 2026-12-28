@@ -6,7 +6,7 @@
 
     <header class="bg-[#171b1f] border-b border-white/5 py-14">
         <div class="max-w-6xl mx-auto px-4">
-            <a href="/artists" class="text-sm text-slate-500 hover:text-[#00e054]">Artists</a>
+            <a href="/artists" class="text-sm text-slate-500 hover:text-[#e8b647]">Artists</a>
             @if ($artist->imageUrl())
                 <img src="{{ $artist->imageUrl() }}" alt="{{ $artist->name }}" class="w-40 h-40 object-cover rounded-lg border border-white/10 mt-6">
             @endif

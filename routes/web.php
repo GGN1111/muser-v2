@@ -12,7 +12,9 @@ use App\Http\Controllers\SongRatingController;
 use App\Http\Controllers\StatsController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicProfileController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\SearchController;
 
 // ==========================================
 // PUBLIC ROUTES (No login required)
@@ -32,6 +34,8 @@ Route::get('/genres/{genre}', [GenreController::class, 'show']);
 
 Route::get('/lists', [AlbumListController::class, 'index']);
 Route::get('/lists/{list}', [AlbumListController::class, 'show'])->whereNumber('list');
+Route::get('/users/{username}', PublicProfileController::class);
+Route::get('/search', SearchController::class);
 Route::get('/about', function () { return view('about'); });
 Route::get('/services', function () { return view('services'); });
 Route::get('/team', function () { return view('team'); });

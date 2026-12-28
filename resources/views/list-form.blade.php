@@ -24,7 +24,7 @@
                 <label for="title" class="block text-sm font-medium mb-1 text-slate-300">Title</label>
                 <input type="text" id="title" name="title" required maxlength="100"
                     value="{{ old('title', $list->title) }}"
-                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054]">
+                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e8b647]">
             </div>
 
             <div>
@@ -32,7 +32,7 @@
                     Description <span class="text-slate-500">(optional)</span>
                 </label>
                 <textarea id="description" name="description" rows="3" maxlength="1000"
-                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054]">{{ old('description', $list->description) }}</textarea>
+                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e8b647]">{{ old('description', $list->description) }}</textarea>
             </div>
 
             <fieldset>
@@ -43,7 +43,7 @@
                 <div class="max-h-80 overflow-y-auto border border-white/10 rounded-md divide-y divide-white/5">
                     @forelse ($albums as $album)
                         <label class="flex items-center gap-3 px-3 py-2 text-sm cursor-pointer hover:bg-[#1c2228]">
-                            <input type="checkbox" name="albums[]" value="{{ $album->id }}" class="accent-[#00e054]"
+                            <input type="checkbox" name="albums[]" value="{{ $album->id }}" class="accent-[#e8b647]"
                                 @checked(in_array($album->id, $ticked))>
                             <span class="text-slate-200">{{ $album->title }}</span>
                             <span class="text-slate-500">{{ $album->artist->name }}</span>
@@ -56,7 +56,7 @@
 
             <div class="flex gap-4 pt-2">
                 <button type="submit"
-                    class="flex-grow bg-[#00e054] text-[#14181c] font-semibold py-2.5 rounded-md hover:bg-[#00c94a] transition">
+                    class="flex-grow bg-[#e8b647] text-[#14181c] font-semibold py-2.5 rounded-md hover:bg-[#d4a235] transition">
                     {{ $list->exists ? 'Save list' : 'Create list' }}
                 </button>
                 <a href="{{ $list->exists ? "/lists/{$list->id}" : '/lists' }}"

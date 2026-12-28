@@ -7,7 +7,7 @@
     <!-- Page Header -->
     <header class="bg-[#171b1f] border-b border-white/5 py-14">
         <div class="max-w-6xl mx-auto px-4">
-            <p class="uppercase tracking-widest text-xs text-[#00e054] font-semibold mb-3">
+            <p class="uppercase tracking-widest text-xs text-[#e8b647] font-semibold mb-3">
                 Browse
             </p>
             <h1 class="text-3xl md:text-4xl font-bold text-white">Albums</h1>
@@ -22,16 +22,16 @@
             @foreach ($albums as $album)
                 <div class="group">
                     <a href="/albums/{{ $album->id }}" class="block">
-                        <div class="aspect-square bg-[#171b1f] border border-white/10 rounded-md overflow-hidden mb-2 group-hover:border-[#00e054] transition">
+                        <div class="aspect-square bg-[#171b1f] border border-white/10 rounded-md overflow-hidden mb-2 group-hover:border-[#e8b647] transition">
                             <img
                                 src="{{ $album->coverUrl() }}"
                                 alt="{{ $album->title }}"
                                 class="w-full h-full object-cover"
                             >
                         </div>
-                        <p class="text-sm text-slate-200 font-medium truncate hover:text-[#00e054] transition">{{ $album->title }}</p>
+                        <p class="text-sm text-slate-200 font-medium truncate hover:text-[#e8b647] transition">{{ $album->title }}</p>
                     </a>
-                    <p class="text-xs text-slate-500 truncate"><a href="/artists/{{ $album->artist_id }}" class="hover:text-[#00e054]">{{ $album->artist->name }}</a></p>
+                    <p class="text-xs text-slate-500 truncate"><a href="/artists/{{ $album->artist_id }}" class="hover:text-[#e8b647]">{{ $album->artist->name }}</a></p>
                     <p class="text-[11px] text-slate-600 mt-0.5">{{ $album->release_year }}</p>
 
                     @if ($album->reviews_avg_rating)
@@ -39,7 +39,7 @@
                     @endif
 
                     <a href="/albums/{{ $album->id }}#review"
-                        class="mt-2 block text-center w-full text-[11px] font-medium text-[#00e054] border border-[#00e054]/30 rounded-md py-1.5 hover:bg-[#00e054] hover:text-[#14181c] transition">
+                        class="mt-2 block text-center w-full text-[11px] font-medium text-[#e8b647] border border-[#e8b647]/30 rounded-md py-1.5 hover:bg-[#e8b647] hover:text-[#14181c] transition">
                         Rate & Review
                     </a>
                 </div>

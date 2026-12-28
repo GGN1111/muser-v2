@@ -14,7 +14,7 @@
     <section class="max-w-6xl mx-auto px-4 py-16 w-full flex-grow">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             @forelse ($genres as $genre)
-                <a href="/genres/{{ $genre->id }}" class="block min-w-0 bg-[#171b1f] border border-white/5 rounded-lg p-6 hover:border-[#00e054]/40 transition">
+                <a href="/genres/{{ $genre->id }}" class="block min-w-0 bg-[#171b1f] border border-white/5 rounded-lg p-6 hover:border-[#e8b647]/40 transition">
                     <h2 class="font-semibold text-white break-words">{{ $genre->name }}</h2>
                     <p class="text-xs text-slate-500 mt-1">{{ $genre->albums_count }} {{ Str::plural('album', $genre->albums_count) }}</p>
                 </a>

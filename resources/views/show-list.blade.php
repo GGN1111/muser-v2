@@ -8,16 +8,16 @@
 
     <header class="bg-[#171b1f] border-b border-white/5 py-14">
         <div class="max-w-4xl mx-auto px-4">
-            <p class="text-sm text-slate-500 mb-3">List by {{ $list->user->name }}</p>
+            <p class="text-sm text-slate-500 mb-3">List by <a href="/users/{{ $list->user->username }}" class="text-slate-300 hover:text-[#e8b647]">{{ $list->user->name }}</a></p>
             <h1 class="text-3xl md:text-4xl font-bold text-white break-words">{{ $list->title }}</h1>
             @if ($list->description)
                 <p class="text-slate-400 mt-3 whitespace-pre-line break-words">{{ $list->description }}</p>
             @endif
 
             <div class="flex flex-wrap items-center gap-6 mt-6 text-sm">
-                <button type="button" id="copy-link" class="text-[#00e054] hover:underline">Copy link</button>
+                <button type="button" id="copy-link" class="text-[#e8b647] hover:underline">Copy link</button>
                 @if ($isOwner)
-                    <a href="/lists/{{ $list->id }}/edit" class="text-slate-300 hover:text-[#00e054] transition">Edit list</a>
+                    <a href="/lists/{{ $list->id }}/edit" class="text-slate-300 hover:text-[#e8b647] transition">Edit list</a>
                 @endif
                 @if ($isOwner || auth()->user()?->is_admin)
                     <form method="POST" action="/lists/{{ $list->id }}" onsubmit="return confirm('Delete this list?');">
@@ -32,7 +32,7 @@
 
     <section class="max-w-4xl mx-auto px-4 py-16 w-full flex-grow">
         @if (session('status'))
-            <p role="status" class="text-sm text-[#00e054] mb-6">{{ session('status') }}</p>
+            <p role="status" class="text-sm text-[#e8b647] mb-6">{{ session('status') }}</p>
         @endif
 
         <ol class="bg-[#171b1f] border border-white/5 rounded-lg overflow-hidden">
@@ -45,13 +45,13 @@
                         class="w-12 h-12 object-cover border border-white/10 rounded-sm shrink-0"
                     >
                     <div class="flex-grow min-w-0">
-                        <a href="/albums/{{ $album->id }}" class="block text-sm text-slate-100 font-medium truncate hover:text-[#00e054] transition">{{ $album->title }}</a>
+                        <a href="/albums/{{ $album->id }}" class="block text-sm text-slate-100 font-medium truncate hover:text-[#e8b647] transition">{{ $album->title }}</a>
                         <p class="text-xs text-slate-500 truncate">{{ $album->artist->name }}, {{ $album->release_year }}</p>
                     </div>
                     @if ($isOwner && ! $loop->first)
                         <form method="POST" action="/lists/{{ $list->id }}/albums/{{ $album->id }}/up">
                             @csrf
-                            <button type="submit" aria-label="Move {{ $album->title }} up" class="text-xs text-slate-400 hover:text-[#00e054] transition">Move up</button>
+                            <button type="submit" aria-label="Move {{ $album->title }} up" class="text-xs text-slate-400 hover:text-[#e8b647] transition">Move up</button>
                         </form>
                     @endif
                 </li>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
@@ -45,15 +46,18 @@ class UserController extends Controller
 
     private function save(Request $request, User $user): void
     {
+        $request->merge(['username' => User::cleanUsername($request->input('username'))]);
         $validated = $request->validate([
             'name' => 'required|string|max:255',
+            'username' => User::usernameRules($user),
+            'bio' => 'nullable|string|max:500',
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique(User::class)->ignore($user)],
             'password' => [$user->exists ? 'nullable' : 'required', 'string', Password::defaults()],
             'is_admin' => 'nullable|boolean',
             'disabled' => 'nullable|boolean',
-        ]);
+        ], ['username.regex' => 'Use only letters, numbers and underscores in the username.']);
 
-        $user->fill(['name' => $validated['name'], 'email' => $validated['email']]);
+        $user->fill(Arr::only($validated, ['name', 'username', 'bio', 'email']));
 
         // An empty password box means "keep the current one".
         if (filled($validated['password'] ?? null)) {

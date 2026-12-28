@@ -5,11 +5,11 @@
     <div class="flex flex-wrap gap-x-5 gap-y-2">
         @forelse ($genres as $genre)
             <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
-                <input type="checkbox" name="genres[]" value="{{ $genre->id }}" class="accent-[#00e054]" @checked(in_array($genre->id, $ticked))>
+                <input type="checkbox" name="genres[]" value="{{ $genre->id }}" class="accent-[#e8b647]" @checked(in_array($genre->id, $ticked))>
                 {{ $genre->name }}
             </label>
         @empty
-            <p class="text-sm text-slate-500">No genres yet. <a href="/admin/genres/create" class="text-[#00e054] hover:underline">Add one</a></p>
+            <p class="text-sm text-slate-500">No genres yet. <a href="/admin/genres/create" class="text-[#e8b647] hover:underline">Add one</a></p>
         @endforelse
     </div>
 </fieldset>

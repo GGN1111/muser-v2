@@ -7,7 +7,7 @@
         <div class="flex items-center gap-4 mb-3">
             <img src="{{ $item->imageUrl() }}" alt="Current picture" class="w-20 h-20 object-cover rounded-md border border-white/10">
             <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
-                <input type="checkbox" name="remove_image" value="1" class="accent-[#00e054]"> Remove this picture
+                <input type="checkbox" name="remove_image" value="1" class="accent-[#e8b647]"> Remove this picture
             </label>
         </div>
     @endif

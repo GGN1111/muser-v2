@@ -7,7 +7,7 @@
     <!-- Page Header -->
     <header class="bg-[#171b1f] border-b border-white/5 py-16">
         <div class="max-w-4xl mx-auto text-center px-4">
-            <p class="uppercase tracking-widest text-xs text-[#00e054] font-semibold mb-4">
+            <p class="uppercase tracking-widest text-xs text-[#e8b647] font-semibold mb-4">
                 About Muser
             </p>
             <h1 class="text-3xl md:text-4xl font-bold text-white">Log, rate, and review music</h1>

@@ -40,6 +40,8 @@ php artisan muser:make-admin you@example.com
 | Genres | `/genres` |
 | Album lists | `/lists` |
 | Your reviews and lists | `/dashboard` |
+| Search albums, songs and artists | `/search` |
+| A user's public profile | `/users/{username}` |
 | Your stats: top genres, artists, ratings over time | `/stats` |
 | Profile | `/profile` |
 | Contact | `/contact` |
@@ -63,3 +65,4 @@ php artisan test
 - [x] **7b. Also from v1:** cover and artist image uploads, user management
 - [x] **8. Listening stats:** top genres, most rated artists, ratings by month and year
 - [x] **8b. Discovery:** album recommendations on the home page, trending artists
+- [x] **9. Search and profiles:** search, usernames, bios, public profiles

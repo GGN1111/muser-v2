@@ -18,11 +18,11 @@
     <!-- Team Grid -->
     <section class="max-w-6xl mx-auto px-4 py-20 flex-grow flex items-center justify-center w-full">
         <div class="flex justify-center">
-            <div class="bg-[#171b1f] border border-white/5 rounded-lg p-8 text-center hover:border-[#00e054]/50 transition max-w-xs">
+            <div class="bg-[#171b1f] border border-white/5 rounded-lg p-8 text-center hover:border-[#e8b647]/50 transition max-w-xs">
                 <!-- Replace the src below with your own photo, e.g. /images/team/glenn.jpg -->
                 <img src="{{ asset('glenn.png') }}" alt="Glenn Gabriel Naguimbing" class="w-28 h-28 rounded-full mx-auto mb-4 object-cover bg-purple-200">
                 <h3 class="font-semibold text-lg text-white">Glenn Gabriel Naguimbing</h3>
-                <p class="text-sm text-[#00e054] mb-3">Lead Developer</p>
+                <p class="text-sm text-[#e8b647] mb-3">Lead Developer</p>
                 <p class="text-xs text-slate-500">
                     The developer behind Muser, built for anyone who takes their music opinions
                     seriously.

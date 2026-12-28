@@ -69,7 +69,7 @@
     <section class="flex flex-col md:flex-row border-b border-white/5">
         <div class="w-full md:w-1/2 bg-[#171b1f] flex items-center justify-center min-h-[280px]">
             <div class="w-2/3 h-2/3 bg-[#1c2228] border border-white/10 rounded-2xl flex items-center justify-center">
-                <span class="text-[#00e054] font-semibold text-lg">Discover</span>
+                <span class="text-[#e8b647] font-semibold text-lg">Discover</span>
             </div>
         </div>
         <div class="w-full md:w-1/2 flex items-center px-8 py-16 md:px-16">

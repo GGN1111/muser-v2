@@ -5,7 +5,8 @@
         </h2>
 
         <p class="mt-1 text-sm text-slate-400">
-            {{ __("Update your account's profile information and email address.") }}
+            {{ __('Your name, username and bio are public. Your email is not.') }}
+            <a href="/users/{{ $user->username }}" class="text-[#e8b647] hover:underline">{{ __('View public profile') }}</a>
         </p>
     </header>
 
@@ -24,6 +25,19 @@
         </div>
 
         <div>
+            <x-input-label for="username" :value="__('Username')" />
+            <x-text-input id="username" name="username" type="text" class="mt-1 block w-full" :value="old('username', $user->username)" required minlength="3" maxlength="31" autocapitalize="none" spellcheck="false" autocomplete="off" aria-describedby="username-help" />
+            <p id="username-help" class="mt-1 text-xs text-slate-400">{{ __('3 to 30 letters, numbers or underscores. Changing it also changes the link to your profile.') }}</p>
+            <x-input-error class="mt-2" :messages="$errors->get('username')" />
+        </div>
+
+        <div>
+            <x-input-label for="bio" :value="__('Bio (optional)')" />
+            <textarea id="bio" name="bio" rows="4" maxlength="500" class="mt-1 block w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e8b647]">{{ old('bio', $user->bio) }}</textarea>
+            <x-input-error class="mt-2" :messages="$errors->get('bio')" />
+        </div>
+
+        <div>
             <x-input-label for="email" :value="__('Email')" />
             <x-text-input id="email" name="email" type="email" class="mt-1 block w-full" :value="old('email', $user->email)" required autocomplete="username" />
             <x-input-error class="mt-2" :messages="$errors->get('email')" />
@@ -33,13 +47,13 @@
                     <p class="text-sm mt-2 text-slate-300">
                         {{ __('Your email address is unverified.') }}
 
-                        <button form="send-verification" class="underline text-sm text-slate-400 hover:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-[#00e054]">
+                        <button form="send-verification" class="underline text-sm text-slate-400 hover:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-[#e8b647]">
                             {{ __('Click here to re-send the verification email.') }}
                         </button>
                     </p>
 
                     @if (session('status') === 'verification-link-sent')
-                        <p class="mt-2 font-medium text-sm text-[#00e054]">
+                        <p class="mt-2 font-medium text-sm text-[#e8b647]">
                             {{ __('A new verification link has been sent to your email address.') }}
                         </p>
                     @endif
