@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Album;
+use App\Models\Artist;
 use App\Models\Song;
 use Illuminate\Http\Request;
 
@@ -11,11 +12,29 @@ class SongController extends Controller
     /**
      * Public listing of all songs.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $songs = Song::latest()->get();
+        $top = $request->query('sort') === 'top';
 
-        return view('songs', ['songs' => $songs]);
+        $songs = Song::withAvg('ratings', 'rating')
+            ->withCount('ratings')
+            ->when($top, fn ($query) => $query->has('ratings')
+                ->orderByDesc('ratings_avg_rating')
+                ->orderByDesc('ratings_count'))
+            ->latest()
+            ->get();
+
+        return view('songs', ['songs' => $songs, 'top' => $top]);
+    }
+
+    /**
+     * One song with its ratings.
+     */
+    public function show(Song $song)
+    {
+        $song->load(['album', 'ratings' => fn ($query) => $query->latest('updated_at'), 'ratings.user']);
+
+        return view('show-song', ['song' => $song]);
     }
 
     /**
@@ -43,12 +62,7 @@ class SongController extends Controller
      */
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'artist' => 'required|string|max:255',
-            'duration' => ['required', 'regex:/^\d{1,3}(:[0-5]\d){1,2}$/'], // 3:45 or 1:02:30
-            'album_id' => 'nullable|exists:albums,id',
-        ]);
+        $validated = $this->validated($request);
 
         Song::create($validated);
 
@@ -70,12 +84,7 @@ class SongController extends Controller
      */
     public function update(Request $request, Song $song)
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'artist' => 'required|string|max:255',
-            'duration' => ['required', 'regex:/^\d{1,3}(:[0-5]\d){1,2}$/'], // 3:45 or 1:02:30
-            'album_id' => 'nullable|exists:albums,id',
-        ]);
+        $validated = $this->validated($request);
 
         $song->update($validated);
 
@@ -90,5 +99,18 @@ class SongController extends Controller
         $song->delete();
 
         return redirect('/admin/songs');
+    }
+
+    private function validated(Request $request): array
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'artist' => 'required|string|max:255',
+            'duration' => ['required', 'regex:/^\d{1,3}(:[0-5]\d){1,2}$/'], // 3:45 or 1:02:30
+            'album_id' => 'nullable|exists:albums,id',
+        ]);
+
+        // The form takes a name. Use that artist, or create it if it is new.
+        return ['artist_id' => Artist::named($validated['artist'])->id] + $validated;
     }
 }

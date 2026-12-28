@@ -24,13 +24,31 @@
                     class="block bg-[#171b1f] border border-white/5 rounded-lg p-6 hover:border-[#00e054]/40 transition">
                     <p class="text-sm text-slate-200 font-medium">
                         {{ $review->album->title }}
-                        <span class="text-slate-500">{{ $review->album->artist }}</span>
+                        <span class="text-slate-500">{{ $review->album->artist->name }}</span>
                         <span class="text-[#ff8000] ml-2">{{ $review->rating }} / 5</span>
                     </p>
                     <p class="text-sm text-slate-400 mt-2 whitespace-pre-line break-words">{{ $review->content }}</p>
                 </a>
             @empty
                 <p class="text-sm text-slate-500">You have not reviewed anything yet. Pick an album to start.</p>
+            @endforelse
+        </div>
+
+        <h2 class="text-xl font-bold text-white mt-12 mb-6">Your song ratings ({{ $songRatings->count() }})</h2>
+
+        <div class="space-y-4">
+            @forelse ($songRatings as $rating)
+                <a href="/songs/{{ $rating->song_id }}#review"
+                    class="block bg-[#171b1f] border border-white/5 rounded-lg p-6 text-sm hover:border-[#00e054]/40 transition">
+                    <span class="text-slate-200 font-medium">{{ $rating->song->title }}</span>
+                    <span class="text-slate-500">{{ $rating->song->artist->name }}</span>
+                    <span class="text-[#ff8000] ml-2">{{ $rating->rating }} / 5</span>
+                    @if ($rating->content)
+                        <p class="text-slate-400 mt-2 whitespace-pre-line break-words">{{ $rating->content }}</p>
+                    @endif
+                </a>
+            @empty
+                <p class="text-sm text-slate-500">You have not rated any songs yet.</p>
             @endforelse
         </div>
 

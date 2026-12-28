@@ -27,8 +27,13 @@
                 <h1 class="text-3xl md:text-5xl font-bold text-white leading-tight mb-3">
                     {{ $album->title }}
                 </h1>
-                <p class="text-lg text-slate-400 mb-1">{{ $album->artist }}</p>
-                <p class="text-sm text-slate-600 mb-8">{{ $album->release_year }}</p>
+                <p class="text-lg text-slate-400 mb-1"><a href="/artists/{{ $album->artist_id }}" class="hover:text-[#00e054]">{{ $album->artist->name }}</a></p>
+                <p class="text-sm text-slate-500 mb-4">{{ $album->release_year }}</p>
+                <div class="flex flex-wrap gap-2 mb-8">
+                    @foreach ($album->genres as $genre)
+                        <a href="/genres/{{ $genre->id }}" class="text-xs text-slate-300 border border-white/10 rounded-md px-2.5 py-1 hover:border-[#00e054]">{{ $genre->name }}</a>
+                    @endforeach
+                </div>
 
                 @if ($album->reviews->isNotEmpty())
                     <p class="text-[#ff8000] font-semibold mb-4">
@@ -70,7 +75,7 @@
             @forelse ($album->songs as $index => $song)
                 <div class="flex items-center gap-4 px-6 py-4 border-b border-white/5 last:border-b-0 hover:bg-[#1c2228] transition">
                     <span class="text-slate-600 text-sm w-6 text-right">{{ $index + 1 }}</span>
-                    <span class="flex-grow text-slate-100 text-sm font-medium">{{ $song->title }}</span>
+                    <a href="/songs/{{ $song->id }}" class="flex-grow text-slate-100 text-sm font-medium hover:text-[#00e054]">{{ $song->title }}</a>
                     <span class="text-slate-500 text-sm">{{ $song->duration }}</span>
                 </div>
             @empty
@@ -82,6 +87,12 @@
         </div>
     </section>
 
-    @include('album-reviews')
+    @include('reviews', [
+        'reviews' => $album->reviews,
+        'noun' => 'album',
+        'action' => "/albums/{$album->id}/reviews",
+        'deletePath' => '/reviews',
+        'textRequired' => true,
+    ])
 
 @endsection

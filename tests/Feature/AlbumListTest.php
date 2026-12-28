@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Album;
 use App\Models\AlbumList;
+use App\Models\Artist;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -22,7 +23,7 @@ class AlbumListTest extends TestCase
         parent::setUp();
         $this->owner = User::factory()->create();
         foreach (['Alpha', 'Beta', 'Gamma'] as $title) {
-            $this->ids[] = Album::create(['title' => $title, 'artist' => 'X', 'release_year' => 2020])->id;
+            $this->ids[] = Album::create(['title' => $title, 'artist_id' => Artist::named('X')->id, 'release_year' => 2020])->id;
         }
     }
 

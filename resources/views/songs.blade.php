@@ -18,6 +18,11 @@
     <!-- Songs Table -->
     <section class="max-w-5xl mx-auto px-4 py-16 w-full flex-grow">
 
+        <nav class="flex gap-6 mb-6 text-sm" aria-label="Sort songs">
+            <a href="/songs" class="{{ $top ? 'text-slate-400' : 'text-white font-semibold' }} hover:text-[#00e054]">Newest</a>
+            <a href="/songs?sort=top" class="{{ $top ? 'text-white font-semibold' : 'text-slate-400' }} hover:text-[#00e054]">Top rated</a>
+        </nav>
+
         <div class="bg-[#171b1f] border border-white/5 rounded-lg overflow-hidden">
 
             <!-- Table Header -->
@@ -30,17 +35,20 @@
             @forelse ($songs as $song)
                 <div class="grid grid-cols-12 gap-4 px-6 py-4 items-center border-b border-white/5 last:border-b-0 hover:bg-[#1c2228] transition">
                     <div class="col-span-8 md:col-span-6">
-                        <p class="text-slate-100 font-medium text-sm">{{ $song->title }}</p>
-                        <p class="text-xs text-slate-500 md:hidden">{{ $song->artist }}</p>
+                        <a href="/songs/{{ $song->id }}" class="text-slate-100 font-medium text-sm hover:text-[#00e054]">{{ $song->title }}</a>
+                        @if ($song->ratings_count)
+                            <span class="text-xs text-[#ff8000] ml-2">{{ number_format($song->ratings_avg_rating, 1) }} / 5</span>
+                        @endif
+                        <p class="text-xs text-slate-500 md:hidden">{{ $song->artist->name }}</p>
                     </div>
-                    <div class="hidden md:block col-span-4 text-sm text-slate-400">{{ $song->artist }}</div>
+                    <div class="hidden md:block col-span-4 text-sm text-slate-400"><a href="/artists/{{ $song->artist_id }}" class="hover:text-[#00e054]">{{ $song->artist->name }}</a></div>
                     <div class="col-span-4 md:col-span-2 text-right text-sm text-slate-500">
                         {{ $song->duration }}
                     </div>
                 </div>
             @empty
                 <div class="px-6 py-10 text-center text-sm text-slate-500">
-                    No songs have been logged yet.
+                    {{ $top ? 'No songs have been rated yet.' : 'No songs have been logged yet.' }}
                 </div>
             @endforelse
 

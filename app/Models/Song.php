@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Song extends Model
 {
@@ -12,10 +13,23 @@ class Song extends Model
 
     protected $fillable = [
         'title',
-        'artist',
+        'artist_id',
         'duration',
         'album_id',
     ];
+
+    // Every page that shows this also shows its artist.
+    protected $with = ['artist'];
+
+    public function artist(): BelongsTo
+    {
+        return $this->belongsTo(Artist::class);
+    }
+
+    public function ratings(): HasMany
+    {
+        return $this->hasMany(SongRating::class);
+    }
 
     /**
      * A song belongs to one album.

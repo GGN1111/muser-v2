@@ -35,6 +35,11 @@ class User extends Authenticatable
         return $this->hasMany(AlbumList::class);
     }
 
+    public function songRatings()
+    {
+        return $this->hasMany(SongRating::class);
+    }
+
     public function reviews()
 {
     return $this->hasMany(Review::class);

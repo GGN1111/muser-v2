@@ -48,10 +48,10 @@
 
                     <div class="col-span-10 md:col-span-4">
                         <p class="text-slate-100 font-medium text-sm">{{ $album->title }}</p>
-                        <p class="text-xs text-slate-500 md:hidden">{{ $album->artist }} - {{ $album->release_year }}</p>
+                        <p class="text-xs text-slate-500 md:hidden">{{ $album->artist->name }} - {{ $album->release_year }}</p>
                     </div>
 
-                    <div class="hidden md:block col-span-3 text-sm text-slate-400">{{ $album->artist }}</div>
+                    <div class="hidden md:block col-span-3 text-sm text-slate-400">{{ $album->artist->name }}</div>
                     <div class="hidden md:block col-span-2 text-sm text-slate-500">{{ $album->release_year }}</div>
 
                     <div class="col-span-12 md:col-span-2 flex justify-end gap-4 mt-2 md:mt-0">

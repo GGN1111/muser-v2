@@ -37,10 +37,10 @@
 
                     <div class="col-span-8 md:col-span-5">
                         <p class="text-slate-100 font-medium text-sm">{{ $song->title }}</p>
-                        <p class="text-xs text-slate-500 md:hidden">{{ $song->artist }} - {{ $song->duration }}</p>
+                        <p class="text-xs text-slate-500 md:hidden">{{ $song->artist->name }} - {{ $song->duration }}</p>
                     </div>
 
-                    <div class="hidden md:block col-span-3 text-sm text-slate-400">{{ $song->artist }}</div>
+                    <div class="hidden md:block col-span-3 text-sm text-slate-400">{{ $song->artist->name }}</div>
                     <div class="hidden md:block col-span-2 text-sm text-slate-500">{{ $song->duration }}</div>
 
                     <div class="col-span-4 md:col-span-2 flex justify-end gap-4">

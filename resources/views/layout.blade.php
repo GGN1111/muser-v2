@@ -15,6 +15,8 @@
             <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium">
                 <a href="/albums" class="{{ request()->is('albums') ? 'text-white' : 'text-slate-300' }} hover:text-[#00e054] transition">Albums</a>
                 <a href="/songs" class="{{ request()->is('songs') ? 'text-white' : 'text-slate-300' }} hover:text-[#00e054] transition">Songs</a>
+                <a href="/artists" class="{{ request()->is('artists*') ? 'text-white' : 'text-slate-300' }} hover:text-[#00e054] transition">Artists</a>
+                <a href="/genres" class="{{ request()->is('genres*') ? 'text-white' : 'text-slate-300' }} hover:text-[#00e054] transition">Genres</a>
                 <a href="/lists" class="{{ request()->is('lists') ? 'text-white' : 'text-slate-300' }} hover:text-[#00e054] transition">Lists</a>
                 <a href="/services" class="{{ request()->is('services') ? 'text-white' : 'text-slate-300' }} hover:text-[#00e054] transition">Services</a>
                 @auth

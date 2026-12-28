@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Album;
+use App\Models\Artist;
 use App\Models\Review;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -17,7 +18,7 @@ class ReviewTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->album = Album::create(['title' => 'Blonde', 'artist' => 'Frank Ocean', 'release_year' => 2016]);
+        $this->album = Album::create(['title' => 'Blonde', 'artist_id' => Artist::named('Frank Ocean')->id, 'release_year' => 2016]);
     }
 
     private function review(User $user, int $rating = 4, string $content = 'Lovely record'): Review

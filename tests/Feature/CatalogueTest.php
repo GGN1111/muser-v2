@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Album;
+use App\Models\Artist;
 use App\Models\Song;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -36,7 +37,7 @@ class CatalogueTest extends TestCase
 
     public function test_the_album_delete_button_deletes_the_album(): void
     {
-        $album = Album::create($this->album);
+        $album = Album::create(['artist_id' => Artist::named('Joji')->id] + $this->album);
         preg_match('/<form action="([^"]+)" method="POST"\s+onsubmit/', $this->get('/admin/albums')->getContent(), $form);
 
         $this->delete($form[1])->assertRedirect('/admin/albums');
@@ -45,7 +46,7 @@ class CatalogueTest extends TestCase
 
     public function test_songs_can_be_created_edited_and_deleted(): void
     {
-        $album = Album::create($this->album);
+        $album = Album::create(['artist_id' => Artist::named('Joji')->id] + $this->album);
         $this->get('/admin/songs/create')->assertOk();
         $this->post('/admin/songs', $this->song + ['album_id' => $album->id])->assertRedirect('/admin/songs');
         $song = Song::sole();
@@ -71,13 +72,13 @@ class CatalogueTest extends TestCase
 
     public function test_invalid_edits_show_an_error_and_keep_the_input(): void
     {
-        $album = Album::create($this->album);
+        $album = Album::create(['artist_id' => Artist::named('Joji')->id] + $this->album);
         $this->from("/admin/albums/{$album->id}/edit")->followingRedirects()
             ->put("/admin/albums/{$album->id}", ['title' => 'Changed', 'release_year' => 12] + $this->album)
             ->assertSee('The release year field must be')
             ->assertSee('value="Changed"', false);
 
-        $song = Song::create($this->song);
+        $song = Song::create(['artist_id' => Artist::named('Joji')->id] + $this->song);
         $this->from("/admin/songs/{$song->id}/edit")->followingRedirects()
             ->put("/admin/songs/{$song->id}", ['title' => 'Changed', 'duration' => 'long'] + $this->song)
             ->assertSee('The duration field format is invalid.')

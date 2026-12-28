@@ -12,7 +12,7 @@ class AccessTest extends TestCase
 
     public function test_public_pages_load(): void
     {
-        foreach (['/', '/albums', '/songs', '/lists', '/about', '/services', '/team', '/contact', '/login', '/register', '/forgot-password'] as $page) {
+        foreach (['/', '/albums', '/songs', '/songs?sort=top', '/artists', '/genres', '/lists', '/about', '/services', '/team', '/contact', '/login', '/register', '/forgot-password'] as $page) {
             $this->get($page)->assertOk();
         }
     }
@@ -38,7 +38,7 @@ class AccessTest extends TestCase
     {
         $this->actingAs(User::factory()->create());
 
-        foreach (['/admin', '/admin/albums', '/admin/songs'] as $page) {
+        foreach (['/admin', '/admin/albums', '/admin/songs', '/admin/artists', '/admin/genres'] as $page) {
             $this->get($page)->assertForbidden();
         }
         $this->post('/admin/albums', ['title' => 'X', 'artist' => 'Y', 'release_year' => 2020])->assertForbidden();

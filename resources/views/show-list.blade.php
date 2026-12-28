@@ -46,7 +46,7 @@
                     >
                     <div class="flex-grow min-w-0">
                         <a href="/albums/{{ $album->id }}" class="block text-sm text-slate-100 font-medium truncate hover:text-[#00e054] transition">{{ $album->title }}</a>
-                        <p class="text-xs text-slate-500 truncate">{{ $album->artist }}, {{ $album->release_year }}</p>
+                        <p class="text-xs text-slate-500 truncate">{{ $album->artist->name }}, {{ $album->release_year }}</p>
                     </div>
                     @if ($isOwner && ! $loop->first)
                         <form method="POST" action="/lists/{{ $list->id }}/albums/{{ $album->id }}/up">

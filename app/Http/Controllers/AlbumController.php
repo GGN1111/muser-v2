@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Album;
+use App\Models\Artist;
 
 class AlbumController extends Controller
 {
@@ -50,7 +51,8 @@ class AlbumController extends Controller
         // This validates the data and saves it to the database
         $validated = $this->validated($request);
 
-        Album::create($validated);
+        $album = Album::create($validated);
+        $album->genres()->sync($validated['genres'] ?? []);
 
         // Send the user back to the albums grid after saving
         return redirect('/admin/albums');
@@ -76,13 +78,14 @@ class AlbumController extends Controller
 
         // Update the album in the database
         $album->update($validated);
+        $album->genres()->sync($validated['genres'] ?? []);
 
         // Send the user back to the admin grid
         return redirect('/admin/albums');
     }
     public function show(Album $album)
     {
-        $album->load(['songs', 'reviews' => fn ($query) => $query->latest('updated_at'), 'reviews.user']);
+        $album->load(['songs', 'genres', 'reviews' => fn ($query) => $query->latest('updated_at'), 'reviews.user']);
         return view('show-album', [
             'album' => $album,
             'myLists' => auth()->user()?->albumLists()->orderBy('title')->get() ?? collect(),
@@ -91,11 +94,16 @@ class AlbumController extends Controller
 
     private function validated(Request $request): array
     {
-        return $request->validate([
+        $validated = $request->validate([
             'title' => 'required|string|max:255',
             'artist' => 'required|string|max:255',
             'release_year' => 'required|integer|between:1900,'.(date('Y') + 1),
             'cover_image_url' => 'nullable|url:http,https|max:255',
+            'genres' => 'nullable|array',
+            'genres.*' => 'integer|exists:genres,id',
         ]);
+
+        // The form takes a name. Use that artist, or create it if it is new.
+        return ['artist_id' => Artist::named($validated['artist'])->id] + $validated;
     }
 }

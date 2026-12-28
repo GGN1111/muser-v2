@@ -20,6 +20,7 @@
             @csrf
             @method('PUT')
             @include('form-errors')
+            @include('artist-options')
 
             <div>
                 <label for="title" class="block text-sm font-medium mb-1 text-slate-300">Title</label>
@@ -31,8 +32,8 @@
 
             <div>
                 <label for="artist" class="block text-sm font-medium mb-1 text-slate-300">Artist</label>
-                <input type="text" id="artist" name="artist" required
-                    value="{{ old('artist', $song->artist) }}"
+                <input type="text" id="artist" name="artist" list="artist-options" required
+                    value="{{ old('artist', $song->artist->name) }}"
                     class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054] focus:border-[#00e054] placeholder-slate-600"
                     placeholder="Artist name">
             </div>
@@ -54,7 +55,7 @@
                     <option value="">No album</option>
                     @foreach ($albums as $album)
                         <option value="{{ $album->id }}" @selected(old('album_id', $song->album_id) == $album->id)>
-                            {{ $album->title }} - {{ $album->artist }}
+                            {{ $album->title }} - {{ $album->artist->name }}
                         </option>
                     @endforeach
                 </select>

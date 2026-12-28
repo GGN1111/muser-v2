@@ -58,7 +58,7 @@
                         >
                     </div>
                     <p class="text-sm text-slate-200 font-medium truncate">{{ $album->title }}</p>
-                    <p class="text-xs text-slate-500 truncate">{{ $album->artist }}</p>
+                    <p class="text-xs text-slate-500 truncate">{{ $album->artist->name }}</p>
                     @if ($album->reviews_count)
                         <p class="text-xs text-[#ff8000] mt-1">{{ number_format($album->reviews_avg_rating, 1) }} / 5</p>
                     @endif

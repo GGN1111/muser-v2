@@ -46,7 +46,7 @@
                             <input type="checkbox" name="albums[]" value="{{ $album->id }}" class="accent-[#00e054]"
                                 @checked(in_array($album->id, $ticked))>
                             <span class="text-slate-200">{{ $album->title }}</span>
-                            <span class="text-slate-500">{{ $album->artist }}</span>
+                            <span class="text-slate-500">{{ $album->artist->name }}</span>
                         </label>
                     @empty
                         <p class="px-3 py-4 text-sm text-slate-500">There are no albums to choose from yet.</p>

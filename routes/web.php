@@ -3,9 +3,12 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AlbumController;
 use App\Http\Controllers\AlbumListController;
+use App\Http\Controllers\ArtistController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GenreController;
 use App\Http\Controllers\SongController;
+use App\Http\Controllers\SongRatingController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReviewController;
 
@@ -18,6 +21,12 @@ Route::get('/albums', [AlbumController::class, 'index']);
 Route::get('/albums/{album}', [AlbumController::class, 'show']); // Fixed!
 
 Route::get('/songs', [SongController::class, 'index']); // Removed the duplicate
+Route::get('/songs/{song}', [SongController::class, 'show']);
+
+Route::get('/artists', [ArtistController::class, 'index']);
+Route::get('/artists/{artist}', [ArtistController::class, 'show']);
+Route::get('/genres', [GenreController::class, 'index']);
+Route::get('/genres/{genre}', [GenreController::class, 'show']);
 
 Route::get('/lists', [AlbumListController::class, 'index']);
 Route::get('/lists/{list}', [AlbumListController::class, 'show'])->whereNumber('list');
@@ -51,6 +60,16 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
     Route::put('/songs/{song}', [SongController::class, 'update']);
     Route::delete('/songs/{song}', [SongController::class, 'destroy']);
 
+    // Artists and genres CRUD
+    foreach (['artists' => ArtistController::class, 'genres' => GenreController::class] as $path => $controller) {
+        Route::get("/{$path}", [$controller, 'adminIndex']);
+        Route::get("/{$path}/create", [$controller, 'create']);
+        Route::post("/{$path}", [$controller, 'store']);
+        Route::get("/{$path}/{id}/edit", [$controller, 'edit'])->whereNumber('id');
+        Route::put("/{$path}/{id}", [$controller, 'update'])->whereNumber('id');
+        Route::delete("/{$path}/{id}", [$controller, 'destroy'])->whereNumber('id');
+    }
+
     // Contact messages
     Route::get('/messages', [ContactController::class, 'adminIndex']);
     Route::delete('/messages/{message}', [ContactController::class, 'destroy']);
@@ -64,6 +83,9 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/albums/{album}/reviews', [ReviewController::class, 'store']);
     Route::delete('/reviews/{review}', [ReviewController::class, 'destroy']);
+
+    Route::post('/songs/{song}/ratings', [SongRatingController::class, 'store']);
+    Route::delete('/song-ratings/{rating}', [SongRatingController::class, 'destroy']);
 
     // Album lists
     Route::get('/lists/create', [AlbumListController::class, 'create']);

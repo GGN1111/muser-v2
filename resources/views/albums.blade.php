@@ -31,7 +31,7 @@
                         </div>
                         <p class="text-sm text-slate-200 font-medium truncate hover:text-[#00e054] transition">{{ $album->title }}</p>
                     </a>
-                    <p class="text-xs text-slate-500 truncate">{{ $album->artist }}</p>
+                    <p class="text-xs text-slate-500 truncate"><a href="/artists/{{ $album->artist_id }}" class="hover:text-[#00e054]">{{ $album->artist->name }}</a></p>
                     <p class="text-[11px] text-slate-600 mt-0.5">{{ $album->release_year }}</p>
 
                     @if ($album->reviews_avg_rating)

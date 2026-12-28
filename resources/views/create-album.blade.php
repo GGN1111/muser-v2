@@ -20,6 +20,7 @@
         <form method="POST" action="/admin/albums" class="bg-[#171b1f] border border-white/5 rounded-lg p-8 space-y-5">
             @csrf
             @include('form-errors')
+            @include('artist-options')
 
             <div>
                 <label for="title" class="block text-sm font-medium mb-1 text-slate-300">Title</label>
@@ -31,7 +32,7 @@
 
             <div>
                 <label for="artist" class="block text-sm font-medium mb-1 text-slate-300">Artist</label>
-                <input type="text" id="artist" name="artist" required
+                <input type="text" id="artist" name="artist" list="artist-options" required
                     value="{{ old('artist') }}"
                     class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054] focus:border-[#00e054] placeholder-slate-600"
                     placeholder="Artist name">
@@ -54,6 +55,8 @@
                     class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054] focus:border-[#00e054] placeholder-slate-600"
                     placeholder="https://example.com/cover.jpg">
             </div>
+
+            @include('genre-picker')
 
             <button type="submit"
                 class="w-full bg-[#00e054] text-[#14181c] font-semibold py-2.5 rounded-md hover:bg-[#00c94a] transition">

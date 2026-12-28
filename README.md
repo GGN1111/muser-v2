@@ -34,12 +34,14 @@ php artisan muser:make-admin you@example.com
 | --- | --- |
 | Home, most reviewed albums | `/` |
 | Albums, album details and reviews | `/albums` |
-| Songs | `/songs` |
+| Songs, top rated songs, song ratings | `/songs` |
+| Artists | `/artists` |
+| Genres | `/genres` |
 | Album lists | `/lists` |
 | Your reviews and lists | `/dashboard` |
 | Profile | `/profile` |
 | Contact | `/contact` |
-| Admin dashboard, albums, songs, messages (admins only) | `/admin` |
+| Admin dashboard, albums, songs, artists, genres, messages (admins only) | `/admin` |
 
 ## Tests
 
@@ -55,5 +57,6 @@ php artisan test
 - [x] **4. Contact:** saved messages and an admin inbox
 - [x] **5. Real data:** home page albums come from the database
 - [x] **6. Lists:** create, order and share album lists
-- [ ] **7. Back from v1:** artists, genres, song ratings, image uploads, user management
+- [x] **7. Back from v1:** artists, genres, song ratings, top rated songs
+- [ ] **7b. Also from v1:** image uploads, user management
 - [ ] **8. Services page promises:** recommendations, listening stats, playlists, discussions
