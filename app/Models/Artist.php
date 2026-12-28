@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasImage;
 use App\Models\Concerns\HasUniqueName;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Artist extends Model
 {
-    use HasUniqueName;
+    use HasImage, HasUniqueName;
 
     protected $fillable = ['name', 'description'];
 

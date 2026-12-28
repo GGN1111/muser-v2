@@ -17,7 +17,7 @@
 
     <!-- Form -->
     <section class="max-w-xl mx-auto px-4 py-16 w-full flex-grow">
-        <form method="POST" action="/admin/albums" class="bg-[#171b1f] border border-white/5 rounded-lg p-8 space-y-5">
+        <form method="POST" enctype="multipart/form-data" action="/admin/albums" class="bg-[#171b1f] border border-white/5 rounded-lg p-8 space-y-5">
             @csrf
             @include('form-errors')
             @include('artist-options')
@@ -48,13 +48,15 @@
 
             <div>
                 <label for="cover_image_url" class="block text-sm font-medium mb-1 text-slate-300">
-                    Cover Image URL <span class="text-slate-600">(optional)</span>
+                    Cover Image URL <span class="text-slate-500">(optional, used when no cover is uploaded)</span>
                 </label>
                 <input type="text" id="cover_image_url" name="cover_image_url"
                     value="{{ old('cover_image_url') }}"
                     class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054] focus:border-[#00e054] placeholder-slate-600"
                     placeholder="https://example.com/cover.jpg">
             </div>
+
+            @include('image-field', ['item' => null, 'label' => 'Upload a cover'])
 
             @include('genre-picker')
 

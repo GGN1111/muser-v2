@@ -39,7 +39,7 @@
                     <div class="col-span-2 md:col-span-1">
                         <div class="w-10 h-10 rounded-md overflow-hidden border border-white/10 bg-[#14181c]">
                             <img
-                                src="{{ $album->cover_image_url ?? 'https://placehold.co/100x100/1e293b/a9a9a9?text=No+Cover' }}"
+                                src="{{ $album->coverUrl() }}"
                                 alt="{{ $album->title }}"
                                 class="w-full h-full object-cover"
                             >

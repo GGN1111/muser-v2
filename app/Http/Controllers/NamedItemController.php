@@ -19,6 +19,8 @@ abstract class NamedItemController extends Controller
 
     protected array $counts;
 
+    protected bool $hasImage = false;
+
     public function adminIndex()
     {
         return view('admin-named-items', [
@@ -30,25 +32,31 @@ abstract class NamedItemController extends Controller
 
     public function create()
     {
-        return view('named-item-form', ['item' => new $this->model, 'noun' => $this->noun]);
+        return view('named-item-form', ['item' => new $this->model, 'noun' => $this->noun, 'hasImage' => $this->hasImage]);
     }
 
     public function store(Request $request)
     {
-        $this->model::create($this->validated($request));
+        $item = $this->model::create($this->validated($request));
+        if ($this->hasImage) {
+            $item->saveImageFrom($request);
+        }
 
         return redirect("/admin/{$this->noun}s")->with('status', ucfirst($this->noun).' added.');
     }
 
     public function edit(int $id)
     {
-        return view('named-item-form', ['item' => $this->model::findOrFail($id), 'noun' => $this->noun]);
+        return view('named-item-form', ['item' => $this->model::findOrFail($id), 'noun' => $this->noun, 'hasImage' => $this->hasImage]);
     }
 
     public function update(Request $request, int $id)
     {
         $item = $this->model::findOrFail($id);
         $item->update($this->validated($request, $item));
+        if ($this->hasImage) {
+            $item->saveImageFrom($request);
+        }
 
         return redirect("/admin/{$this->noun}s")->with('status', ucfirst($this->noun).' saved.');
     }
@@ -70,6 +78,7 @@ abstract class NamedItemController extends Controller
                 }
             }],
             'description' => 'nullable|string|max:5000',
+            ...($this->hasImage ? $this->model::IMAGE_RULES : []),
         ]);
     }
 }

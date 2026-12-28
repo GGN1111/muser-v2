@@ -12,6 +12,8 @@ class ArtistController extends NamedItemController
 
     protected array $counts = ['albums', 'songs'];
 
+    protected bool $hasImage = true;
+
     public function index()
     {
         return view('artists', ['artists' => Artist::withCount(['albums', 'songs'])->orderBy('name')->get()]);

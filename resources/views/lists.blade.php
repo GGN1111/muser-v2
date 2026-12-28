@@ -42,7 +42,7 @@
                     <div class="flex gap-1 mt-5 h-12">
                         @foreach ($list->albums->take(4) as $album)
                             <img
-                                src="{{ $album->cover_image_url ?? 'https://placehold.co/100x100/1e293b/a9a9a9?text=No+Cover' }}"
+                                src="{{ $album->coverUrl() }}"
                                 alt="{{ $album->title }}"
                                 class="w-12 h-12 object-cover border border-white/10 rounded-sm"
                             >

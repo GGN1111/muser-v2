@@ -15,7 +15,7 @@
 
     <!-- Form -->
     <section class="flex-grow flex items-start justify-center px-8 py-12">
-        <form method="POST" action="/admin/albums/{{ $album->id }}"
+        <form method="POST" enctype="multipart/form-data" action="/admin/albums/{{ $album->id }}"
             class="w-full max-w-xl bg-[#171b1f] border border-white/5 rounded-lg p-8 space-y-5">
             @csrf
             @method('PUT')
@@ -48,13 +48,15 @@
 
             <div>
                 <label for="cover_image_url" class="block text-sm font-medium mb-1 text-slate-300">
-                    Cover Image URL <span class="text-slate-600">(optional)</span>
+                    Cover Image URL <span class="text-slate-500">(optional, used when no cover is uploaded)</span>
                 </label>
                 <input type="text" id="cover_image_url" name="cover_image_url"
                     value="{{ old('cover_image_url', $album->cover_image_url) }}"
                     class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00e054] focus:border-[#00e054] placeholder-slate-600"
                     placeholder="https://example.com/cover.jpg">
             </div>
+
+            @include('image-field', ['item' => $album, 'label' => 'Upload a cover'])
 
             @include('genre-picker')
 

@@ -40,7 +40,7 @@
                 <li class="flex items-center gap-4 px-6 py-4 border-b border-white/5 last:border-b-0">
                     <span class="text-slate-500 text-sm w-6 text-right shrink-0">{{ $loop->iteration }}</span>
                     <img
-                        src="{{ $album->cover_image_url ?? 'https://placehold.co/100x100/1e293b/a9a9a9?text=No+Cover' }}"
+                        src="{{ $album->coverUrl() }}"
                         alt=""
                         class="w-12 h-12 object-cover border border-white/10 rounded-sm shrink-0"
                     >

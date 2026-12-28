@@ -11,7 +11,7 @@
         <div class="w-full md:w-2/5 bg-[#171b1f] flex items-center justify-center p-8 md:p-16">
             <div class="w-full max-w-sm aspect-square rounded-lg overflow-hidden border border-white/10 shadow-2xl">
                 <img
-                    src="{{ $album->cover_image_url ?? 'https://placehold.co/600x600/1e293b/a9a9a9?text=No+Cover' }}"
+                    src="{{ $album->coverUrl() }}"
                     alt="{{ $album->title }}"
                     class="w-full h-full object-cover"
                 >

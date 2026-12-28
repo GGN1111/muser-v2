@@ -9,6 +9,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GenreController;
 use App\Http\Controllers\SongController;
 use App\Http\Controllers\SongRatingController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReviewController;
 
@@ -69,6 +70,13 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
         Route::put("/{$path}/{id}", [$controller, 'update'])->whereNumber('id');
         Route::delete("/{$path}/{id}", [$controller, 'destroy'])->whereNumber('id');
     }
+
+    // Users
+    Route::get('/users', [UserController::class, 'index']);
+    Route::get('/users/create', [UserController::class, 'create']);
+    Route::post('/users', [UserController::class, 'store']);
+    Route::get('/users/{user}/edit', [UserController::class, 'edit']);
+    Route::put('/users/{user}', [UserController::class, 'update']);
 
     // Contact messages
     Route::get('/messages', [ContactController::class, 'adminIndex']);

@@ -52,6 +52,7 @@ class AlbumController extends Controller
         $validated = $this->validated($request);
 
         $album = Album::create($validated);
+        $album->saveImageFrom($request);
         $album->genres()->sync($validated['genres'] ?? []);
 
         // Send the user back to the albums grid after saving
@@ -78,6 +79,7 @@ class AlbumController extends Controller
 
         // Update the album in the database
         $album->update($validated);
+        $album->saveImageFrom($request);
         $album->genres()->sync($validated['genres'] ?? []);
 
         // Send the user back to the admin grid
@@ -101,6 +103,7 @@ class AlbumController extends Controller
             'cover_image_url' => 'nullable|url:http,https|max:255',
             'genres' => 'nullable|array',
             'genres.*' => 'integer|exists:genres,id',
+            ...Album::IMAGE_RULES,
         ]);
 
         // The form takes a name. Use that artist, or create it if it is new.

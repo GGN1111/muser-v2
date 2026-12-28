@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasImage;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Album extends Model
 {
-    use HasFactory;
+    use HasFactory, HasImage;
 
     protected $fillable = [
         'title',
@@ -25,6 +26,16 @@ class Album extends Model
     public function artist(): BelongsTo
     {
         return $this->belongsTo(Artist::class);
+    }
+
+    /**
+     * The uploaded cover, else the linked one, else a placeholder.
+     */
+    public function coverUrl(): string
+    {
+        return $this->imageUrl()
+            ?? $this->cover_image_url
+            ?? 'https://placehold.co/600x600/1e293b/a9a9a9?text=No+Cover';
     }
 
     public function genres(): BelongsToMany

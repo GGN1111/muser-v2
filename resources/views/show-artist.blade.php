@@ -7,6 +7,9 @@
     <header class="bg-[#171b1f] border-b border-white/5 py-14">
         <div class="max-w-6xl mx-auto px-4">
             <a href="/artists" class="text-sm text-slate-500 hover:text-[#00e054]">Artists</a>
+            @if ($artist->imageUrl())
+                <img src="{{ $artist->imageUrl() }}" alt="{{ $artist->name }}" class="w-40 h-40 object-cover rounded-lg border border-white/10 mt-6">
+            @endif
             <h1 class="text-3xl md:text-4xl font-bold text-white mt-3 break-words">{{ $artist->name }}</h1>
             @if ($artist->description)
                 <p class="text-slate-400 mt-3 max-w-2xl whitespace-pre-line break-words">{{ $artist->description }}</p>

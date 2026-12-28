@@ -52,7 +52,7 @@
                 <a href="/albums/{{ $album->id }}" class="group block">
                     <div class="aspect-square bg-[#171b1f] border border-white/10 rounded-lg overflow-hidden mb-2 group-hover:border-[#00e054] transition">
                         <img
-                            src="{{ $album->cover_image_url ?? 'https://placehold.co/400x400/1e293b/a9a9a9?text=No+Cover' }}"
+                            src="{{ $album->coverUrl() }}"
                             alt="{{ $album->title }}"
                             class="w-full h-full object-cover"
                         >

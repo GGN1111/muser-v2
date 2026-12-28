@@ -15,6 +15,7 @@ composer install
 cp .env.example .env
 php artisan key:generate
 php artisan migrate
+php artisan storage:link
 npm install
 npm run build
 php artisan serve
@@ -41,7 +42,7 @@ php artisan muser:make-admin you@example.com
 | Your reviews and lists | `/dashboard` |
 | Profile | `/profile` |
 | Contact | `/contact` |
-| Admin dashboard, albums, songs, artists, genres, messages (admins only) | `/admin` |
+| Admin dashboard, albums, songs, artists, genres, users, messages (admins only) | `/admin` |
 
 ## Tests
 
@@ -58,5 +59,5 @@ php artisan test
 - [x] **5. Real data:** home page albums come from the database
 - [x] **6. Lists:** create, order and share album lists
 - [x] **7. Back from v1:** artists, genres, song ratings, top rated songs
-- [ ] **7b. Also from v1:** image uploads, user management
+- [x] **7b. Also from v1:** cover and artist image uploads, user management
 - [ ] **8. Services page promises:** recommendations, listening stats, playlists, discussions
