@@ -5,8 +5,11 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Album;
 use App\Models\Artist;
+use App\Models\Review;
 use App\Models\Song;
+use App\Models\SongRating;
 use App\Support\Recommendations;
+use Illuminate\Support\Collection;
 
 class AlbumController extends Controller
 {
@@ -35,8 +38,51 @@ class AlbumController extends Controller
         return view('home', [
             'albums' => $albums,
             'songs' => $songs,
+            'featured' => $this->featured(),
+            'fresh' => $this->freshReviews(),
             'recommended' => $request->user() ? (new Recommendations($request->user()))->songs() : null,
         ]);
+    }
+
+    /**
+     * The song at the top of the home page, with a label saying why it is there.
+     */
+    private function featured(): ?Song
+    {
+        $thisWeek = fn ($query) => $query->where('song_ratings.updated_at', '>=', now()->subWeek());
+        $songs = fn () => Song::with('album')->withCount('ratings')->withAvg('ratings', 'rating');
+
+        $week = $songs()->whereHas('ratings', $thisWeek)
+            ->withAvg(['ratings as week_average' => $thisWeek], 'rating')
+            ->withCount(['ratings as week_count' => $thisWeek])
+            ->orderByDesc('week_average')->orderByDesc('week_count')->first();
+        $best = $week ?? $songs()->has('ratings')->orderByDesc('ratings_avg_rating')->orderByDesc('ratings_count')->first();
+        $song = $best ?? $songs()->latest()->first();
+
+        if ($song) {
+            $song->label = $week ? 'Top rated this week' : ($best ? 'Top rated so far' : 'Just added');
+        }
+
+        return $song;
+    }
+
+    /**
+     * The newest written reviews of songs and albums together.
+     */
+    private function freshReviews(int $limit = 4): Collection
+    {
+        $written = fn (string $model, string $about) => $model::with(['user', $about])
+            ->whereNotNull('content')->where('content', '!=', '')
+            ->latest('updated_at')->take($limit)->get()->toBase()
+            ->map(fn ($review) => (object) [
+                'review' => $review,
+                'about' => $review->$about,
+                'url' => "/{$about}s/{$review->$about->id}#reviews",
+            ]);
+
+        return $written(SongRating::class, 'song')
+            ->concat($written(Review::class, 'album'))
+            ->sortByDesc('review.updated_at')->take($limit)->values();
     }
 
     public function index()

@@ -4,16 +4,16 @@
 
 @section('content')
 
-    <header class="bg-[#171b1f] border-b border-white/5 py-14">
+    <header class="page-head py-10">
         <div class="max-w-2xl mx-auto px-4">
-            <h1 class="text-3xl md:text-4xl font-bold text-white">{{ $list->exists ? 'Edit list' : 'New list' }}</h1>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-white">{{ $list->exists ? 'Edit list' : 'New list' }}</h1>
             <p class="text-slate-400 mt-2">Anyone can view your list. Only you can change it.</p>
         </div>
     </header>
 
-    <section class="max-w-2xl mx-auto px-4 py-16 w-full flex-grow">
+    <section class="max-w-2xl mx-auto px-4 py-10 w-full flex-grow">
         <form method="POST" action="{{ $list->exists ? "/lists/{$list->id}" : '/lists' }}"
-            class="bg-[#171b1f] border border-white/5 rounded-lg p-8 space-y-5">
+            class="bg-panel border border-white/5 rounded-lg p-8 space-y-5">
             @csrf
             @if ($list->exists)
                 @method('PUT')
@@ -24,7 +24,7 @@
                 <label for="title" class="block text-sm font-medium mb-1 text-slate-300">Title</label>
                 <input type="text" id="title" name="title" required maxlength="100"
                     value="{{ old('title', $list->title) }}"
-                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e8b647]">
+                    class="w-full bg-night border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold">
             </div>
 
             <div>
@@ -32,7 +32,7 @@
                     Description <span class="text-slate-500">(optional)</span>
                 </label>
                 <textarea id="description" name="description" rows="3" maxlength="1000"
-                    class="w-full bg-[#14181c] border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#e8b647]">{{ old('description', $list->description) }}</textarea>
+                    class="w-full bg-night border border-white/10 text-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold">{{ old('description', $list->description) }}</textarea>
             </div>
 
             <fieldset>
@@ -42,8 +42,8 @@
                 @php($ticked = $errors->any() ? old('albums', []) : $chosen)
                 <div class="max-h-80 overflow-y-auto border border-white/10 rounded-md divide-y divide-white/5">
                     @forelse ($albums as $album)
-                        <label class="flex items-center gap-3 px-3 py-2 text-sm cursor-pointer hover:bg-[#1c2228]">
-                            <input type="checkbox" name="albums[]" value="{{ $album->id }}" class="accent-[#e8b647]"
+                        <label class="flex items-center gap-3 px-3 py-2 text-sm cursor-pointer hover:bg-raised">
+                            <input type="checkbox" name="albums[]" value="{{ $album->id }}" class="accent-gold"
                                 @checked(in_array($album->id, $ticked))>
                             <span class="text-slate-200">{{ $album->title }}</span>
                             <span class="text-slate-500">{{ $album->artist->name }}</span>
@@ -56,7 +56,7 @@
 
             <div class="flex gap-4 pt-2">
                 <button type="submit"
-                    class="flex-grow bg-[#e8b647] text-[#14181c] font-semibold py-2.5 rounded-md hover:bg-[#d4a235] transition">
+                    class="flex-grow bg-gold text-night font-bold py-2.5 rounded-md hover:bg-gold-dark transition">
                     {{ $list->exists ? 'Save list' : 'Create list' }}
                 </button>
                 <a href="{{ $list->exists ? "/lists/{$list->id}" : '/lists' }}"

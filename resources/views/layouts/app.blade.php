@@ -4,9 +4,9 @@
 
 @section('content')
 
-    <header class="bg-[#171b1f] border-b border-white/5 py-14">
+    <header class="page-head py-10">
         <div class="max-w-4xl mx-auto px-4">
-            <h1 class="text-3xl md:text-4xl font-bold text-white">{{ $title }}</h1>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-white">{{ $title }}</h1>
         </div>
     </header>
 

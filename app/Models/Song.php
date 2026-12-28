@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\CoverArt;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -27,11 +28,11 @@ class Song extends Model
     }
 
     /**
-     * A song shows the cover of its album.
+     * A song shows the cover of its album, or a drawn one.
      */
     public function coverUrl(): string
     {
-        return $this->album?->coverUrl() ?? Album::NO_COVER;
+        return $this->album?->coverUrl() ?? CoverArt::url("{$this->title} {$this->artist_id}");
     }
 
     public function ratings(): HasMany

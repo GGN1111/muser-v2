@@ -36,7 +36,7 @@ class Search
 
     public function songs(): Collection
     {
-        return $this->matches(Song::withAvg('ratings', 'rating'), 'title');
+        return $this->matches(Song::with('album')->withAvg('ratings', 'rating'), 'title');
     }
 
     public function artists(): Collection

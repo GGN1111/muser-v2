@@ -16,7 +16,7 @@ class SongController extends Controller
     {
         $top = $request->query('sort') === 'top';
 
-        $songs = Song::withAvg('ratings', 'rating')
+        $songs = Song::with('album')->withAvg('ratings', 'rating')
             ->withCount('ratings')
             ->when($top, fn ($query) => $query->has('ratings')
                 ->orderByDesc('ratings_avg_rating')

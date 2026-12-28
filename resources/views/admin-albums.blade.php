@@ -5,16 +5,16 @@
 @section('content')
 
     <!-- Page Header -->
-    <header class="bg-[#171b1f] border-b border-white/5 px-8 py-8">
+    <header class="bg-panel border-b border-white/5 px-8 py-8">
         <div class="flex items-center justify-between">
             <div>
-                <p class="uppercase tracking-widest text-xs text-[#e8b647] font-semibold mb-2">
+                <p class="uppercase tracking-widest text-xs text-gold font-semibold mb-2">
                     Admin
                 </p>
                 <h1 class="text-2xl md:text-3xl font-bold text-white">Manage Albums</h1>
             </div>
             <a href="/admin/albums/create"
-                class="bg-[#e8b647] text-[#14181c] font-semibold px-5 py-2.5 rounded-md hover:bg-[#d4a235] transition text-sm">
+                class="bg-gold text-night font-semibold px-5 py-2.5 rounded-md hover:bg-gold-dark transition text-sm">
                 Add New Album
             </a>
         </div>
@@ -22,7 +22,7 @@
 
     <!-- Albums Table -->
     <section class="px-8 py-8 flex-grow">
-        <div class="bg-[#171b1f] border border-white/5 rounded-lg overflow-hidden">
+        <div class="bg-panel border border-white/5 rounded-lg overflow-hidden">
 
             <!-- Table Header -->
             <div class="hidden md:grid grid-cols-12 gap-4 px-6 py-3 text-xs uppercase tracking-wider text-slate-500 border-b border-white/5">
@@ -34,10 +34,10 @@
             </div>
 
             @forelse ($albums as $album)
-                <div class="grid grid-cols-12 gap-4 px-6 py-4 items-center border-b border-white/5 last:border-b-0 hover:bg-[#1c2228] transition">
+                <div class="grid grid-cols-12 gap-4 px-6 py-4 items-center border-b border-white/5 last:border-b-0 hover:bg-raised transition">
 
                     <div class="col-span-2 md:col-span-1">
-                        <div class="w-10 h-10 rounded-md overflow-hidden border border-white/10 bg-[#14181c]">
+                        <div class="w-10 h-10 rounded-md overflow-hidden border border-white/10 bg-night">
                             <img
                                 src="{{ $album->coverUrl() }}"
                                 alt="{{ $album->title }}"
@@ -56,7 +56,7 @@
 
                     <div class="col-span-12 md:col-span-2 flex justify-end gap-4 mt-2 md:mt-0">
                         <a href="/admin/albums/{{ $album->id }}/edit"
-                            class="text-xs text-slate-400 hover:text-[#40bcf4] transition">
+                            class="text-xs text-slate-400 hover:text-gold transition">
                             Edit
                         </a>
                         <form action="/admin/albums/{{ $album->id }}" method="POST"

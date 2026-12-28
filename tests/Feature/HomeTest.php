@@ -42,4 +42,48 @@ class HomeTest extends TestCase
             ->assertSeeInOrder(['Popular Songs', 'Loved One', '4.5 / 5', 'Quiet One', 'Popular Albums'])
             ->assertSee("href=\"/songs/{$quiet->id}\"", false);
     }
+
+    public function test_the_featured_song_is_the_best_of_the_week(): void
+    {
+        $artist = Artist::named('Joji')->id;
+        [$old, $week, $unrated] = array_map(fn ($title) => Song::create(['title' => $title, 'artist_id' => $artist, 'duration' => '3:00']), ['Old Favourite', 'This Week', 'Never Rated']);
+        $user = User::factory()->create();
+        $this->get('/')->assertSeeInOrder(['Just added', 'Rate this song']);
+
+        $this->travel(-30)->days();
+        $old->ratings()->create(['user_id' => $user->id, 'rating' => 5]);
+        $this->travelBack();
+        $this->get('/')->assertSeeInOrder(['Top rated so far', 'Old Favourite', 'Rate this song']);
+
+        $week->ratings()->create(['user_id' => $user->id, 'rating' => 4]);
+        $this->get('/')->assertSeeInOrder(['Top rated this week', 'This Week', 'Rate this song', 'Log. Rate. Review.']);
+        $this->actingAs($user)->get('/')->assertDontSee('Log. Rate. Review.');
+    }
+
+    public function test_fresh_reviews_show_the_newest_written_ones(): void
+    {
+        $user = User::factory()->create();
+        $artist = Artist::named('Joji')->id;
+        $album = Album::create(['title' => 'Nectar', 'artist_id' => $artist, 'release_year' => 2020]);
+        [$run, $quiet] = array_map(fn ($title) => Song::create(['title' => $title, 'artist_id' => $artist, 'duration' => '3:00']), ['Run', 'Quiet']);
+        $this->get('/')->assertSee('No written reviews yet');
+
+        Review::create(['user_id' => $user->id, 'album_id' => $album->id, 'rating' => 4, 'content' => 'Album words']);
+        $quiet->ratings()->create(['user_id' => $user->id, 'rating' => 3]);
+        $this->travel(1)->minutes();
+        $run->ratings()->create(['user_id' => $user->id, 'rating' => 5, 'content' => 'Song <b>words</b>']);
+
+        $this->get('/')->assertSeeInOrder(['Fresh reviews', 'Song <b>words</b>', 'Album words'])->assertDontSee('<b>words</b>', false);
+    }
+
+    public function test_a_song_page_shows_how_people_voted(): void
+    {
+        $song = Song::create(['title' => 'Run', 'artist_id' => Artist::named('Joji')->id, 'duration' => '3:00']);
+        $this->get("/songs/{$song->id}")->assertOk()->assertDontSee('Votes:');
+        foreach ([5, 5, 3.5] as $rating) {
+            $song->ratings()->create(['user_id' => User::factory()->create()->id, 'rating' => $rating]);
+        }
+
+        $this->get("/songs/{$song->id}")->assertSee('Votes: 1 for 3.5, 2 for 5')->assertSee('from 3 ratings');
+    }
 }

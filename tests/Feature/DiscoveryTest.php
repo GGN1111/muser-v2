@@ -133,6 +133,20 @@ class DiscoveryTest extends TestCase
         $this->get('/artists')->assertOk()->assertSee('Joji')->assertDontSee('Trending');
     }
 
+    public function test_music_without_a_picture_gets_a_drawn_cover(): void
+    {
+        $album = $this->album('Nectar', 'Joji');
+        $single = $this->song('Single', 'Joji');
+
+        $this->assertStringStartsWith('data:image/svg+xml;base64,', $album->coverUrl());
+        $this->assertSame($album->coverUrl(), $this->song('Run', 'Joji', $album)->coverUrl());
+        $this->assertNotSame($album->coverUrl(), $single->coverUrl());
+        $this->assertSame($single->coverUrl(), $single->fresh()->coverUrl());
+        foreach (['/', '/songs', '/albums', "/albums/{$album->id}", "/songs/{$single->id}", '/artists'] as $page) {
+            $this->get($page)->assertOk()->assertSee('data:image/svg+xml;base64,')->assertDontSee('placehold.co');
+        }
+    }
+
     public function test_pages_use_the_logo(): void
     {
         $this->get('/')->assertSee('/images/muser-mark.svg')->assertSee('/images/muser-logo.png');

@@ -67,3 +67,4 @@ php artisan test
 - [x] **8b. Discovery:** song recommendations on the home page, trending artists
 - [x] **9. Search and profiles:** search, usernames, bios, public profiles
 - [x] **10. Needle rating:** drop the needle on a record to rate, in half points from 0.5 to 5
+- [x] **11. Listening room look:** cover-colored pages, spinning records, drawn covers, animations, phone menu

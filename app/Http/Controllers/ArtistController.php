@@ -27,7 +27,7 @@ class ArtistController extends NamedItemController
         return view('show-artist', [
             'artist' => $artist,
             'albums' => $artist->albums()->withAvg('reviews', 'rating')->orderByDesc('release_year')->get(),
-            'songs' => $artist->songs()->withAvg('ratings', 'rating')->orderBy('title')->get(),
+            'songs' => $artist->songs()->with('album')->withAvg('ratings', 'rating')->orderBy('title')->get(),
         ]);
     }
 

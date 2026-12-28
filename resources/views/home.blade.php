@@ -4,101 +4,116 @@
 
 @section('content')
 
-    <!-- Hero Split-Screen -->
-    <section class="flex flex-col md:flex-row border-b border-white/5">
-
-        <div class="w-full md:w-1/2 flex items-center bg-[#14181c] px-8 py-24 md:px-16">
-            <div class="max-w-lg mx-auto md:mx-0">
-                <p class="uppercase tracking-widest text-xs text-[#e8b647] font-semibold mb-4">
-                    Welcome to Muser
-                </p>
-                <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight text-white">
-                    Log. Rate. Review.
-                </h1>
-                <p class="text-lg text-slate-400 mb-8">
-                    Log, rate, and review the songs you listen to. Muser is the social platform
-                    for music lovers to track their listening, discover new artists, and see what
-                    the community is spinning right now.
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="/songs" class="bg-[#e8b647] text-[#14181c] font-semibold px-6 py-3 rounded-md hover:bg-[#d4a235] transition">
-                        Browse Songs
-                    </a>
-                    <a href="/lists" class="border border-slate-600 text-slate-200 font-semibold px-6 py-3 rounded-md hover:border-[#e8b647] hover:text-[#e8b647] transition">
-                        Explore Lists
-                    </a>
+    @if ($featured)
+        <!-- Featured song -->
+        <section class="tinted">
+            <img src="{{ $featured->coverUrl() }}" alt="" class="tint">
+            <div class="max-w-6xl mx-auto px-4 py-10 md:py-12 flex flex-wrap items-center justify-between gap-x-10 gap-y-8">
+                <div class="flex-1 min-w-[16rem]">
+                    <p class="text-sm font-bold text-gold">{{ $featured->label }}</p>
+                    <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight mt-1 break-words">{{ $featured->title }}</h1>
+                    <p class="text-lg text-slate-200 mt-1"><a href="/artists/{{ $featured->artist_id }}" class="hover:text-gold">{{ $featured->artist->name }}</a></p>
+                    <div class="flex items-center gap-4 mt-6">
+                        <a href="/songs/{{ $featured->id }}#review" class="bg-gold text-night font-bold px-6 py-3 rounded-md hover:bg-gold-dark">Rate this song</a>
+                        @if ($featured->ratings_count)
+                            <x-score :value="number_format($featured->ratings_avg_rating, 1)" class="!w-12 !h-12"/>
+                            <span class="text-sm text-slate-200">{{ $featured->ratings_count }} {{ Str::plural('rating', $featured->ratings_count) }}</span>
+                        @endif
+                    </div>
                 </div>
-            </div>
-        </div>
-
-        <div class="w-full md:w-1/2 bg-gradient-to-br from-[#1c2228] to-[#0d1114] flex items-center justify-center min-h-[360px] md:min-h-0 relative overflow-hidden">
-            <div class="absolute inset-0 opacity-40 bg-[radial-gradient(circle_at_30%_30%,#e8b64733,transparent_60%)]"></div>
-            <img src="/images/muser-logo.png?v=3" alt="Muser" width="2000" height="2000" class="w-64 md:w-80 h-auto my-12 border border-white/10 rounded-2xl relative z-10">
-        </div>
-
-    </section>
-
-    @if ($recommended)
-        <!-- Recommended Songs -->
-        <section class="max-w-6xl mx-auto px-4 pt-20 w-full">
-            <h2 class="text-2xl md:text-3xl font-bold text-white mb-8">Recommended for you</h2>
-
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
-                @forelse ($recommended as $song)
-                    @include('song-card', ['note' => $song->reason])
-                @empty
-                    <p class="col-span-full text-sm text-slate-400">
-                        Nothing to suggest yet. Rate more <a href="/songs" class="text-[#e8b647] hover:underline">songs</a>
-                        and <a href="/albums" class="text-[#e8b647] hover:underline">albums</a> you like, and matches will show up here.
-                    </p>
-                @endforelse
+                {{-- The record sticks out halfway, so leave room for it. --}}
+                <a href="/songs/{{ $featured->id }}" tabindex="-1" aria-hidden="true" class="block relative w-52 md:w-64 mr-[6.5rem] md:mr-32">
+                    <span class="cover absolute inset-0 translate-x-1/2"><span class="disc spin"></span></span>
+                    <x-cover :src="$featured->coverUrl()" :disc="false"/>
+                </a>
             </div>
         </section>
     @endif
 
-    <!-- Popular Songs Grid -->
-    <section class="max-w-6xl mx-auto px-4 pt-20 w-full">
-        <div class="flex items-center justify-between mb-8">
-            <h2 class="text-2xl md:text-3xl font-bold text-white">Popular Songs</h2>
-            <a href="/songs" class="text-sm text-[#e8b647] hover:underline">View all</a>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
-            @forelse ($songs as $song)
-                @include('song-card', ['note' => null])
-            @empty
-                <p class="col-span-full text-sm text-slate-500">No songs yet.</p>
-            @endforelse
-        </div>
-    </section>
-
-    <!-- Popular Albums Grid -->
-    <section class="max-w-6xl mx-auto px-4 py-20 w-full flex-grow">
-        <div class="flex items-center justify-between mb-8">
-            <h2 class="text-2xl md:text-3xl font-bold text-white">Popular Albums</h2>
-            <a href="/albums" class="text-sm text-[#e8b647] hover:underline">View all</a>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
-            @forelse ($albums as $album)
-                <a href="/albums/{{ $album->id }}" class="group block">
-                    <div class="aspect-square bg-[#171b1f] border border-white/10 rounded-lg overflow-hidden mb-2 group-hover:border-[#e8b647] transition">
-                        <img
-                            src="{{ $album->coverUrl() }}"
-                            alt="{{ $album->title }}"
-                            class="w-full h-full object-cover"
-                        >
+    @if (! $featured || ! auth()->check())
+        <!-- What Muser is, for people who are new -->
+        <section class="border-b border-white/5 {{ $featured ? 'bg-panel' : 'page-head' }}">
+            <div class="max-w-6xl mx-auto px-4 py-8 flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
+                <div class="max-w-2xl">
+                    <h2 class="text-2xl font-extrabold text-white">Log. Rate. Review.</h2>
+                    <p class="text-slate-300 mt-2">
+                        Log, rate, and review the songs you listen to. Muser is the social platform
+                        for music lovers to track their listening, discover new artists, and see what
+                        the community is spinning right now.
+                    </p>
+                    <div class="flex flex-wrap gap-3 mt-5 text-sm">
+                        <a href="/songs" class="bg-gold text-night font-bold px-5 py-2.5 rounded-md hover:bg-gold-dark">Browse Songs</a>
+                        <a href="/lists" class="border border-slate-600 text-slate-200 font-bold px-5 py-2.5 rounded-md hover:border-gold hover:text-gold">Explore Lists</a>
                     </div>
-                    <p class="text-sm text-slate-200 font-medium truncate">{{ $album->title }}</p>
-                    <p class="text-xs text-slate-500 truncate">{{ $album->artist->name }}</p>
-                    @if ($album->reviews_count)
-                        <p class="text-xs text-[#ff8000] mt-1">{{ number_format($album->reviews_avg_rating, 1) }} / 5</p>
-                    @endif
-                </a>
-            @empty
-                <p class="col-span-full text-sm text-slate-500">No albums yet.</p>
-            @endforelse
+                </div>
+                @unless ($featured)
+                    <img src="/images/muser-logo.png?v=3" alt="Muser" width="2000" height="2000" class="w-56 h-auto rounded-2xl border border-white/10">
+                @endunless
+            </div>
+        </section>
+    @endif
+
+    <div class="max-w-6xl mx-auto px-4 py-10 w-full flex-grow space-y-12">
+
+        @if ($recommended)
+            <section>
+                <h2 class="text-2xl font-extrabold text-white mb-5">Recommended for you</h2>
+                @if ($recommended->isEmpty())
+                    <p class="text-sm text-slate-400">
+                        Nothing to suggest yet. Rate more <a href="/songs" class="text-gold hover:underline">songs</a>
+                        and <a href="/albums" class="text-gold hover:underline">albums</a> you like, and matches will show up here.
+                    </p>
+                @else
+                    <div class="card-grid" data-rise>
+                        @foreach ($recommended as $song)
+                            <x-cover-card :item="$song" :href="'/songs/'.$song->id" :note="$song->reason"/>
+                        @endforeach
+                    </div>
+                @endif
+            </section>
+        @endif
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-12">
+            <section class="min-w-0">
+                <div class="flex items-baseline justify-between mb-4">
+                    <h2 class="text-2xl font-extrabold text-white">Popular Songs</h2>
+                    <a href="/songs" class="text-sm text-gold hover:underline">View all</a>
+                </div>
+                @if ($songs->isEmpty())
+                    <p class="text-sm text-slate-400">No songs yet.</p>
+                @else
+                    <ol data-rise>
+                        @foreach ($songs as $song)
+                            <x-song-row :song="$song" :rank="$loop->iteration"/>
+                        @endforeach
+                    </ol>
+                @endif
+            </section>
+
+            <section class="min-w-0">
+                <h2 class="text-2xl font-extrabold text-white mb-4">Fresh reviews</h2>
+                <div class="space-y-3" data-rise>
+                    @forelse ($fresh as $item)
+                        <x-review-item :score="$item->review->rating" :href="$item->url" :title="$item->about->title"
+                            :by="'by @'.$item->review->user->username" :content="Str::limit($item->review->content, 140)"/>
+                    @empty
+                        <p class="text-sm text-slate-400">No written reviews yet. Rate a song and write the first one.</p>
+                    @endforelse
+                </div>
+            </section>
         </div>
-    </section>
+
+        <section>
+            <div class="flex items-baseline justify-between mb-5">
+                <h2 class="text-2xl font-extrabold text-white">Popular Albums</h2>
+                <a href="/albums" class="text-sm text-gold hover:underline">View all</a>
+            </div>
+            @if ($albums->isEmpty())
+                <p class="text-sm text-slate-400">No albums yet.</p>
+            @else
+                @include('album-grid')
+            @endif
+        </section>
+    </div>
 
 @endsection

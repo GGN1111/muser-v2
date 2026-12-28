@@ -4,118 +4,32 @@
 
 @section('content')
 
-    <!-- Intro Split -->
-    <section class="flex flex-col md:flex-row border-b border-white/5">
-        <div class="w-full md:w-1/2 flex items-center px-8 py-24 md:px-16">
-            <div class="max-w-lg mx-auto md:mx-0">
-                <p class="uppercase tracking-widest text-xs text-[#40bcf4] font-semibold mb-4">
-                    What We Offer
-                </p>
-                <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight text-white">
-                    Our Services
-                </h1>
-                <p class="text-lg text-slate-400">
-                    Everything you need to log, rate, and review the albums and tracks you
-                    listen to, built for people who take their music seriously.
-                </p>
-            </div>
+    <header class="page-head py-10">
+        <div class="max-w-6xl mx-auto px-4">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-white">Our Services</h1>
+            <p class="text-slate-300 mt-2 max-w-2xl">
+                Everything you need to log, rate, and review the albums and tracks you
+                listen to, built for people who take their music seriously.
+            </p>
         </div>
+    </header>
 
-        <div class="w-full md:w-1/2 bg-gradient-to-br from-[#1c2228] to-[#0d1114] flex items-center justify-center min-h-[320px] md:min-h-0 relative overflow-hidden">
-            <div class="absolute inset-0 opacity-40 bg-[radial-gradient(circle_at_70%_30%,#40bcf433,transparent_60%)]"></div>
-            <div class="w-2/3 h-2/3 bg-[#1c2228] border border-white/10 rounded-2xl flex items-center justify-center relative z-10">
-                <span class="text-slate-400 font-semibold text-lg tracking-wide">Track Library</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Service 1 -->
-    <section class="flex flex-col md:flex-row border-b border-white/5">
-        <div class="w-full md:w-1/2 bg-[#171b1f] flex items-center justify-center min-h-[280px]">
-            <div class="w-2/3 h-2/3 bg-[#1c2228] border border-white/10 rounded-2xl flex items-center justify-center">
-                <span class="text-[#ff8000] font-semibold text-lg">4.5 out of 5</span>
-            </div>
-        </div>
-        <div class="w-full md:w-1/2 flex items-center px-8 py-16 md:px-16">
-            <div class="max-w-lg">
-                <h2 class="text-2xl md:text-3xl font-bold mb-4 text-white">Album Ratings</h2>
-                <p class="text-slate-400">
-                    Rate any album on a 5-star scale, keep a personal log of everything you've
-                    listened to, and see how your taste compares to the community average.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Service 2 -->
-    <section class="flex flex-col md:flex-row border-b border-white/5">
-        <div class="w-full md:w-1/2 flex items-center px-8 py-16 md:px-16 order-2 md:order-1">
-            <div class="max-w-lg">
-                <h2 class="text-2xl md:text-3xl font-bold mb-4 text-white">Track Reviews</h2>
-                <p class="text-slate-400">
-                    Write in-depth reviews for individual tracks, highlight standout lyrics, and
-                    share your take with fellow listeners.
-                </p>
-            </div>
-        </div>
-        <div class="w-full md:w-1/2 bg-[#171b1f] flex items-center justify-center min-h-[280px] order-1 md:order-2">
-            <div class="w-2/3 h-2/3 bg-[#1c2228] border border-white/10 rounded-2xl flex items-center justify-center">
-                <span class="text-[#40bcf4] font-semibold text-lg">Track Reviews</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Service 3 -->
-    <section class="flex flex-col md:flex-row border-b border-white/5">
-        <div class="w-full md:w-1/2 bg-[#171b1f] flex items-center justify-center min-h-[280px]">
-            <div class="w-2/3 h-2/3 bg-[#1c2228] border border-white/10 rounded-2xl flex items-center justify-center">
-                <span class="text-[#e8b647] font-semibold text-lg">Discover</span>
-            </div>
-        </div>
-        <div class="w-full md:w-1/2 flex items-center px-8 py-16 md:px-16">
-            <div class="max-w-lg">
-                <h2 class="text-2xl md:text-3xl font-bold mb-4 text-white">Artist Discovery</h2>
-                <p class="text-slate-400">
-                    Get personalized recommendations based on your ratings and see which
-                    artists are trending with other listeners.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Service 4 -->
-    <section class="flex flex-col md:flex-row border-b border-white/5">
-        <div class="w-full md:w-1/2 flex items-center px-8 py-16 md:px-16 order-2 md:order-1">
-            <div class="max-w-lg">
-                <h2 class="text-2xl md:text-3xl font-bold mb-4 text-white">Listening Stats</h2>
-                <p class="text-slate-400">
-                    Track your top genres, most-rated artists, and yearly listening trends with
-                    simple, easy-to-read stats.
-                </p>
-            </div>
-        </div>
-        <div class="w-full md:w-1/2 bg-[#171b1f] flex items-center justify-center min-h-[280px] order-1 md:order-2">
-            <div class="w-2/3 h-2/3 bg-[#1c2228] border border-white/10 rounded-2xl flex items-center justify-center">
-                <span class="text-[#ff8000] font-semibold text-lg">Your Year in Music</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Service 5 -->
-    <section class="flex flex-col md:flex-row">
-        <div class="w-full md:w-1/2 bg-[#171b1f] flex items-center justify-center min-h-[280px]">
-            <div class="w-2/3 h-2/3 bg-[#1c2228] border border-white/10 rounded-2xl flex items-center justify-center">
-                <span class="text-[#40bcf4] font-semibold text-lg">Custom Lists</span>
-            </div>
-        </div>
-        <div class="w-full md:w-1/2 flex items-center px-8 py-16 md:px-16">
-            <div class="max-w-lg">
-                <h2 class="text-2xl md:text-3xl font-bold mb-4 text-white">Custom Lists</h2>
-                <p class="text-slate-400">
-                    Collect albums into your own lists, put them in the order you want, and share
-                    them with a link.
-                </p>
-            </div>
+    <section class="max-w-6xl mx-auto px-4 py-10 w-full flex-grow">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" data-rise>
+            @foreach ([
+                ['Album Ratings', "Rate any album on a 5-star scale, keep a personal log of everything you've listened to, and see how your taste compares to the community average.", '/albums', 'Browse albums'],
+                ['Track Reviews', 'Write in-depth reviews for individual tracks, highlight standout lyrics, and share your take with fellow listeners.', '/songs', 'Browse songs'],
+                ['Artist Discovery', 'Get personalized recommendations based on your ratings and see which artists are trending with other listeners.', '/artists', 'See artists'],
+                ['Listening Stats', 'Track your top genres, most-rated artists, and yearly listening trends with simple, easy-to-read stats.', '/stats', 'See your stats'],
+                ['Custom Lists', 'Collect albums into your own lists, put them in the order you want, and share them with a link.', '/lists', 'Explore lists'],
+            ] as [$name, $text, $url, $link])
+                <div class="slides relative flex flex-col bg-panel border border-white/5 rounded-lg p-6 hover:border-gold/40 transition">
+                    <span class="cover w-14"><span class="disc"></span></span>
+                    <h2 class="text-xl font-extrabold text-white mt-4">{{ $name }}</h2>
+                    <p class="text-sm text-slate-300 mt-2 flex-grow">{{ $text }}</p>
+                    <a href="{{ $url }}" class="stretched text-sm font-bold text-gold mt-4">{{ $link }}</a>
+                </div>
+            @endforeach
         </div>
     </section>
 

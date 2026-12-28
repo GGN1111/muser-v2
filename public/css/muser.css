@@ -1,0 +1,78 @@
+/* Muser's own look, on top of Tailwind: records, page headers and motion. */
+
+/* The record slides out to the side, which must not make the page scroll. */
+main { overflow-x: clip; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #e8b647; outline-offset: 3px; border-radius: 4px; }
+
+/* A cover with a record behind it */
+.cover { position: relative; display: block; aspect-ratio: 1; }
+.cover img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; background: #1a1730; }
+.disc {
+    position: absolute; inset: 3%; border-radius: 50%;
+    background:
+        conic-gradient(from 20deg, transparent, #ffffff2b 6%, transparent 14% 50%, #ffffff2b 56%, transparent 64%),
+        radial-gradient(circle closest-side, #0f0d1a 5%, #e8b647 6% 32%, #080711 33% 37%, transparent 38%),
+        repeating-radial-gradient(circle, #080711 0 3px, #262140 3px 4px);
+}
+
+/* Page headers, with the edge of a record in the corner */
+.page-head { position: relative; overflow: hidden; background: linear-gradient(#1d1936, #0f0d1a); }
+.page-head::after {
+    content: ''; position: absolute; right: -90px; top: -110px; width: 340px; height: 340px; border-radius: 50%; opacity: .5;
+    background: repeating-radial-gradient(circle, transparent 0 11px, #2e2a4a 11px 12px);
+}
+.page-head > * { position: relative; z-index: 1; }
+
+/* Song, album and home headers take their color from a blurred cover */
+.tinted { position: relative; overflow: hidden; background: #1a1730; isolation: isolate; }
+.tint { position: absolute; max-width: none; inset: -100px; width: calc(100% + 200px); height: calc(100% + 200px); object-fit: cover; filter: blur(50px) saturate(1.3); z-index: -2; }
+.tinted::before { content: ''; position: absolute; inset: 0; background: linear-gradient(#0f0d1aa8, #0f0d1ad9); z-index: -1; }
+
+/* How people voted */
+.vote { position: relative; flex: 1; height: 100%; display: flex; align-items: flex-end; }
+.vote > span { width: 100%; min-height: 3px; border-radius: 3px 3px 0 0; background: #e8b647; }
+.vote::after {
+    content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); z-index: 2;
+    padding: 4px 8px; border-radius: 6px; background: #080711; color: #f5f3ff; font-size: 12px; white-space: nowrap; opacity: 0; pointer-events: none;
+}
+.vote:hover::after { opacity: 1; }
+.vote:hover > span { filter: brightness(1.2); }
+
+/* Makes a whole card or row clickable while other links in it still work */
+.stretched::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+
+    .disc { transition: transform .35s ease-out; }
+    .spin { animation: spin 5s linear infinite; }
+    button, a { transition: color .15s, background-color .15s, border-color .15s, transform .1s; }
+    button:active, a.bg-gold:active { transform: scale(.97); }
+
+    [data-rise] > * { animation: rise .45s ease-out backwards; }
+    [data-rise] > :nth-child(2) { animation-delay: .05s; }
+    [data-rise] > :nth-child(3) { animation-delay: .1s; }
+    [data-rise] > :nth-child(4) { animation-delay: .15s; }
+    [data-rise] > :nth-child(5) { animation-delay: .2s; }
+    [data-rise] > :nth-child(n + 6) { animation-delay: .25s; }
+    /* Set by muser.js until the group is scrolled into view */
+    [data-rise].waiting > * { animation: none; opacity: 0; }
+
+    .grow-y { transform-origin: bottom; animation: grow-y .6s ease-out backwards; }
+    .grow-x { transform-origin: left; animation: grow-x .6s ease-out backwards; }
+    .score-ring { animation: ring .8s ease-out backwards; }
+}
+@media (hover: hover) {
+    .slides:hover .disc, .slides:focus-within .disc { transform: translateX(26%) rotate(90deg); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes grow-y { from { transform: scaleY(0); } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes ring { from { stroke-dasharray: 0 100; } }
+
+/* Covers: two across on a phone, six on a computer */
+.card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
+@media (min-width: 640px) { .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 768px) { .card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .card-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }

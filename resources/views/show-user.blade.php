@@ -4,76 +4,61 @@
 
 @section('content')
 
-    <header class="bg-[#171b1f] border-b border-white/5 py-14">
-        <div class="max-w-4xl mx-auto px-4">
-            <h1 class="text-3xl md:text-4xl font-bold text-white break-words">{{ $user->name }}</h1>
-            <p class="text-[#e8b647] mt-1 break-words">{{ '@'.$user->username }}</p>
-            {{-- A disabled account keeps its reviews and lists, but not its bio. --}}
-            @if ($user->bio && ! $user->disabled_at)
-                <p class="text-slate-300 mt-4 max-w-2xl whitespace-pre-line break-words">{{ $user->bio }}</p>
-            @endif
-            <p class="text-sm text-slate-400 mt-4">
+    <header class="page-head py-10">
+        <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-center gap-x-8 gap-y-6">
+            <span class="w-24 h-24 flex items-center justify-center rounded-full bg-deep border-4 border-gold text-4xl font-extrabold text-white" aria-hidden="true">{{ Str::upper(Str::substr($user->name, 0, 1)) }}</span>
+            <div class="flex-1 min-w-[15rem]">
+                <h1 class="text-3xl md:text-4xl font-extrabold text-white break-words">{{ $user->name }}</h1>
+                <p class="text-gold break-words">{{ '@'.$user->username }}</p>
+                {{-- A disabled account keeps its reviews and lists, but not its bio. --}}
+                @if ($user->bio && ! $user->disabled_at)
+                    <p class="text-slate-200 mt-3 max-w-2xl whitespace-pre-line break-words">{{ $user->bio }}</p>
+                @endif
+                @if ($user->is(auth()->user()))
+                    <a href="/profile" class="inline-block text-sm text-gold hover:underline mt-3">Edit profile</a>
+                @endif
+            </div>
+            <dl class="flex gap-6">
                 @foreach ($totals as $label => $total)
-                    <span class="mr-5">{{ $label }}: <span class="text-white font-semibold">{{ $total }}</span></span>
+                    <div class="flex flex-col-reverse">
+                        <dt class="text-xs text-slate-300">{{ $label }}</dt>
+                        <dd class="text-2xl font-extrabold text-white">{{ $total }}</dd>
+                    </div>
                 @endforeach
-            </p>
-            @if ($user->is(auth()->user()))
-                <a href="/profile" class="inline-block text-sm text-[#e8b647] hover:underline mt-4">Edit profile</a>
-            @endif
+            </dl>
         </div>
     </header>
 
-    <div class="max-w-4xl mx-auto px-4 py-16 w-full flex-grow space-y-12">
-        <section>
-            <h2 class="text-xl font-bold text-white mb-6">Latest reviews</h2>
-            <div class="space-y-4">
-                @forelse ($reviews as $review)
-                    <a href="/albums/{{ $review->album_id }}#reviews" class="block bg-[#171b1f] border border-white/5 rounded-lg p-6 hover:border-[#e8b647]/40 transition">
-                        <p class="text-sm text-slate-200 font-medium">
-                            {{ $review->album->title }}
-                            <span class="text-slate-500">{{ $review->album->artist->name }}</span>
-                            <span class="text-[#ff8000] ml-2">{{ $review->rating }} / 5</span>
-                        </p>
-                        @if ($review->content)
-                            <p class="text-sm text-slate-400 mt-2 whitespace-pre-line break-words">{{ $review->content }}</p>
-                        @endif
-                    </a>
-                @empty
-                    <p class="text-sm text-slate-400">No album reviews yet.</p>
-                @endforelse
-            </div>
-        </section>
+    <div class="max-w-6xl mx-auto px-4 py-10 w-full flex-grow space-y-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <section class="min-w-0">
+                <h2 class="text-xl font-extrabold text-white mb-4">Latest song ratings</h2>
+                <div class="space-y-3" data-rise>
+                    @forelse ($songRatings as $rating)
+                        <x-review-item :score="$rating->rating" :href="'/songs/'.$rating->song_id.'#reviews'" :title="$rating->song->title"
+                            :by="$rating->song->artist->name" :content="$rating->content"/>
+                    @empty
+                        <p class="text-sm text-slate-400">No song ratings yet.</p>
+                    @endforelse
+                </div>
+            </section>
+
+            <section class="min-w-0">
+                <h2 class="text-xl font-extrabold text-white mb-4">Latest album reviews</h2>
+                <div class="space-y-3" data-rise>
+                    @forelse ($reviews as $review)
+                        <x-review-item :score="$review->rating" :href="'/albums/'.$review->album_id.'#reviews'" :title="$review->album->title"
+                            :by="$review->album->artist->name" :content="$review->content"/>
+                    @empty
+                        <p class="text-sm text-slate-400">No album reviews yet.</p>
+                    @endforelse
+                </div>
+            </section>
+        </div>
 
         <section>
-            <h2 class="text-xl font-bold text-white mb-6">Latest song ratings</h2>
-            <div class="space-y-4">
-                @forelse ($songRatings as $rating)
-                    <a href="/songs/{{ $rating->song_id }}#reviews" class="block bg-[#171b1f] border border-white/5 rounded-lg p-6 text-sm hover:border-[#e8b647]/40 transition">
-                        <span class="text-slate-200 font-medium">{{ $rating->song->title }}</span>
-                        <span class="text-slate-500">{{ $rating->song->artist->name }}</span>
-                        <span class="text-[#ff8000] ml-2">{{ $rating->rating }} / 5</span>
-                        @if ($rating->content)
-                            <span class="block text-slate-400 mt-2 whitespace-pre-line break-words">{{ $rating->content }}</span>
-                        @endif
-                    </a>
-                @empty
-                    <p class="text-sm text-slate-400">No song ratings yet.</p>
-                @endforelse
-            </div>
-        </section>
-
-        <section>
-            <h2 class="text-xl font-bold text-white mb-6">Lists</h2>
-            <div class="space-y-4">
-                @forelse ($lists as $list)
-                    <a href="/lists/{{ $list->id }}" class="block bg-[#171b1f] border border-white/5 rounded-lg p-6 text-sm hover:border-[#e8b647]/40 transition">
-                        <span class="text-slate-200 font-medium break-words">{{ $list->title }}</span>
-                        <span class="text-slate-500 ml-2">{{ $list->albums_count }} {{ Str::plural('album', $list->albums_count) }}</span>
-                    </a>
-                @empty
-                    <p class="text-sm text-slate-400">No lists yet.</p>
-                @endforelse
-            </div>
+            <h2 class="text-xl font-extrabold text-white mb-4">Lists</h2>
+            @include('list-links', ['empty' => 'No lists yet.'])
         </section>
     </div>
 

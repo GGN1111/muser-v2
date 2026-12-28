@@ -1,41 +1,37 @@
 {{--
     Drop the needle on the record to rate. Needs $value (0 when not rated yet)
-    and $cover (a picture for the record's label, or null).
+    and $cover (a picture for the record's label).
     The range input holds the real value, so the keyboard and screen readers
     work, and without JavaScript it is simply shown as a slider.
 --}}
 @use('App\Support\Rating')
-<div id="rater" class="flex flex-col sm:flex-row items-center gap-x-10 gap-y-4">
-    <svg id="record" viewBox="0 0 320 300" class="hidden w-full max-w-[340px] shrink-0 cursor-pointer select-none" aria-hidden="true">
+<div id="rater" class="flex flex-col sm:flex-row items-center gap-x-6 gap-y-4">
+    <svg id="record" viewBox="0 0 320 300" class="hidden w-full max-w-[260px] shrink-0 cursor-pointer select-none" aria-hidden="true">
         <defs><clipPath id="label-clip"><circle cx="140" cy="150" r="42"/></clipPath></defs>
         <circle cx="140" cy="150" r="134" fill="#0f0d1a" stroke="#f5f3ff" stroke-width="5"/>
         <g id="grooves" fill="none" stroke-width="5.6"></g>
         <g id="record-label">
             <circle cx="140" cy="150" r="42" fill="#e8b647"/>
-            @if ($cover)
-                <image href="{{ $cover }}" x="98" y="108" width="84" height="84" preserveAspectRatio="xMidYMid slice" clip-path="url(#label-clip)"/>
-            @else
-                <circle cx="140" cy="122" r="4" fill="#0f0d1a"/>
-            @endif
+            <image href="{{ $cover }}" x="98" y="108" width="84" height="84" preserveAspectRatio="xMidYMid slice" clip-path="url(#label-clip)"/>
             <circle cx="140" cy="150" r="6" fill="#0f0d1a" stroke="#f5f3ff" stroke-width="1.5"/>
         </g>
         <g id="burst" stroke="#ffffff" stroke-width="6" stroke-linecap="round"></g>
-        <line id="arm" x1="290" y1="28" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="290" cy="28" r="16" fill="#475569"/><circle cx="290" cy="28" r="6" fill="#cbd5e1"/>
+        <line id="arm" x1="290" y1="28" stroke="#cfc9e6" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="290" cy="28" r="16" fill="#5b5580"/><circle cx="290" cy="28" r="6" fill="#cfc9e6"/>
         <g id="needle">
             <circle r="26" fill="transparent"/>
-            <circle r="11" fill="#f5f3ff" stroke="#14181c" stroke-width="3"/>
+            <circle r="11" fill="#f5f3ff" stroke="#0f0d1a" stroke-width="3"/>
         </g>
     </svg>
 
     <div class="w-full text-center sm:text-left">
         <label for="rating" class="block text-sm font-medium text-slate-300">Your rating</label>
-        <p id="rating-score" class="hidden text-4xl font-bold text-white mt-2" aria-hidden="true"></p>
-        <p id="rating-word" class="hidden text-lg text-[#e8b647] mt-1" aria-hidden="true"></p>
-        <input type="range" id="rating" name="rating" min="0" max="5" step="0.5" value="{{ $value }}" aria-describedby="rating-hint rating-error" class="w-full mt-2 accent-[#e8b647]">
+        <p id="rating-score" class="hidden text-4xl font-extrabold text-white mt-2" aria-hidden="true"></p>
+        <p id="rating-word" class="hidden text-lg text-gold mt-1" aria-hidden="true"></p>
+        <input type="range" id="rating" name="rating" min="0" max="5" step="0.5" value="{{ $value }}" aria-describedby="rating-hint rating-error" class="w-full mt-2 accent-gold">
         <div id="rating-steps" class="hidden gap-3 mt-4 justify-center sm:justify-start">
-            <button type="button" data-step="-0.5" aria-label="Half a point less" class="w-11 h-11 text-xl border border-slate-600 rounded-md text-slate-200 hover:border-[#e8b647] hover:text-[#e8b647] transition">&minus;</button>
-            <button type="button" data-step="0.5" aria-label="Half a point more" class="w-11 h-11 text-xl border border-slate-600 rounded-md text-slate-200 hover:border-[#e8b647] hover:text-[#e8b647] transition">+</button>
+            <button type="button" data-step="-0.5" aria-label="Half a point less" class="w-11 h-11 text-xl border border-slate-600 rounded-md text-slate-200 hover:border-gold hover:text-gold transition">&minus;</button>
+            <button type="button" data-step="0.5" aria-label="Half a point more" class="w-11 h-11 text-xl border border-slate-600 rounded-md text-slate-200 hover:border-gold hover:text-gold transition">+</button>
         </div>
         <p id="rating-hint" class="text-sm text-slate-400 mt-4">Drag the needle onto the record, or tap a groove. Closer to the center is better.</p>
         <p id="rating-error" class="text-sm text-red-400 mt-2" aria-live="polite"></p>

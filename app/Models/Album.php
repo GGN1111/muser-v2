@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasImage;
+use App\Support\CoverArt;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -12,8 +13,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Album extends Model
 {
     use HasFactory, HasImage;
-
-    public const NO_COVER = 'https://placehold.co/600x600/1e293b/a9a9a9?text=No+Cover';
 
     protected $fillable = [
         'title',
@@ -31,13 +30,13 @@ class Album extends Model
     }
 
     /**
-     * The uploaded cover, else the linked one, else a placeholder.
+     * The uploaded cover, else the linked one, else a drawn one.
      */
     public function coverUrl(): string
     {
         return $this->imageUrl()
             ?? $this->cover_image_url
-            ?? self::NO_COVER;
+            ?? CoverArt::url("{$this->title} {$this->artist_id}");
     }
 
     public function genres(): BelongsToMany
